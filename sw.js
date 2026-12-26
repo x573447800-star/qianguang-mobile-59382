@@ -1,41 +1,28 @@
-const CACHE_NAME = 'qianguang-v3.9.2';
+const CACHE_NAME = 'qianguang-v3.9.4';
 const ASSETS = [
   './',
   './index.html',
-  './studio.js?v=392',
-  './themes.js',
-  './styles.css',
-  './styles.css?v=392',
-  './app.js?v=392',
-  './themes.js?v=392',
+  './studio.js?v=394',
+  './styles.css?v=394',
+  './app.js?v=394',
+  './themes.js?v=394',
   './themes/ivory.jpg',
-  './themes/sage.jpg',
   './themes/jewel/jewel-skin.png',
   './themes/jewel/jewel-face.png',
   './themes/jewel/jewel-makeup.png',
   './themes/jewel/jewel-diary.png',
   './themes/jewel/jewel-settings.png',
-  './app.js',
-  './manifest.json',
-  './manifest.json?v=392',
-  './icon.svg?v=392',
+  './manifest.json?v=394',
+  './icon.svg?v=394',
   './qianguang-mark.svg',
   './qianguang-32.png',
   './qianguang-180.png',
   './qianguang-192.png',
   './qianguang-512.png',
-  './hero-atelier.jpg',
-  './themes/hero-swiss.svg',
-  './themes/hero-seoul.svg',
-  './themes/hero-noir.svg',
-  './themes/hero-celadon.svg',
-  './samples/sample-balanced.jpg',
-  './samples/sample-oily-red.jpg',
   './core/quality-gate.js',
   './core/skin-cv-engine.js',
   './core/baumann-routine-engine.js',
-  './core/vlm-adapters.js',
-  './core/makeover-presets.js?v=392',
+  './core/makeover-presets.js',
   './core/face-score-engine.js'
 ];
 
@@ -57,6 +44,11 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin || event.request.method !== 'GET' || url.pathname.startsWith('/api/')) return;
   event.respondWith((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    if (event.request.mode !== 'navigate' && !url.pathname.endsWith('version.json')) {
+      const hit = await cache.match(event.request);
+      if (hit) return hit;
+    }
     try {
       return await fetch(event.request);
     } catch {

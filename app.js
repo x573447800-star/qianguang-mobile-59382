@@ -10,16 +10,16 @@ import {
   getMakeupPreset,
   HAIR_PRESETS,
   MAKEUP_PRESETS
-} from './core/makeover-presets.js?v=392';
-import { COLORS, hairLabel, renderStudio } from './studio.js?v=392';
+} from './core/makeover-presets.js';
+import { COLORS, hairLabel, renderStudio } from './studio.js?v=394';
 import { analyzeFaceGeometry, FACE_SUBSCORE_META } from './core/face-score-engine.js';
-import { DESIGN_THEMES, getThemeById } from './themes.js?v=392';
+import { DESIGN_THEMES, getThemeById } from './themes.js?v=394';
 
 const PRIVATE = document.documentElement.hasAttribute('data-private-camera');
-const STUDIO_URL = 'http://192.168.3.128:3210/?v=392';
+const TRYON_ENDPOINT = 'https://qianguang-pocket-59382.melodicswan2.chatgpt.site/api/tryon-makeover';
 const STORAGE_KEY = 'skinlab_history_v1';
 const SETTINGS_KEY = 'skinlab_settings_v2';
-const CLIENT_APP_VERSION = 'v3.9.2';
+const CLIENT_APP_VERSION = 'v3.9.4';
 const LAN_CAMERA = !PRIVATE && !window.isSecureContext;
 const CAMERA_SITE = 'https://qianguang-mirror-3726.melodicswan2.chatgpt.site/';
 const DEFAULT_THEME_ID = 'ivory';
@@ -168,7 +168,7 @@ function loadSettings() {
   } catch {
     // 忽略损坏缓存
   }
-  if (PRIVATE) state.settings.autoAi = false;
+  state.settings.autoAi = false;
   applyUserPrefsToUi();
   updateEngineStatusBanner();
 }
@@ -1234,13 +1234,8 @@ function renderTryonPresetGrids() {
   renderStudio(state.tryon, MAKEUP_PRESETS, HAIR_PRESETS, resetMakeover);
 }
 
-function openLocalStudio() {
-  const {makeupId,hairId,colorId,mode} = state.tryon;
-  // Only pass validated catalogue values, never user photos, notes or skin metrics.
-  location.assign(STUDIO_URL+'#look='+[makeupId,hairId,colorId,mode].join(','));
-}
-
 function loadEntryPoint() {
+  if (location.hash === '#tryon') switchTab('tryon');
   if (location.hash === '#face' || new URLSearchParams(location.search).get('page') === 'face') switchTab('face');
   if (PRIVATE || !location.hash.startsWith('#look=')) return;
   const [makeup,hair,color,mode]=location.hash.slice(6).split(',');
@@ -1327,12 +1322,13 @@ let tryonRevision = 0;
 const photoRequest = {source: 0, ref: 0};
 
 function resetMakeover() {
+  $('allowTryon').checked = false;
   ++tryonRevision;
   state.tryon.resultImageUrl = null;
   state.tryon.guide = null;
   $('makeoverGuideBox').hidden = true;
   $('tryonStatusMsg').hidden = true;
-  $('btnRunTryon').textContent = PRIVATE ? '带搭配去局域网版试妆' : '生成试妆效果';
+  $('btnRunTryon').textContent = '生成试妆效果';
   renderTryonMirror();
 }
 
@@ -1373,7 +1369,8 @@ async function loadTryonFile(file, target) {
 }
 
 async function runTryonMakeover() {
-  if (PRIVATE) return openLocalStudio();
+  if ($('btnRunTryon').disabled) return;
+  let completed=false;
   const revision = ++tryonRevision;
   const msg = $('tryonStatusMsg');
   if (!state.tryon.sourceImageUrl) {
@@ -1389,6 +1386,15 @@ async function runTryonMakeover() {
     return;
   }
 
+  const code=$('tryonCode').value.trim().toUpperCase().replace(/[ -]/g,'');
+  if (!/^[A-Z0-9]{12}$/.test(code) || !$('allowTryon').checked) {
+    const missing = !/^[A-Z0-9]{12}$/.test(code);
+    msg.textContent = missing ? '请输入分享者提供的 12 位邀请码。' : '请先确认照片授权，再生成试妆。';
+    msg.hidden=false; msg.style.color='#A23438';
+    $(missing?'tryonCode':'allowTryon').focus();
+    return;
+  }
+  $('allowTryon').checked=false;
   const btn = $('btnRunTryon');
   btn.disabled = true;
   btn.textContent = 'AI 正在为你精细上妆...';
@@ -1404,20 +1410,31 @@ async function runTryonMakeover() {
         : null;
 
     if (revision !== tryonRevision) return;
-    const res = await fetch('/api/tryon-makeover', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        imageBase64: srcSmall,
-        referenceImageBase64: refSmall,
-        makeupId: state.tryon.makeupId,
-        hairId: state.tryon.hairId,
-        colorId: state.tryon.colorId,
-        // The running 3.6 server only accepts customNote. Keep the colour instruction within its 80-character limit.
-        customNote: '发色以此为准：' + (state.tryon.colorId === 'keep' ? '保持原发色' : COLORS.find(c=>c[0]===state.tryon.colorId)[1]) + '。' + $('tryonCustomNote').value
-      })
-    });
-    const data = await res.json();
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),125000);
+    const started=performance.now();
+    let data;
+    try {
+      const res=await fetch(TRYON_ENDPOINT, {
+        method:'POST',signal:controller.signal,credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',
+        headers:{'Content-Type':'application/json','X-Invite':code},
+        body:JSON.stringify({consent:true,imageBase64:srcSmall,referenceImageBase64:refSmall,
+          makeupId:state.tryon.makeupId,hairId:state.tryon.hairId,colorId:state.tryon.colorId,
+          customNote:$('tryonCustomNote').value.slice(0,60)})
+      });
+      if (!res.ok) {
+        data = await res.json().catch(()=>({ok:false,message:'试妆服务暂时无法访问，请稍后再试。'}));
+      } else {
+        if(!/^image\/(jpeg|png|webp)/.test(res.headers.get('content-type')||'')) throw Error();
+        const blob=await res.blob();
+        const resultImageUrl=await new Promise((resolve,reject)=>{
+          const reader=new FileReader(); reader.onload=()=>resolve(reader.result);
+          reader.onerror=reject;reader.readAsDataURL(blob);
+        });
+        const decoded=new Image();decoded.src=resultImageUrl;await decoded.decode();
+        data={ok:true,resultImageUrl,latencyMs:performance.now()-started,usedReference:!!refSmall};
+      }
+    } finally {clearTimeout(timeout)}
     if (revision !== tryonRevision) return;
     if (!data.ok || !data.resultImageUrl) {
       msg.hidden = false;
@@ -1426,6 +1443,7 @@ async function runTryonMakeover() {
       return;
     }
 
+    completed=true;
     state.tryon.resultImageUrl = data.resultImageUrl;
     state.tryon.usedReference = Boolean(data.usedReference);
     state.tryon.sliderPct = 46;
@@ -1437,13 +1455,13 @@ async function runTryonMakeover() {
     if (revision !== tryonRevision) return;
     msg.hidden = false;
     msg.style.color = '#C13D4D';
-    msg.textContent = `试妆请求失败：${err.message}`;
+    msg.textContent = '云端连接中断或超时，请检查网络。为避免重复消耗额度，未自动重试。';
   } finally {
     $('tryonLoading').hidden = true;
     btn.disabled = false;
     btn.textContent = state.tryon.resultImageUrl ? '再换一套风格试妆' : '生成试妆效果';
     if (revision === tryonRevision && !msg.hidden) {
-      (state.tryon.resultImageUrl ? $('tryonMirror') : msg).scrollIntoView({block:'center'});
+      (completed ? $('tryonMirror') : msg).scrollIntoView({block:'center'});
     }
   }
 }
@@ -2320,6 +2338,9 @@ function bindEvents() {
     resetMakeover();
   });
   $('compareRange').addEventListener('input', (e) => setCompareSliderPosition(e.target.value));
+  for(const id of ['allowTryon','tryonCode']) {
+    $(id).addEventListener('input',()=>{ $('tryonStatusMsg').hidden=true; });
+  }
   $('btnRunTryon').addEventListener('click', runTryonMakeover);
   $('btnSaveTryonPoster').addEventListener('click', openTryonComparisonPosterModal);
   $('btnGenMakeoverGuide').addEventListener('click', runMakeoverGuide);
@@ -2625,12 +2646,10 @@ function init() {
   updateProfileSummaryLine();
   renderTryonPresetGrids();
   bindEvents();
-  if (PRIVATE) {
+  {
     $('prefAutoAi').closest('label').hidden = true;
     $('serverStatusBox').closest('.editorial-section').hidden = true;
     $('vlmCard').closest('details').hidden = true;
-    $('tryonPrivacy').textContent = '连接电脑所在的 Wi-Fi 后可带入妆容、发型和发色。照片和文字不会传过去，请在局域网版重新选择。';
-    $('btnRunTryon').textContent = '带搭配去局域网版试妆';
   }
   loadEntryPoint();
   initCaptureEntry();
