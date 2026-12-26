@@ -1,90 +1,2644 @@
-(()=>{const ASSETS={"/themes/ivory.jpg":"./assets/themes/ivory.jpg","/hero-atelier.jpg":"./assets/hero-atelier.jpg","/themes/hero-swiss.svg":"./assets/themes/hero-swiss.svg","/themes/hero-seoul.svg":"./assets/themes/hero-seoul.svg","/themes/hero-noir.svg":"./assets/themes/hero-noir.svg","/themes/hero-celadon.svg":"./assets/themes/hero-celadon.svg","/samples/sample-oily-red.jpg":"./assets/samples/sample-oily-red.jpg","/samples/sample-balanced.jpg":"./assets/samples/sample-balanced.jpg","/themes/sage.jpg":"./assets/themes/sage.jpg","/qianguang-mark.svg":"./assets/qianguang-mark.svg","/themes/jewel/jewel-skin.png":"./assets/themes/jewel/jewel-skin.png","/themes/jewel/jewel-face.png":"./assets/themes/jewel/jewel-face.png","/themes/jewel/jewel-makeup.png":"./assets/themes/jewel/jewel-makeup.png","/themes/jewel/jewel-diary.png":"./assets/themes/jewel/jewel-diary.png"};document.querySelectorAll("img[data-src]").forEach(img=>{img.src=ASSETS[img.dataset.src]});(()=>{function Re(n,r,o){if(n<55||n>250&&r>250&&o>250)return!1;let e=Math.max(n,r,o),t=Math.min(n,r,o);if(e-t<14||n<r-2||n<o+14)return!1;let c=128-.168736*n-.331264*r+.5*o,l=128+.5*n-.418688*r-.081312*o;return c>=76&&c<=128&&l>=134&&l<=178}function Je(n,r,o){return .2126*n+.7152*r+.0722*o}function Ye(n,r=240){let{width:o,height:e,data:t}=n;if(!o||!e||!t)throw new Error("无效的图像数据：缺少 width/height/data");let i=Math.max(o,e);if(i<=r)return{width:o,height:e,data:t};let c=r/i,l=Math.max(32,Math.round(o*c)),h=Math.max(32,Math.round(e*c)),d=new Uint8ClampedArray(l*h*4);for(let p=0;p<h;p++){let m=Math.min(e-1,Math.floor((p+.5)/c));for(let u=0;u<l;u++){let S=Math.min(o-1,Math.floor((u+.5)/c)),y=(m*o+S)*4,v=(p*l+u)*4;d[v]=t[y],d[v+1]=t[y+1],d[v+2]=t[y+2],d[v+3]=255}}return{width:l,height:h,data:d}}function ht(n){let r=Ye(n,220),{width:o,height:e,data:t}=r,i=o*e,c=new Float32Array(i),l=new Uint8Array(i),h=0,d=0,p=0,m=0,u=0,S=0,y=0,v=0,T=new Uint16Array(o),x=new Uint16Array(e);for(let k=0;k<e;k++)for(let A=0;A<o;A++){let f=k*o+A,g=f*4,w=t[g],F=t[g+1],I=t[g+2],P=Je(w,F,I);c[f]=P,h+=P,P>=244&&S++,P<=26&&y++,P>35&&P<235&&(d+=w,p+=F,m+=I,u++),Re(w,F,I)&&(l[f]=1,v++,T[A]++,x[k]++)}let O=h/i,R=S/i,j=y/i,Q=v/i,D={x:.2,y:.14,width:.6,height:.72,detected:!1},ee=1;if(v>=i*.04){let k=(G,ue,Te=.04,Pe=.96)=>{let ye=ue*Te,ct=ue*Pe,Ue=0,Ge=0,Ve=G.length-1,Qe=!1;for(let ne=0;ne<G.length;ne++)if(Ue+=G[ne],!Qe&&Ue>=ye&&(Ge=ne,Qe=!0),Ue>=ct){Ve=ne;break}return[Ge,Math.max(Ge+1,Ve)]},[A,f]=k(T,v,.02,.98),[g,w]=k(x,v,.03,.97),F=g,I=0,P=Math.min(w,Math.floor(g+(w-g)*.65));for(let G=g;G<=P;G++)x[G]>I&&(I=x[G],F=G);let _=w,Y=Math.max(1,f-A);if(I>o*.16){let G=Math.min(w,Math.max(g+Math.round(Y*1.18),F+Math.round(Y*.68))),ue=I,Te=w;for(let ye=G;ye<=w;ye++)x[ye]<ue&&(ue=x[ye],Te=ye);ue<I*.72&&Te>G&&(_=Te);let Pe=Math.round(Y*1.35);_-g>Pe&&(_=g+Pe)}let Z=(f-A)/o,ge=(_-g)/e;if(Z>=.16&&ge>=.18){D={x:Number((A/o).toFixed(4)),y:Number((g/e).toFixed(4)),width:Number(Z.toFixed(4)),height:Number(ge.toFixed(4)),detected:!0};let G=(A+f)/(2*o),ue=(g+_)/(2*e);ee=Math.hypot(G-.5,ue-.5)}}let b=D.width*.14,ae=D.height*.14,V=Math.max(1,Math.floor((D.x+b)*o)),X=Math.min(o-2,Math.ceil((D.x+D.width-b)*o)),H=Math.max(1,Math.floor((D.y+ae)*e)),L=Math.min(e-2,Math.ceil((D.y+D.height-ae)*e)),Ie=0,Le=0,be=0,$e=0,oe=0;for(let k=H;k<=L;k++)for(let A=V;A<=X;A++){let f=k*o+A,g=4*c[f]-c[f-1]-c[f+1]-c[f-o]-c[f+o],w=Math.abs(g);Ie+=g,Le+=g*g,be++,l[f]===1&&($e+=w,oe++)}let ie=be>0?Ie/be:0,me=be>0?Math.max(0,Le/be-ie*ie):0,xe=Math.sqrt(me),re=oe>0?$e/oe:0,fe=u>0?d/u:128,Ee=u>0?p/u:128,Ne=u>0?m/u:128,B=(fe+Ee+Ne)/3||1,U=(fe-Ne)/B,le=Math.max(Math.abs(fe-B)/B,Math.abs(Ee-B)/B,Math.abs(Ne-B)/B),$=[],te=[],se=D.detected&&Q>=.08&&D.width>=.2&&D.height>=.22;$.push({id:"face",label:"人脸定位与占比",status:se?ee<=.24?"pass":"warn":"fail",valueText:D.detected?`有效肤色 ${(Q*100).toFixed(1)}% · 居中偏差 ${(ee*100).toFixed(0)}%`:"未检测到清晰人脸皮肤区域",advice:se?ee<=.24?"人脸位置与距离理想":"请尽量将脸部移至取景框正中央":"请确保素颜正脸充满屏幕中央 50% 以上区域，避免大面积遮挡或纯风景图"}),se||te.push("未检测到足够面积的清晰人脸，请正对镜头靠近至脸部占画面 50%~70%。");let pe=O<58||j>.45,Me=O>228||R>.28,Ce=!pe&&!Me&&(O<82||O>205||R>.14);$.push({id:"lighting",label:"曝光与均匀光照",status:pe||Me?"fail":Ce?"warn":"pass",valueText:`平均亮度 ${Math.round(O)} / 255 · 过曝 ${(R*100).toFixed(1)}%`,advice:pe?"环境光线过暗，容易误判黑眼圈与暗沉":Me?"局部强光过曝，会掩盖毛孔与泛红细节":Ce?"光线略偏不均，建议面向自然窗光拍摄":"光照亮度适中，细节层次良好"}),pe&&te.push("环境太暗，请移步至自然窗边或明亮白光下重拍。"),Me&&te.push("画面过曝或强逆光，请避开直射强灯并关闭闪光灯。");let de=xe<5.5,J=!de&&se&&re<1.35;$.push({id:"sharpness",label:"清晰度与纹理保留",status:de?"fail":J?"warn":"pass",valueText:`边缘清晰度 ${xe.toFixed(1)} · 肌理微纹理 ${re.toFixed(2)}`,advice:de?"画面失焦模糊，无法识别毛孔、细纹与斑点":J?"皮肤纹理异常平滑，疑似开启美颜磨皮，可能高估细腻度":"纹理清晰，支持像素级分析"}),de&&te.push("照片失焦或抖动模糊，请擦拭镜头、握稳手机对焦后重拍。"),J&&te.push("提示：检测到肌理非常平滑，若开了美颜滤镜建议关闭后重测以获得更准结果。");let Ae=U>.48,we=U<-.25;$.push({id:"whiteBalance",label:"环境光色温校准",status:Ae||we?"warn":"pass",valueText:Ae?`偏暖黄光（偏移 +${(U*100).toFixed(0)}%，已自动补偿）`:we?`偏冷蓝光（偏移 ${(U*100).toFixed(0)}%，已自动补偿）`:"接近自然日光色温",advice:Ae||we?"已启用 Gray-World 白平衡校正抵消偏色；下次在自然窗光下拍摄精度更高":"色温纯净，肤色与红斑还原准确"});let M=$.some(k=>k.status==="fail"),E=$.some(k=>k.status==="warn");return{passed:!M,grade:M?"rejected":E?"acceptable":"excellent",faceBox:D,metrics:{width:n.width,height:n.height,meanLuma:Number(O.toFixed(1)),overexposedRatio:Number(R.toFixed(4)),underexposedRatio:Number(j.toFixed(4)),skinRatio:Number(Q.toFixed(4)),sharpness:Number(xe.toFixed(2)),skinMicroTexture:Number(re.toFixed(2)),warmShift:Number(U.toFixed(3)),colorCastIndex:Number(le.toFixed(3)),centerOffset:Number(ee.toFixed(3)),likelyFiltered:J},checks:$,retakeGuidance:te}}var na=[{id:"forehead",name:"额头",rx:.24,ry:.08,rw:.52,rh:.18},{id:"tzone",name:"T区（眉心/鼻梁）",rx:.41,ry:.27,rw:.18,rh:.31},{id:"leftCheek",name:"左脸颊",rx:.62,ry:.51,rw:.24,rh:.22},{id:"rightCheek",name:"右脸颊",rx:.14,ry:.51,rw:.24,rh:.22},{id:"eyeArea",name:"眼周",rx:.18,ry:.35,rw:.64,rh:.13,excludeCenter:!0},{id:"chin",name:"下颌与下巴",rx:.33,ry:.84,rw:.34,rh:.14}],ke=[{id:"oilBalance",label:"水油平衡",short:"控油",unit:"分"},{id:"rednessCalm",label:"舒缓抗红",short:"抗红",unit:"分"},{id:"pigmentClarity",label:"净澈淡斑",short:"淡斑",unit:"分"},{id:"poreSmoothness",label:"毛孔细腻",short:"毛孔",unit:"分"},{id:"toneEvenness",label:"匀净透亮",short:"匀亮",unit:"分"},{id:"fineLineFirmness",label:"平滑紧致",short:"平滑",unit:"分"}];function N(n,r,o){return Math.max(r,Math.min(o,n))}function aa(n,r,o){let e=n/255,t=r/255,i=o/255;e=e>.04045?Math.pow((e+.055)/1.055,2.4):e/12.92,t=t>.04045?Math.pow((t+.055)/1.055,2.4):t/12.92,i=i>.04045?Math.pow((i+.055)/1.055,2.4):i/12.92;let c=(e*.4124564+t*.3575761+i*.1804375)/.95047,l=e*.2126729+t*.7151522+i*.072175,h=(e*.0193339+t*.119192+i*.9503041)/1.08883,d=S=>S>.008856?Math.cbrt(S):7.787*S+16/116,p=d(c),m=d(l),u=d(h);return{L:116*m-16,a:500*(p-m),b:200*(m-u)}}function Oe(n){if(!n.length)return 0;let r=Float32Array.from(n).sort(),o=Math.floor(r.length/2);return r.length%2===0?(r[o-1]+r[o])/2:r[o]}function oa(n,r){let o=Math.abs(r)<.5?.5:r,e=Math.atan((n-50)/o)*180/Math.PI,t="自然中性肤色";return e>55?t="极白皙（Very Light）":e>41?t="白皙透亮（Light）":e>28?t="自然暖白（Intermediate）":e>10?t="健康小麦（Tan）":t="深邃棕调（Brown/Deep）",{angle:Number(e.toFixed(1)),label:t}}function mt(n,r=160){if(n.length<=r)return n;let o=n.length/r,e=[];for(let t=0;t<r;t++)e.push(n[Math.floor(t*o)]);return e}function en(n,r={}){let o=ht(n);if(!o.passed&&!r.allowForceAnalyze)return{status:"rejected",quality:o,lowConfidence:!0};let e=Ye(n,240),{width:t,height:i,data:c}=e,l=t*i,h=0,d=0,p=0,m=0,u=0,S=0,y=0,v=0;for(let f=0;f<l;f++){let g=f*4,w=c[g],F=c[g+1],I=c[g+2],P=Je(w,F,I);P>35&&P<238&&(u+=w,S+=F,y+=I,v++,Re(w,F,I)||(h+=w,d+=F,p+=I,m++))}let T=m>l*.08?h/m:v>0?u/v:128,x=m>l*.08?d/m:v>0?S/v:128,O=m>l*.08?p/m:v>0?y/v:128,R=(T+x+O)/3||128,j=.45,Q=N(1+(R/Math.max(20,T)-1)*j,.86,1.16),D=N(1+(R/Math.max(20,x)-1)*j,.9,1.12),ee=N(1+(R/Math.max(20,O)-1)*j,.86,1.18),b=new Float32Array(l),ae=new Float32Array(l),V=new Float32Array(l),X=new Float32Array(l),H=new Uint8Array(l);for(let f=0;f<l;f++){let g=f*4,w=c[g],F=c[g+1],I=c[g+2],P=N(w*Q,0,255),_=N(F*D,0,255),Y=N(I*ee,0,255),Z=aa(P,_,Y);b[f]=Z.L,ae[f]=Z.a,V[f]=Z.b,X[f]=Math.hypot(Z.a,Z.b),(Re(w,F,I)||Re(P,_,Y))&&(H[f]=1)}let L=o.faceBox,Ie=Math.max(2,Math.floor(L.x*t)),Le=Math.min(t-3,Math.ceil((L.x+L.width)*t)),be=Math.max(2,Math.floor(L.y*i)),$e=Math.min(i-3,Math.ceil((L.y+L.height)*i)),oe=[],ie=[],me=[],xe=[];for(let f=be;f<=$e;f++)for(let g=Ie;g<=Le;g++){let w=f*t+g;H[w]===1&&b[w]>38&&(oe.push(b[w]),ie.push(ae[w]),me.push(V[w]),xe.push(X[w]))}let re=oe.length>20?Oe(oe):64,fe=ie.length>20?Oe(ie):13,Ee=me.length>20?Oe(me):16.5,Ne=xe.length>20?Oe(xe):21,B={redness:[],oil:[],pigment:[],pores:[]},U={},le=[];for(let f of na){let g=N(Math.floor((L.x+f.rx*L.width)*t),2,t-3),w=N(Math.ceil((L.x+(f.rx+f.rw)*L.width)*t),g+2,t-3),F=N(Math.floor((L.y+f.ry*L.height)*i),2,i-3),I=N(Math.ceil((L.y+(f.ry+f.rh)*L.height)*i),F+2,i-3);le.push({id:f.id,name:f.name,x:Number((g/t).toFixed(4)),y:Number((F/i).toFixed(4)),width:Number(((w-g)/t).toFixed(4)),height:Number(((I-F)/i).toFixed(4))});let P=Math.floor((L.x+.42*L.width)*t),_=Math.ceil((L.x+.58*L.width)*t),Y=[],Z=[];for(let K=F;K<=I;K++)for(let q=g;q<=w;q++){if(f.excludeCenter&&q>=P&&q<=_)continue;let C=K*t+q;H[C]===1&&b[C]>38&&b[C]<92&&(Y.push(b[C]),Z.push(X[C]))}let ge=Y.length>12?Oe(Y):re,G=Z.length>12?Oe(Z):Ne,ue=0,Te=0,Pe=0,ye=0,ct=0,Ue=0,Ge=0,Ve=0,Qe=0;for(let K=F;K<=I;K++)for(let q=g;q<=w;q++){if(f.excludeCenter&&q>=P&&q<=_)continue;let C=K*t+q,zn=b[C]>ge+9&&b[C]>74&&X[C]<G*.78,Wn=ae[C]>16.5&&b[C]>42&&b[C]<88;if(!(H[C]===1&&b[C]>38||zn||Wn))continue;ue++;let ce=b[C],lt=ae[C],Vt=V[C],wt=X[C];Te+=ce,Pe+=lt,ye+=Vt;let Vn=Math.max(0,lt-14.8),Qn=Math.max(0,lt-(fe+2.4)),dt=Vn*.9+Qn*.6;dt>1&&(ct+=Math.min(4.5,dt),dt>1.8&&(q+K)%2===0&&B.redness.push({x:Number((q/t).toFixed(4)),y:Number((K/i).toFixed(4)),intensity:Number(N(dt/6.5,.25,1).toFixed(2)),zone:f.id}));let Qt=ce-ge,Xn=ce-re,kt=wt/Math.max(8,G),Jn=(b[C-1]+b[C+1]+b[C-t]+b[C+t])*.25,Xt=ce-Jn,Jt=Xt>2.5&&ce>ge+5.5&&kt<.8,Yn=ce>86&&Xn>13&&wt<14.5||Qt>9.5&&wt<14.8&&kt<.72&&ce>68;if(Jt||Yn){let ut=N((Jt?Xt*.65:0)+Math.max(0,Qt-7)/9+(.85-kt)*2.5,.45,3.2);Ue+=ut,(q+K)%2===0&&B.oil.push({x:Number((q/t).toFixed(4)),y:Number((K/i).toFixed(4)),intensity:Number(N(ut/2.2,.3,1).toFixed(2)),zone:f.id})}if(H[C-1]===1&&H[C+1]===1&&H[C-t]===1&&H[C+t]===1){let ut=(b[C-1]+b[C+1]+b[C-t]+b[C+t])*.25,Zn=(b[C-2]+b[C+2]+b[C-t*2]+b[C+t*2])*.25,Yt=re-ce,Mt=ge-ce,Zt=Zn-ce,Kn=Mt>8&&Yt>7.5&&ce>40&&Vt>10,ea=Zt>5&&Mt>3&&ce>40;if((Kn||ea)&&lt<fe+4){let Tt=N((Math.max(Mt,Zt)+Yt*.4)/14,.45,3.2);Ge+=Tt,Tt>.65&&(q+K)%2===0&&B.pigment.push({x:Number((q/t).toFixed(4)),y:Number((K/i).toFixed(4)),intensity:Number(N(Tt/2.2,.3,1).toFixed(2)),zone:f.id})}let Xe=ut-ce;Xe>2&&Xe<14&&(Ve+=Xe,Xe>3.2&&(q+K)%2===0&&B.pores.push({x:Number((q/t).toFixed(4)),y:Number((K/i).toFixed(4)),intensity:Number(N(Xe/8.5,.3,1).toFixed(2)),zone:f.id}));let Kt=Math.abs(b[C+t]-b[C-t]),ta=Math.abs(b[C+1]-b[C-1]),At=f.id==="forehead"||f.id==="eyeArea"?Kt:Math.max(ta,Kt)*.85;At>3.8&&At<18&&(Qe+=At-3.2)}}let ne=Math.max(1,ue),En=Te/ne,Pn=Pe/ne,Rn=ye/ne,Dn=ct/ne,Bn=Ue/ne,Nn=Ge/ne,Un=Ve/ne,Gn=Qe/ne,On=Math.round(N(96-Dn*42,24,98)),qn=Math.round(N(95-Bn*220,24,98)),jn=Math.round(N(96-Nn*240,28,98)),Hn=Math.round(N(95-Un*68,28,98)),_n=Math.round(N(96-Gn*28,34,98));U[f.id]={id:f.id,name:f.name,pixelCount:ue,lab:{L:Number(En.toFixed(1)),a:Number(Pn.toFixed(1)),b:Number(Rn.toFixed(1))},scores:{oilBalance:qn,rednessCalm:On,pigmentClarity:jn,poreSmoothness:Hn,fineLineFirmness:_n}}}let $=Object.values(U).filter(f=>f.pixelCount>10),te=$.reduce((f,g)=>f+g.lab.L,0)/Math.max(1,$.length),se=$.reduce((f,g)=>f+g.lab.b,0)/Math.max(1,$.length),pe=Math.sqrt($.reduce((f,g)=>f+Math.pow(g.lab.L-te,2),0)/Math.max(1,$.length)),Me=Math.sqrt($.reduce((f,g)=>f+Math.pow(g.lab.b-se,2),0)/Math.max(1,$.length)),Ce=Math.round(N(96-(pe*4.5+Me*3.8),32,98)),de=(f,g)=>{let w=0,F=0;for(let[I,P]of Object.entries(g)){let _=U[I];_&&_.pixelCount>0&&(w+=P,F+=_.scores[f]*P)}return w>0?Math.round(F/w):78},J={oilBalance:de("oilBalance",{tzone:.38,forehead:.24,leftCheek:.14,rightCheek:.14,chin:.1}),rednessCalm:de("rednessCalm",{leftCheek:.3,rightCheek:.3,tzone:.2,chin:.12,forehead:.08}),pigmentClarity:de("pigmentClarity",{leftCheek:.28,rightCheek:.28,forehead:.2,eyeArea:.14,chin:.1}),poreSmoothness:de("poreSmoothness",{tzone:.34,leftCheek:.24,rightCheek:.24,forehead:.1,chin:.08}),toneEvenness:Ce,fineLineFirmness:de("fineLineFirmness",{eyeArea:.38,forehead:.28,leftCheek:.17,rightCheek:.17})},Ae=Math.round(((U.leftCheek?.scores.oilBalance??80)+(U.rightCheek?.scores.oilBalance??80))/2),we=U.tzone?.scores.oilBalance??80,M=Ae-we>=11,E=Math.round(J.oilBalance*.16+J.rednessCalm*.2+J.pigmentClarity*.18+J.poreSmoothness*.16+J.toneEvenness*.15+J.fineLineFirmness*.15),k=ke.map(f=>({...f,score:J[f.id]})).sort((f,g)=>f.score-g.score),A=oa(re,Ee);return{status:"analyzed",engineVersion:"skin-cv-v1.0",lowConfidence:!o.passed||o.metrics.likelyFiltered,quality:o,overallScore:E,ita:A,baselineLab:{L:Number(re.toFixed(1)),a:Number(fe.toFixed(1)),b:Number(Ee.toFixed(1))},dimensions:J,topConcerns:k.slice(0,3),isCombinationPattern:M,tZoneVsCheekOilDiff:Ae-we,zones:U,zoneBoxes:le,overlays:{redness:mt(B.redness,150),oil:mt(B.oil,150),pigment:mt(B.pigment,150),pores:mt(B.pores,150)}}}var ia=[[/确诊|诊断为|临床诊断/g,"外观特征倾向"],[/治愈|根治|药到病除/g,"长期日常调理改善"],[/治疗方案|处方方案|医学治疗/g,"日常护肤参考方案"],[/开具处方|处方药/g,"专业皮肤科医生评估"],[/治疗/g,"护理改善"]];function De(n){if(typeof n!="string")return"";let r=n;for(let[o,e]of ia)r=r.replace(o,e);return r}function ra(n,r={}){let o=[],e=r.redFlags||{};return e.severePainOrOozing&&o.push("自述存在明显刺痛、渗液、流黄水或大面积结痂，属于急性皮炎/感染高危信号。"),e.nodularAcne&&o.push("自述存在深层硬结、囊肿型痤疮或大面积化脓，单靠护肤品难以改善且易留瘢痕。"),e.changingMole&&o.push("自述存在近期增大、颜色不均、边缘不规则或易出血黑痣/色素斑，建议尽快面诊皮肤镜检查。"),e.acuteAllergy&&o.push("自述处于急性红肿、剧烈瘙痒或大面积脱屑过敏期。"),n?.dimensions?.rednessCalm!==void 0&&n.dimensions.rednessCalm<32&&o.push("图像检测到高密度大面积泛红信号（舒缓分 < 32），建议先停用全部功效护肤品并观察，若持续发热/刺痛请及时就医。"),{triggered:o.length>0,severity:o.length>0?"high":"none",alerts:o,action:o.length>0?"已自动启用「红旗安全保护」：暂停全部刷酸、高浓度美白与维A类抗老推荐，仅保留极简温和修护，强烈建议前往正规医院皮肤科面诊。":""}}function sa(n,r={}){let o=n.dimensions,e=0;o.oilBalance<70?e+=2:o.oilBalance>82&&(e-=1),r.afterWashFeeling==="oily"?e+=2:r.afterWashFeeling==="tight"?e-=2:r.afterWashFeeling==="combination"&&(e+=1);let t=e>=1,i=n.isCombinationPattern||r.afterWashFeeling==="combination",c=0;o.rednessCalm<72&&(c+=2),o.rednessCalm<56&&(c+=2),r.sensitivity==="high"?c+=3:r.sensitivity==="medium"?c+=1:r.sensitivity==="low"&&(c-=2),r.barrierDamaged&&(c+=3);let l=c>=2,h=0;(o.pigmentClarity<74||o.toneEvenness<72)&&(h+=2),r.pigmentTendency==="high"?h+=2:r.pigmentTendency==="low"&&(h-=2);let d=h>=1,p=0;o.fineLineFirmness<74&&(p+=2),r.ageGroup==="35+"||r.primaryGoal==="antiAging"?p+=2:r.ageGroup==="25-34"&&(p+=1);let m=p>=2,u=`${t?"O":"D"}${l?"S":"R"}${d?"P":"N"}${m?"W":"T"}`;return{code:u,isOily:t,isCombination:i,isSensitive:l,isPigmented:d,isWrinkleProne:m,title:`${u} · ${[i?t?"混合偏油":"混合偏干":t?"油性":"干性",l?"敏感":"耐受",d?"易色沉":"非色沉",m?"抗初老/淡纹":"紧致"].join("型")}`,summary:l?"核心策略为「先稳屏障、抗炎褪红，再温和进阶」，严禁盲目叠加高浓度酸类与猛药。":t?"核心策略为「分区控油疏通 + 精准抗氧化抗黑」，避免过度清洁反诱发代偿性出油。":"核心策略为「脂质补水锁水 + 温和提亮抗老」，优先维持角质层含水量与柔软度。"}}function ca(n,r={}){let{isSensitive:o=!1,redFlagTriggered:e=!1,barrierDamaged:t=!1}=r,i=o||t||e,c=/水杨酸|果酸|甘醇酸|杏仁酸|刷酸|AHA|BHA|高浓度酸/i,l=/A醇|视黄醇|维A|Retinol|Retinal|阿达帕林|Tretinoin/i,h=/原型VC|左旋VC|L-AA|高浓度VC|15%\s*VC|20%\s*VC/i,d=[],p=[],m=(x=[],O="PM")=>{let R=[],j=!1,Q=!1,D=!1;for(let ee of x){let b={...ee,step:De(ee.step||""),ingredient:De(ee.ingredient||""),guidance:De(ee.guidance||"")},ae=`${b.step} ${b.ingredient} ${b.guidance}`,V=c.test(ae),X=l.test(ae),H=h.test(ae);if(i&&(V||X||H)){d.push({period:O,blockedItem:b.ingredient||b.step,reason:e?"红旗就医保护期禁用所有刺激性功效成分":"当前处于敏感/泛红高风险状态，已自动拦截高刺激活性成分，防止屏障进一步受损",safeAlternative:"神经酰胺 + 泛醇（B5）+ 积雪草苷修护精华"}),R.push({step:`${b.step}（已安全替换）`,ingredient:"神经酰胺 NP/EOP + 泛醇（维生素B5）2%-5% + 积雪草苷",frequency:"每日早晚可用",guidance:"优先修护角质屏障与舒缓泛红，待连续 2–4 周无刺痛泛红后再逐步考虑温和功效成分。",safetyReplaced:!0});continue}if(O==="PM"&&(V&&Q||X&&j)){d.push({period:O,blockedItem:b.ingredient||b.step,reason:"检测到同晚「酸类 + 维A醇」叠加冲突，极易引发脱皮灼伤与接触性皮炎",safeAlternative:"已自动调整为「隔晚交替（一晚疏通 / 隔晚抗老）」，严禁同晚叠涂"}),p.push("禁忌提醒：水杨酸/果酸与 A 醇严禁同晚叠加，请至少间隔 24 小时交替使用。"),R.push({...b,frequency:"每周 2 晚（与酸类/A醇严格错开不同晚）",guidance:`${b.guidance}【安全规则已自动错峰：请勿与酸类或A醇同晚使用】`,safetyAdjusted:!0}),V&&(j=!0),X&&(Q=!0);continue}(V&&D||H&&j)&&p.push("禁忌提醒：高浓度原型 VC 与酸类同涂 pH 过低易刺痛泛红，建议「早抗氧化、晚温和调理」错开。"),V&&(j=!0),X&&(Q=!0),H&&(D=!0),R.push(b)}return R},u=m(n.am||[],"AM"),S=m(n.pm||[],"PM"),y=S.map(x=>`${x.ingredient} ${x.guidance}`).join(" "),v=l.test(y)||c.test(y),T=u.some(x=>/防晒|SPF/i.test(`${x.step} ${x.ingredient}`));return v&&!T&&u.push({step:"广谱防晒（安全规则强制补齐）",ingredient:"广谱防晒 SPF30+ PA+++（敏感肌优先氧化锌/二氧化钛物化结合）",frequency:"每日日间出门前 15 分钟",guidance:"晚间含光敏/促更新活性成分，日间严格防晒是防止反黑与泛红的绝对前提。"}),{routine:{am:u,pm:S,weekly:(n.weekly||[]).map(x=>({...x,title:De(x.title||""),guidance:De(x.guidance||"")}))},safetyAudit:{passed:d.length===0,interceptCount:d.length,intercepted:d,conflictWarnings:p}}}function tn(n,r={}){let o=ra(n,r),e=sa(n,r),t=n.dimensions,i=[],c=[],l=[],h=[];o.triggered?(i.push({step:"极简清洁",ingredient:"32°C 左右温清水冲洗（无需起泡皂基）",frequency:"每日早晨",guidance:"最大限度减少皮脂膜二次剥脱。"},{step:"纯粹屏障修护",ingredient:"仿生脂质神经酰胺 + 角鲨烷（无香精、无酒精、无防腐刺激体系）",frequency:"每日早晚",guidance:"轻按上脸，不揉搓、不叠加多层精华。"},{step:"硬防晒优先",ingredient:"遮阳伞 + 防晒帽 + 防晒口罩（急性期减少涂抹类防晒摩擦）",frequency:"每日外出",guidance:"避免紫外线加重炎症与色沉。"}),c.push({step:"温和洁面",ingredient:"纯氨基酸表活洁面（低泡无摩擦）",frequency:"每日晚间",guidance:"停留不超过 20 秒即冲净，避免洗脸仪或去角质磨砂。"},{step:"舒缓修护保湿",ingredient:"泛醇（B5）+ 神经酰胺修护霜",frequency:"每日晚间",guidance:"暂停所有面膜、酸类、美白精华与抗老精华，优先等待皮肤科面诊。"}),h.push("严禁使用任何果酸、水杨酸、A醇、原型VC、清洁泥膜与撕拉鼻贴","避免高水温洗脸、蒸脸与过度敷贴片面膜（防止角质水合过度）")):(i.push({step:"温和洁面",ingredient:e.isOily&&!e.isSensitive?"氨基酸复配 APG 控油洁面":"纯氨基酸温和洁面（干敏可清水）",frequency:"每日早晨",guidance:e.isCombination?"重点轻揉 T 区与鼻翼 15 秒，双颊一带而过，避免洗后紧绷。":"水温控制在 30–34°C，洗后 3 分钟内完成保湿。"}),e.isSensitive||t.rednessCalm<72?i.push({step:"舒缓维稳精华",ingredient:"泛醇（B5）2%-5% + 积雪草苷 + 油橄榄叶/依克多因",frequency:"每日早晚",guidance:"针对双颊/局部泛红区重点轻拍，降低经皮水分流失与微炎症。"}):e.isPigmented||t.toneEvenness<76?i.push({step:"日间抗氧化提亮",ingredient:"烟酰胺 3%-5% + 温和 VC 衍生物（如乙基 VC / 抗坏血酸葡糖苷）或谷胱甘肽",frequency:"每日早晨",guidance:"协同防晒抵御日间自由基氧化暗沉，改善肤色不均。"}):t.oilBalance<72&&i.push({step:"轻盈控油调理",ingredient:"烟酰胺 2%-4% + PCA 锌",frequency:"每日早晨",guidance:"减少日间皮脂分泌氧化暗沉，缓解午后 T 区反光。"}),i.push({step:"分区保湿乳/霜",ingredient:e.isOily?"无油凝露（玻尿酸 + 神经酰胺）":"神经酰胺 + 角鲨烷修护霜",frequency:"每日早晨",guidance:e.isCombination?"T 区薄涂甚至可略过，双颊与眼周重点足量涂抹。":"全脸均匀锁水，为防晒打好柔顺底盘。"}),i.push({step:"广谱防晒（抗老淡斑第一核心）",ingredient:e.isSensitive?"纯物理或低敏物化结合防晒 SPF30–50 PA+++":"清爽成膜广谱防晒 SPF50+ PA++++",frequency:"每日出门前 15 分钟（单次约 1 枚一元硬币量）",guidance:"80% 的色斑、暗沉与光老化源自紫外线，无论晴阴均需坚持。"}),c.push({step:"晚间清洁",ingredient:"温和氨基酸洁面（若涂防水防晒先用温和卸妆乳/油乳化）",frequency:"每日晚间",guidance:"彻底乳化防晒残留但不过度揉搓，避免长闭口与破坏皮脂膜。"}),e.isSensitive?(c.push({step:"屏障修护与温和匀肤",ingredient:e.isPigmented?"传明酸 2%-3% + 神经酰胺 + 泛醇 B5":"神经酰胺 NP/AP/EOP（3:1:1 黄金配比）+ 积雪草修护精华",frequency:"每日晚间",guidance:"敏感底盘严守“低刺激渐进”，待泛红指标稳定至 75 分以上再考虑进阶。"}),h.push("敏感/易泛红期避开高浓度果酸（>5%）、水杨酸（>1%）、原型 VC 与中高浓度 A 醇","避开含高比例变性乙醇（Alcohol Denat.）与浓烈香精的爽肤水")):((t.oilBalance<72||t.poreSmoothness<72)&&c.push({step:"毛孔疏通与控油调理",ingredient:"水杨酸（BHA）0.5%-2% 或 温和壬二酸 10%-15%",frequency:"每周 2–3 晚（仅局部用于 T 区/毛孔粗大区）",guidance:"脂溶性疏通毛孔油脂栓，改善黑头与粗糙纹理，勿与 A 醇同晚叠加。"}),e.isWrinkleProne||t.fineLineFirmness<76?c.push({step:"晚间紧致淡纹核心",ingredient:"缓释视黄醇（A 醇）0.1%-0.3% 或 胜肽复合物（乙酰基六肽-8 + 蓝铜胜肽）",frequency:"从每周 2 晚起步，建立耐受后隔晚使用（与酸类错峰）",guidance:"晚间使用，避开眼睑边缘；若出现轻微起皮立即停用 3 天并厚涂修护霜。"}):(e.isPigmented||t.pigmentClarity<76)&&c.push({step:"晚间精准淡斑提亮",ingredient:"壬二酸 10% 或 传明酸 3% + 熊果苷 / 烟酰胺 5%",frequency:"每日或隔日晚间",guidance:"抑制黑色素转运并温和改善痘印（PIH）与局部肤色不均。"}),h.push("酸类（水杨酸/果酸）与维 A 醇严禁同晚叠加，防止化学性灼伤与脱皮","避免一天多次用皂基强力去油，否则易破坏皮脂膜引发“外油内干”")),c.push({step:"晚间封层修护",ingredient:e.isOily?"轻质神经酰胺保湿乳":"神经酰胺 + 胆固醇 + 游离脂肪酸修护面霜",frequency:"每日晚间最后一步",guidance:"锁住前序精华水分，在夜间皮肤修复黄金期巩固角质屏障。"}),!e.isSensitive&&t.oilBalance<74&&l.push({title:"T 区局部泥膜吸附",frequency:"每周 1 次，每次 ≤ 8 分钟",guidance:"高岭土/膨润土仅敷在出油与黑头明显的鼻翼与额头，半干即洗，切勿敷至开裂。"}),l.push({title:"同光同角度 14 天周期复测",frequency:"每 14 天一次",guidance:"角质代谢周期约 28 天，请在相同自然窗光、洗脸 15 分钟后素颜复测对比 6 维曲线。"}));let d=ca({am:i,pm:c,weekly:l},{isSensitive:e.isSensitive,barrierDamaged:!!r.barrierDamaged,redFlagTriggered:o.triggered}),p=["睡眠节律：23:30 前入睡有助于降低夜间皮质醇飙升导致的 T 区出油与微炎症泛红。","饮食控糖：减少高 GI 甜饮与脱脂甜奶摄入，可显著降低皮脂腺过度活跃与糖化暗沉。","物理卫生：每 5–7 天更换枕套，洗脸用一次性洁面巾轻按吸干，避免毛巾反复摩擦。"];return{baumann:e,redFlags:o,routine:d.routine,safetyAudit:d.safetyAudit,avoidList:h,lifestyle:p,complianceNotice:"合规说明：本报告基于光学像素特征与皮肤学公开循证知识生成，仅用于日常皮肤外观状态追踪与护肤参考，不构成医疗诊断或治疗依据。如存在持续加重皮损请及时前往正规医院皮肤科就诊。"}}var Ze=[{id:"water_clean",name:"白开水伪素颜",tag:"妈生清透感",swatch:"#E5B0A8",prompt:"化上极度自然清透的「白开水伪素颜妆」：轻薄水润雾面底妆（均匀肤色但保留真实肌肤质感，不过度磨皮）、极细棕色内眼线与根根分明自然睫毛、低饱和裸杏色微醺腮红轻扫面中、润泽清透裸豆沙水光唇釉、柔和毛流感野生眉。"},{id:"seoul_dew",name:"韩系水光纯欲",tag:"清潭洞女团感",swatch:"#F09BA8",prompt:"化上精致的「韩系清潭洞水光纯欲妆」：透亮水光肌底妆与自然苹果肌光泽、粉嫩收缩色膨胀色叠涂苹果肌与鼻尖微红、柔和粉棕微珠光卧蚕与太阳花纤长睫毛、镜面草莓粉红水光玻璃唇釉、轻盈柔和浅咖眉形。"},{id:"peach_tipsy",name:"日杂微醺蜜桃",tag:"减龄氛围感",swatch:"#F28E7B",prompt:"化上温柔元气的「日杂微醺蜜桃妆」：奶油清透半哑光底妆、大面积眼下到颧骨的元气蜜桃杏粉微醺腮红（轻带鼻梁连接感）、清淡暖橘粉眼影与自然卷翘睫毛、清透水润蜜桃乌龙果冻唇、毛茸茸自然弯眉。"},{id:"maillard",name:"美拉德氛围妆",tag:"秋冬高级感",swatch:"#B06A4B",prompt:"化上高级有质感的「小红书秋冬美拉德暖棕氛围妆」：细腻柔雾丝绒底妆与克制鼻影面中提亮、低饱和焦糖杏仁与深咖层次眼影（轻微拉长眼尾提升精致度）、暖杏烤奶色斜扫修容腮红、复古肉桂红棕丝绒唇釉、利落自然微挑眉。"},{id:"cool_heiress",name:"清冷破碎千金",tag:"显白高级脸",swatch:"#B96B7F",prompt:"化上高贵显白的「清冷千金氛围妆」：净澈冷调陶瓷柔光底妆、低饱和灰粉与碎钻微闪眼影加精致拉长细眼线与下至微晕染、清冷灰粉收缩色腮红、高级干枯玫瑰豆沙半哑光唇妆、清晰精致微弯细眉。"},{id:"hk_retro",name:"港风复古红唇",tag:"明艳大气场",swatch:"#A82E3A",prompt:"化上明艳大气的「90年代复古港风氛围妆」：高级柔雾白皙净面底妆、立体自然深邃大地色眼窝与微上扬精致黑棕眼线、低存在感暖杏修容腮红、浓郁显白复古正红丝绒红唇（唇峰清晰饱满）、浓密毛流感复古微拱野生眉。"}],qe=[{id:"keep",name:"保持原发型",desc:"只试妆不换头发",swatch:"#D8E3DF",prompt:"严格保持人物原有的发型、发带、发色与发际线100%不变。"},{id:"eight_bangs",name:"空气八字刘海",desc:"修饰颧骨额角",swatch:"#3A2E2B",prompt:"去掉发带，换为轻盈自然的韩系法式空气八字刘海配中长层次碎发（自然黑茶发色），柔和修饰额角与颧骨线条。"},{id:"seoul_wave",name:"韩系慵懒大波浪",desc:"显脸小温柔感",swatch:"#523B32",prompt:"去掉发带，换为蓬松高颅顶韩系慵懒大波浪长卷发（自然柔和黑茶深棕发色），发丝真实轻盈显脸小。"},{id:"sleek_bob",name:"清冷一刀切",desc:"利落高级脸",swatch:"#242326",prompt:"去掉发带，换为顺滑有光泽的齐下颌清冷挂耳一刀切短发（冷调自然黑发色），发尾利落修饰下颌线。"},{id:"ash_brown",name:"雾感冷茶棕",desc:"黄皮巨显白",swatch:"#7A6356",prompt:"去掉发带，换为小红书巨显白的雾感冷茶棕中长柔顺层次发，轻薄修饰碎发，质感真实自然不假发。"},{id:"collarbone_black",name:"黑茶锁骨发",desc:"日常百搭耐看",swatch:"#2F2624",prompt:"去掉发带，换为蓬松显发量的自然黑茶色锁骨发，发尾微微外翻灵动，配轻柔碎发修饰脸型。"}];function Be(n){return Ze.find(r=>r.id===n)||Ze[0]}function je(n){return qe.find(r=>r.id===n)||qe[0]}var Ft=[["keep","原发色","transparent"],["black","自然黑","#232222"],["tea","黑茶","#47342c"],["chestnut","栗棕","#884831"],["ash","冷茶棕","#806a5d"],["honey","蜜糖棕","#b7855b"]],ft={keep:["原发型",""],eight_bangs:["八字刘海","M6 36Q10 27 8 18C7 8 13 3 22 4C32 3 37 10 36 19Q34 31 39 36L28 36L30 23Q30 15 24 12L22 8Q21 15 14 18L14 36Z"],seoul_wave:["大波浪","M6 38Q1 34 6 28Q9 25 7 19C3 9 13 2 22 4C33 1 39 11 37 19Q34 25 39 29Q44 35 37 39L28 38L29 24Q34 14 24 11Q18 18 13 18Q11 23 16 30L15 39Z"],sleek_bob:["一刀切","M6 30L7 17Q8 4 22 4Q35 4 37 17L38 30H28L30 21L28 15Q25 13 21 10Q19 15 13 18L15 30Z"],ash_brown:["层次发","M5 39Q10 21 8 16Q8 3 23 4Q36 4 36 19L39 39L30 35L28 30L31 17Q24 16 18 11L13 18L15 29L12 37L10 34Z"],collarbone_black:["锁骨发","M4 34Q9 34 8 20Q7 4 22 4Q37 4 36 20Q35 34 40 34Q36 39 28 33L30 18L22 10L14 18L16 33Q8 39 4 34Z"]};function nn(n){return ft[n.hairId][0]+" · "+Ft.find(r=>r[0]===n.colorId)[1]}function la(n){let r=ft[n][1];return'<svg viewBox="0 0 44 44" aria-hidden="true">'+(r?'<path fill="#f4d7bf" d="M18 25h8v7l6 4q-10 5-20 0l6-4Z"/><ellipse cx="22" cy="19" rx="10" ry="11.5" fill="#f8dfcb"/><path fill="var(--hair-ink)" d="'+r+'"/><path d="M17 21q1 1 3 0m4 0q2 1 3 0m-7 5q2 1 4 0" fill="none" stroke="#935f4a" stroke-width=".9"/>':'<g stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round"><circle cx="22" cy="22" r="13"/><path d="M13 31 31 13"/></g>')+"</svg>"}var da=["清透","水光","蜜桃","暖棕","冷粉","红唇"];function It(n,r,o,e){let t=l=>document.getElementById(l),i=Ft.find(l=>l[0]===n.colorId);t("hairPresetGrid").style.setProperty("--hair-ink",n.colorId==="keep"?"#49372e":i[2]),t("selectedMakeupText").textContent=r.find(l=>l.id===n.makeupId).name,t("selectedHairText").textContent=ft[n.hairId][0],t("selectedColorText").textContent=i[1];let c=(l,h,d,p)=>{let m=t(l);if(!m.childElementCount)for(let[u,S]of d.entries()){let[y,v,T]=p(S,u),x=document.createElement("button");x.type="button",x.dataset[h]=y,x.className="preset-tile",x.innerHTML=T+'<span class="preset-title">'+v+"</span>",x.onclick=()=>{n[h]!==y&&(n[h]=y,e(),It(n,r,o,e))},m.append(x)}for(let u of m.children){let S=u.dataset[h]===n[h];u.classList.toggle("active",S),u.setAttribute("aria-pressed",String(S))}};c("makeupPresetGrid","makeupId",r,(l,h)=>[l.id,da[h],'<span class="preset-swatch" style="--tone:'+l.swatch+'"></span>']),c("hairPresetGrid","hairId",o,l=>[l.id,ft[l.id][0],la(l.id)]),c("colorPresetGrid","colorId",Ft,([l,h,d])=>[l,h,'<span class="preset-swatch" style="--tone:'+d+'"></span>'])}function z(n,r,o){return Math.max(r,Math.min(o,n))}var Lt=[{id:"symmetry",label:"面部对称度",short:"对称"},{id:"proportions",label:"三庭五眼",short:"比例"},{id:"eyes",label:"眉眼表现力",short:"眉眼"},{id:"nose",label:"鼻梁立体度",short:"鼻型"},{id:"lips",label:"唇形与人中",short:"唇形"},{id:"jawline",label:"下颌与骨相",short:"骨相"}];function an(n,r={}){let o=ht(n);if(!o.passed&&!r.allowForceAnalyze)return{status:"rejected",quality:o};let e=Ye(n,220),{width:t,height:i,data:c}=e,l=new Float32Array(t*i),h=new Uint8Array(t*i);for(let M=0;M<t*i;M++){let E=M*4,k=c[E],A=c[E+1],f=c[E+2];l[M]=Je(k,A,f),Re(k,A,f)&&(h[M]=1)}let d=o.faceBox,p=z(Math.floor(d.x*t),2,t-4),m=z(Math.ceil((d.x+d.width)*t),p+4,t-3),u=z(Math.floor(d.y*i),2,i-4),S=z(Math.ceil((d.y+d.height)*i),u+4,i-3),y=m-p,v=S-u,T=(p+m)*.5,x=0,O=0,R=0,j=Math.floor(y*.42),Q=u+Math.floor(v*.14),D=u+Math.floor(v*.88);for(let M=Q;M<=D;M++)for(let E=2;E<=j;E++){let k=Math.round(T-E),A=Math.round(T+E);k<0||A>=t||(x+=l[M*t+k],O+=l[M*t+A],R++)}let ee=R>0?(x-O)/R:0,b=0;for(let M=Q;M<=D;M++)for(let E=2;E<=j;E++){let k=Math.round(T-E),A=Math.round(T+E);if(k<0||A>=t)continue;let f=l[M*t+k]-ee*.85,g=l[M*t+A];b+=Math.abs(f-g)}let ae=R>0?b/R:18,V=Math.round(z(97-ae*.95,68,96)),X=(M,E,k,A,f)=>{let g=z(u+Math.floor(v*M),u+2,S-2),w=z(u+Math.floor(v*E),g+1,S-2),F=z(p+Math.floor(y*k),1,t-2),I=z(p+Math.floor(y*A),F+1,t-2),P=Math.round(u+v*f),_=1/0;for(let Y=g;Y<=w;Y++){let Z=0;for(let G=F;G<=I;G++)Z+=l[Y*t+G];let ge=Z/(I-F+1);ge<_&&(_=ge,P=Y)}return P},H=X(.28,.38,.2,.8,.33),L=X(.61,.71,.4,.6,.66),Ie=Math.max(1,H-u),Le=Math.max(1,L-H),be=Math.max(1,S-L),$e=Ie+Le+be,oe=Math.round(Ie/$e*100),ie=Math.round(Le/$e*100),me=100-oe-ie,xe=Math.abs(oe-33.3)+Math.abs(ie-33.3)+Math.abs(me-33.3),re=Math.round(z(96-xe*1.15,70,96)),fe=M=>{let E=z(u+Math.round(v*M),u,S),k=t,A=0;for(let f=p;f<=m;f++)h[E*t+f]===1&&(f<k&&(k=f),f>A&&(A=f));return A>k?A-k:y*.7},Ee=Math.max(1,fe(.52)),B=fe(.8)/Ee,U=v/Math.max(1,y),le="标准鹅蛋脸",$="轮廓流畅匀称，几乎百搭各类眉形与中长发造型。",te="seoul_dew",se="eight_bangs";B<.74&&U>=1.24?(le="精致心形 / 瓜子脸",$="下颌线条轻盈收尖，上镜自带精致立体感，微蓬松发尾更显高级。",te="cool_heiress",se="seoul_wave"):B>=.86&&U<1.24?(le="大气方圆脸",$="骨相撑得住面部软组织、极度抗老上镜，蓬松高颅顶与长弧度刘海最出彩。",te="maillard",se="eight_bangs"):U<1.18?(le="软萌幼态圆脸",$="面中饱满减龄显嫩，拉长微挑眉尾与轻盈锁骨发能瞬间拉高精致度。",te="peach_tipsy",se="collarbone_black"):U>=1.38&&(le="清冷舒展长鹅蛋脸",$="面部纵向线条优雅大气，横向扫开面中腮红与空气刘海能平衡中庭。",te="water_clean",se="ash_brown");let pe={symmetry:V,proportions:re,eyes:Math.round(z(76+(V-75)*.55+(re-75)*.25,74,93)),nose:Math.round(z(77+(re-75)*.5+(V-75)*.25,74,93)),lips:Math.round(z(78+(100-Math.abs(me-33)*2.2)*.14,75,93)),jawline:Math.round(z(76+(1-Math.abs(B-.76))*16,74,94))},Me=Object.values(pe).reduce((M,E)=>M+E,0)/Object.values(pe).length,Ce=Number(z(Me/10,7.2,9.3).toFixed(1)),de=Number(z(Ce+.8,Ce+.4,9.7).toFixed(1)),J=Math.round(z((Ce-6)*24+28,62,97)),Ae=[{label:"发际线",y:Number((u/i).toFixed(4))},{label:`上庭 ${oe}%`,y:Number((H/i).toFixed(4))},{label:`中庭 ${ie}%`,y:Number((L/i).toFixed(4))},{label:`下庭 ${me}%`,y:Number((S/i).toFixed(4))}],we=[];for(let M=0;M<=5;M++)we.push(Number(((p+y*M/5)/t).toFixed(4)));return{status:"analyzed",engineVersion:"face-geo-v1.0",quality:o,axisX:Number((T/t).toFixed(4)),faceBox:d,threeCourtRatio:{upper:oe,middle:ie,lower:me},threeCourtLines:Ae,fiveEyeLines:we,aspectRatio:Number(U.toFixed(2)),jawTaper:Number(B.toFixed(2)),faceShape:le,faceShapeNote:$,overallScore:Ce,potentialScore:de,percentile:J,subscores:pe,styleArchetype:U<1.2?"初恋幼态 · 清甜氛围系":"清冷舒展 · 耐看骨相系",highlights:[`左右中轴对称度达到 ${V} 分，正面镜头平衡感自然舒展。`,`三庭比例为 ${oe}% : ${ie}% : ${me}%，整体符合「${le}」的视觉协调基线。`],upgrades:[ie>=36?"中庭略占优势，可用横向面中腮红与卧蚕提亮缩短中庭留白，瞬间减龄显精致。":"加强眉峰微立体感与眼尾轻拉长，可进一步放大面部视觉重心。",$],stylingGuide:{browShape:U<1.2?"微挑小弓眉（拉长面部纵深）":"柔和自然平缓野生眉",hairAdvice:`${qe.find(M=>M.id===se)?.name||"空气八字刘海"}最修饰轮廓`,accessory:B>=.84?"细长流苏耳线（拉长下颌视觉）":"珍珠小圆环/水滴耳钉",cameraAngle:"略高于视线 10° 平视，微微侧转 15° 最显立体骨相"},recommendedTryon:{makeupId:te,hairId:se,reason:`最契合「${le}」轮廓，放大原生骨相优势`}}}var on=[{id:"ivory",code:"V6",name:"素白画报",tagline:"奶油白 · 香槟金 · 低饱和橄榄绿",audience:"年轻女性",wordmarkEn:"浅光",wordmarkCn:"",heroTitle:"素颜，自有光",heroSub:"一张照片，读懂你的肌肤。",heroImage:ASSETS["/themes/ivory.jpg"],swatches:["#FAF8F5","#EFEDE6","#4B5B44","#292720"],accent:"#4B5B44",accentSoft:"rgba(75,91,68,.15)",radarGrid:"rgba(75,91,68,.18)",radarText:"#676A5E",trendText:"#292720",isDark:!1,poster:{bgStops:["#FAF8F5","#F0EDE6","#E7E2D8"],frame:"#D3CABD",ink:"#292720",muted:"#746F64",accent:"#4B5B44",accentDeep:"#363B31",track:"#E5E1D7",divider:"#DCD6CB"}},{id:"rose",code:"V1",name:"法式珍珠玫瑰",tagline:"香奈儿山茶花 · 温柔高定杂志感",audience:"25–35岁精致轻奢女性，偏爱温柔高级、出片晒图感",wordmarkEn:"LUMIÈRE",wordmarkCn:"肌镜",heroTitle:"读懂肌肤的每一寸微光",heroSub:"素颜一拍完成六分区光学解析，定制不踩雷的早晚护肤配方。",heroImage:ASSETS["/hero-atelier.jpg"],swatches:["#FDFBFC","#F8EFF3","#A63D57","#24171D"],accent:"#A63D57",accentSoft:"rgba(166, 61, 87, 0.18)",radarGrid:"rgba(166, 61, 87, 0.16)",radarText:"#5F4B53",trendText:"#24171D",isDark:!1,poster:{bgStops:["#FDFBFC","#FAF0F4","#F3E4EB"],frame:"rgba(166, 61, 87, 0.22)",ink:"#24171D",muted:"#6E5A63",accent:"#A63D57",accentDeep:"#872B43",track:"rgba(36, 23, 29, 0.08)",divider:"rgba(36, 23, 29, 0.1)"}},{id:"swiss",code:"V2",name:"瑞士临床冰川白",tagline:"莱珀妮 / 修丽可 · 硬核成分党院线风",audience:"早C晚A硬核成分党、功效护肤与轻医美高客单人群",wordmarkEn:"DERMA LAB",wordmarkCn:"肌研",heroTitle:"皮肤光学临床评估",heroSub:"精准定位六大面部区域，用成分循证替代盲目试错。",heroImage:ASSETS["/themes/hero-swiss.svg"],swatches:["#F6F9FC","#EBF1F7","#1A53B8","#0E1A2B"],accent:"#1A53B8",accentSoft:"rgba(26, 83, 184, 0.16)",radarGrid:"rgba(26, 83, 184, 0.16)",radarText:"#495D78",trendText:"#0E1A2B",isDark:!1,poster:{bgStops:["#F7FAFD","#EEF4FA","#E3EDF8"],frame:"rgba(26, 83, 184, 0.22)",ink:"#0E1A2B",muted:"#4B5E78",accent:"#1A53B8",accentDeep:"#133F8D",track:"rgba(14, 26, 43, 0.08)",divider:"rgba(14, 26, 43, 0.1)"}},{id:"seoul",code:"V3",name:"韩系清透水光",tagline:"清潭洞皮肤科 · 奶油薄荷水光少女风",audience:"18–26岁年轻白领与大学生，喜爱清透水光与高频打卡分享",wordmarkEn:"浅光",wordmarkCn:"",heroTitle:"拍出你的水光底色",heroSub:"三秒看懂水油、泛红与毛孔，轻松养成素颜发光肌。",heroImage:ASSETS["/themes/hero-seoul.svg"],swatches:["#F6FBF9","#E5F5EE","#178870","#182924"],accent:"#178870",accentSoft:"rgba(23, 136, 112, 0.18)",radarGrid:"rgba(23, 136, 112, 0.16)",radarText:"#46645C",trendText:"#182924",isDark:!1,poster:{bgStops:["#F7FCF9","#EBF8F2","#DCF3EA"],frame:"rgba(23, 136, 112, 0.22)",ink:"#182924",muted:"#4E6B63",accent:"#178870",accentDeep:"#116856",track:"rgba(24, 41, 36, 0.08)",divider:"rgba(24, 41, 36, 0.1)"}},{id:"noir",code:"V4",name:"午夜黑金奢护",tagline:"赫莲娜黑绷带 · 暗夜黑曜石与香槟流金",audience:"贵妇抗老、熬夜急救与追求极高辨识度的轻熟龄人群",wordmarkEn:"NOIR ATELIER",wordmarkCn:"曜夜",heroTitle:"暗夜奢宠 焕亮肌底",heroSub:"高定夜间修护光学测肤，精准定制你的抗老维稳配方。",heroImage:ASSETS["/themes/hero-noir.svg"],swatches:["#121013","#1E1920","#D4AF7A","#F5EFE8"],accent:"#D4AF7A",accentSoft:"rgba(212, 175, 122, 0.22)",radarGrid:"rgba(212, 175, 122, 0.22)",radarText:"#C5B8AC",trendText:"#F5EFE8",isDark:!0,poster:{bgStops:["#121013","#1A161D","#251F24"],frame:"rgba(212, 175, 122, 0.34)",ink:"#F5EFE8",muted:"#B6A89C",accent:"#D4AF7A",accentDeep:"#E9C997",track:"rgba(245, 239, 232, 0.12)",divider:"rgba(212, 175, 122, 0.18)"}},{id:"celadon",code:"V5",name:"东方青瓷玉兰",tagline:"观夏 / 闻献 · 宋代青瓷新中式养肤美学",audience:"小红书新中式养肤、内调外养、东方静奢美学爱好者",wordmarkEn:"SUCI",wordmarkCn:"素瓷肌镜",heroTitle:"观肤如观玉 养颜先养本",heroSub:"六区光学辨识气色水油，以温和循证养出透亮好底。",heroImage:ASSETS["/themes/hero-celadon.svg"],swatches:["#FAF9F4","#EDF2EC","#376657","#B5453C"],accent:"#376657",accentSoft:"rgba(55, 102, 87, 0.18)",radarGrid:"rgba(55, 102, 87, 0.16)",radarText:"#53645C",trendText:"#1D2521",isDark:!1,poster:{bgStops:["#FAF9F4","#F1F4EE","#E4ECE5"],frame:"rgba(55, 102, 87, 0.24)",ink:"#1D2521",muted:"#596961",accent:"#376657",accentDeep:"#264B3F",track:"rgba(29, 37, 33, 0.08)",divider:"rgba(29, 37, 33, 0.1)"}}];function $t(n){return on.find(r=>r.id===n)||on[0]}var yt=!0,jt="skinlab_history_v1",dn="skinlab_settings_v2";var ao=!yt&&!window.isSecureContext,un="ivory",ua={OSPT:"外油内敏 · 脆皮玻璃肌",OSPW:"油敏初老 · 娇气发光肌",OSNT:"轻油易红 · 舒缓小甜肌",OSNW:"油敏抗老 · 丝绒稳护肌",ORPT:"元气油皮 · 易黑抛光肌",ORPW:"耐受油肌 · 进阶抗老肌",ORNT:"健康油光 · 清爽瓷感肌",ORNW:"耐受微油 · 紧致绸缎肌",DSPT:"干敏易暗 · 珍珠修护肌",DSPW:"干敏熟龄 · 奢养焕亮肌",DSNT:"娇嫩干敏 · 云朵屏障肌",DSNW:"干敏初老 · 柔润抚纹肌",DRPT:"清透耐受 · 易暗沉初光肌",DRPW:"干性耐受 · 提亮抗初老肌",DRNT:"天生好底 · 水光白瓷肌",DRNW:"干润耐受 · 优雅紧致肌"},s={currentImageUrl:null,currentImageData:null,isSample:!1,cameraStream:null,profile:{afterWashFeeling:"combination",sensitivity:"medium",pigmentTendency:"high",primaryGoal:"balanced",barrierDamaged:!1,redFlags:{severePainOrOozing:!1,nodularAcne:!1,changingMole:!1,acuteAllergy:!1}},settings:{autoAi:!1,autoSaveHistory:!0,showFaceGuide:!0},serverConfig:{vlm:{provider:"none",configured:!1,model:""}},latestReport:null,activeRoutineTab:"am",activeLayers:new Set(["zones","redness"]),compareSelection:[],currentThemeId:un,tryon:{mode:"preset",makeupId:"seoul_dew",hairId:"keep",colorId:"keep",sourceImageUrl:null,referenceImageUrl:null,resultImageUrl:null,usedReference:!1,sliderPct:50,guide:null},faceScore:{sourceImageUrl:null,sourceImageData:null,geo:null,rating:null,activeLayers:new Set(["courts","axis"])}},a=n=>document.getElementById(n);function rt(){return $t(s.currentThemeId)}function ha(n){let r=$t(n);s.currentThemeId=r.id,document.documentElement.setAttribute("data-theme",r.id),a("wordmarkEn")&&(a("wordmarkEn").textContent=r.wordmarkEn),a("wordmarkCn")&&(a("wordmarkCn").textContent=r.wordmarkCn),a("heroTitle")&&(a("heroTitle").textContent=r.heroTitle),a("heroSub")&&(a("heroSub").textContent=r.heroSub),a("heroArtImg")&&(a("heroArtImg").src=r.heroImage),s.latestReport&&kn(s.latestReport.cv.dimensions),a("tab-history")?.classList.contains("active")&&Fe()}function ma(){let r=new URLSearchParams(window.location.search).get("theme");ha(r||un)}function st(n){return ua[n]||"定制光学肤质画像"}var rn=null;function ve(n,r=2200){let o=a("globalToast");o&&(o.textContent=n,o.hidden=!1,clearTimeout(rn),rn=setTimeout(()=>{o.hidden=!0},r))}function hn(){a("prefAutoAi")&&(a("prefAutoAi").checked=!!s.settings.autoAi),a("prefAutoSave")&&(a("prefAutoSave").checked=!!s.settings.autoSaveHistory),a("prefFaceGuide")&&(a("prefFaceGuide").checked=!!s.settings.showFaceGuide);let n=document.querySelector("#faceGuide .mirror-oval");n&&(n.hidden=!s.settings.showFaceGuide)}function fa(){try{let n=localStorage.getItem(dn);if(n){let r=JSON.parse(n);for(let o of["autoSaveHistory","showFaceGuide"])typeof r?.[o]=="boolean"&&(s.settings[o]=r[o]);s.settings.autoAi=r?.cloudOptIn===!0&&r.autoAi===!0}}catch{}yt&&(s.settings.autoAi=!1),hn(),Ht()}function Et(){try{localStorage.setItem(dn,JSON.stringify({...s.settings,cloudOptIn:s.settings.autoAi}))}catch{ve("浏览器未保存偏好，本次设置仅在当前页面生效")}hn(),Ht()}function ot(){try{let n=localStorage.getItem(jt),r=n?JSON.parse(n):[];return Array.isArray(r)?r.filter(o=>o?.id&&o.dimensions):[]}catch{return[]}}var Dt=0;function mn(n){try{return localStorage.setItem(jt,JSON.stringify(n.slice(0,24))),!0}catch{return ve("保存失败，请检查浏览器存储空间或隐私设置"),!1}}function he(n){document.querySelectorAll(".tab-panel").forEach(o=>o.classList.remove("active")),document.querySelectorAll(".tab-item").forEach(o=>{o.classList.remove("active"),o.setAttribute("aria-selected","false")}),a(`tab-${n}`)?.classList.add("active"),a("btnSettings").setAttribute("aria-pressed",String(n==="settings"));let r=n==="report"?"scan":n;document.querySelector(`.tab-item[data-tab="${r}"]`)?.classList.add("active"),document.querySelector(`.tab-item[data-tab="${r}"]`)?.setAttribute("aria-selected","true"),(n!=="scan"||a("selfie").open)&&W(),window.scrollTo({top:0,behavior:"instant"}),n==="history"&&Fe(),n==="tryon"&&ka(),n==="face"&&(a("btnUseScan").hidden=!s.currentImageUrl||s.isSample)}function Ht(){let n=s.serverConfig.vlm||{},r=a("engineStatusText"),o=a("serverStatusBox"),e=s.settings.autoAi;r.textContent=s.isSample&&!s.cameraStream?"样图体验 · 不存入日记":e?"已开启云端复核 · 将上传照片":"本机分析 · 不上传照片",a("facePrivacy").textContent=e?"已开启云端复核，分析时会上传所选正脸照。":"用一张正脸照，在本机分析脸型和五官比例。",o&&(o.innerHTML=n.configured?`<strong>云端 AI 精评与试妆服务正常：</strong>当前模型 <code>${n.model}</code>，已就绪。`:"<strong>本机离线模式运行中：</strong>暂未配置云端 AI 密钥，6 分区测肤与三庭五眼测量仍可免费使用。")}function fn(){let n={tight:"干性偏紧",combination:"T区油两颊干",oily:"全脸易油",normal:"水油舒适"},r={low:"耐受",medium:"偶发泛红",high:"高敏感"},o={balanced:"稳屏障",oilPore:"控油毛孔",bright:"提亮淡印",antiAging:"淡纹紧致"};a("profileSummaryLine").textContent=`${n[s.profile.afterWashFeeling]} · ${r[s.profile.sensitivity]} · 目标${o[s.profile.primaryGoal]}`}function Pt(){W(),s.currentImageData=null,s.currentImageUrl=null,s.isSample=!1,a("previewImage").removeAttribute("src"),a("previewImage").hidden=!0,a("btnReupload").hidden=!0,a("qualityGateCard").hidden=!0,a("btnPrimaryAction").textContent="拍照测肤",St(),he("scan")}function St(){a("tab-scan").classList.toggle("capture-active",!!s.cameraStream||!!s.currentImageData),a("btnReupload").hidden=!s.currentImageData||!!s.cameraStream,a("btnOpenCamera").hidden=!!(s.currentImageData||s.cameraStream),a("flipPhoto").hidden=!s.currentImageData||!!s.cameraStream,a("btnRestartCamera").hidden=!s.currentImageData||!!s.cameraStream,a("btnSampleReport").hidden=!!(s.currentImageData||s.cameraStream||s.latestReport),a("btnViewLastReport").hidden=!s.latestReport||!!s.cameraStream;let n=rt();a("heroTitle").textContent=s.cameraStream?"正脸对准镜头":s.currentImageData?s.isSample?"样图体验":"确认测肤照片":n.heroTitle,a("heroSub").textContent=s.cameraStream?"保持自然光，关闭美颜和滤镜":s.currentImageData?"请检查光线是否均匀，五官是否清晰":n.heroSub,Ht()}var Se=0,Ke=0,pn=0,et="scan",vt=!1,gt=null,gn="qianguang.webViewfinder.v1",bt=!1;try{vt=localStorage.getItem(gn)==="reversed"}catch{}function sn(n){vt=n;try{localStorage.setItem(gn,n?"reversed":"original")}catch{}}function yn(){++Se,++Ke,cancelAnimationFrame(pn),clearTimeout(tt);let n=a("cameraVideo");n.pause(),n.srcObject=null,s.cameraStream?.getTracks().forEach(r=>r.stop()),s.cameraStream=null}function W(){yn(),bt=!1,a("selfie").close?.(),a("cameraFrame").width=720,a("btnPrimaryAction").disabled=!1,a("btnPrimaryAction").textContent=s.currentImageData?"开始测肤":"拍照测肤",St()}var tt;function Sn(n){a(n==="face"?"faceCameraInput":"cameraFileInput").click()}function He(n,r){if(n!==Se)return;W(),a("liveViewport").hidden=a("btnSnapPhoto").hidden=a("flipLive").hidden=!0,a("cameraAlternatives").hidden=!1,a("selfieTitle").textContent="浅光相机";let o={NotAllowedError:"请在浏览器的网站设置中允许浅光使用相机，再点重新连接。",NotReadableError:"相机可能正被其他应用使用。请关闭其他取景页面后重试。",NotFoundError:"没有检测到可用的摄像头，可从相册选择照片。",unsupported:"这个浏览器无法直接取景。请用 Safari 或 Chrome 打开，或改用系统拍照。"};a("cameraStatus").textContent=o[r?.name]||"没有收到相机画面，请重新连接或选择照片。",a("selfie").showModal()}function Bt(){let n=document.permissionsPolicy||document.featurePolicy;return!!navigator.mediaDevices?.getUserMedia&&n?.allowsFeature?.("camera")!==!1}function pa(){let n=Bt()&&location.protocol==="https:";a("cameraAvailability").textContent=n?"点拍照后允许访问前置相机。按快门时将直接定格当前画面。":"可用系统相机拍照，也可从相册选图。拍完请选择与取景方向一致的照片。"}function vn(){let n=a("cameraVideo");if(n.readyState<2||!n.videoWidth||!n.videoHeight)return;let r=a("cameraFrame"),o=r.getContext("2d"),e=Math.min(n.videoWidth,n.videoHeight*r.width/r.height),t=e*r.height/r.width;o.save(),vt&&(o.translate(r.width,0),o.scale(-1,1)),o.drawImage(n,(n.videoWidth-e)/2,(n.videoHeight-t)/2,e,t,0,0,r.width,r.height),o.restore(),a("btnSnapPhoto").disabled&&(clearTimeout(tt),a("cameraStatus").textContent="照片将保持当前画面的左右方向",a("btnSnapPhoto").disabled=!1,a("faceGuide").hidden=a("flipLive").hidden=!1)}async function pt(n="scan"){if(location.protocol!=="https:"||!Bt())return Sn(n);if(W(),et=n,a("cameraAlternatives").hidden=a("useSelfie").hidden=a("retakeSelfie").hidden=!0,!Bt())return He(Se,{name:"unsupported"});let r=Se;a("selfieTitle").textContent=n==="face"?"浅光相机 · 测脸":"浅光相机 · 测肤",a("cameraStatus").textContent="正在打开前置相机…",a("faceGuide").hidden=a("flipLive").hidden=a("btnSnapPhoto").disabled=!0,a("liveViewport").hidden=a("btnSnapPhoto").hidden=!1,a("selfie").showModal();try{let t=function(){if(r===Se){if(o.active===!1)return He(r);try{vn()}catch{return He(r)}pn=requestAnimationFrame(t)}};tt=setTimeout(()=>He(r),14e3);let o=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:{ideal:960},height:{ideal:1280}},audio:!1});if(r!==Se||document.hidden||!a("tab-"+n).classList.contains("active")){o.getTracks().forEach(i=>i.stop()),r===Se&&W();return}clearTimeout(tt),s.cameraStream=o;let e=a("cameraVideo");e.muted=!0,e.srcObject=o,tt=setTimeout(()=>He(r),8e3),await e.play(),t()}catch(o){He(r,o)}}function ga(){!s.cameraStream||a("btnSnapPhoto").disabled||(bt=!0,yn(),a("faceGuide").hidden=a("btnSnapPhoto").hidden=a("flipLive").hidden=!0,a("useSelfie").hidden=a("retakeSelfie").hidden=!1,a("cameraStatus").textContent="已定格，保留取景方向",a("useSelfie").focus({preventScroll:!0}))}function ya(){bt&&(bn(et,a("cameraFrame")),W())}function bn(n,r){n==="face"?(zt(),Wt(r)):Ct(r)}function xn(){gt=null,a("nativeChoice").close(),a("nativeOriginal").removeAttribute("src"),a("nativeReverse").removeAttribute("src")}function cn(n){if(!gt)return;let{target:r,image:o}=gt;xn();let e=document.createElement("canvas"),t=Math.min(1,960/Math.max(o.width,o.height));e.width=Math.max(1,Math.round(o.width*t)),e.height=Math.max(1,Math.round(o.height*t));let i=e.getContext("2d");n==="reverse"&&(i.translate(e.width,0),i.scale(-1,1)),i.drawImage(o,0,0,e.width,e.height),i.resetTransform(),bn(r,e)}async function Sa(n,r){if(!n)return;W();let o=Se;try{let e=await xt(n);if(o!==Se||!a("tab-"+r).classList.contains("active"))return;gt={target:r,image:e};let t=document.createElement("canvas"),i=Math.min(1,480/Math.max(e.width,e.height));t.width=Math.max(1,Math.round(e.width*i)),t.height=Math.max(1,Math.round(e.height*i)),t.getContext("2d").drawImage(e,0,0,t.width,t.height),a("nativeOriginal").src=a("nativeReverse").src=t.toDataURL("image/jpeg",.92),a("nativeChoice").showModal()}catch(e){o===Se&&ve(e.message)}}async function xt(n){let r=n instanceof File;if(r&&(n.size===0||n.size>30*1024*1024))throw new Error("请选择 30 MB 以内的有效照片");let o=r?await new Promise((e,t)=>{let i=new FileReader;i.onerror=()=>t(new Error("无法读取这张照片，请重新选择")),i.onabort=()=>t(new Error("读取已取消")),i.onload=()=>e(i.result),i.readAsDataURL(n)}):n;try{let e=new Image;return e.src=o,await e.decode(),e}catch{throw new Error("无法读取照片，请改用 JPG 或 PNG 图片")}}async function Nt(n,r=!1,o=!1){if(!n)return;W();let e=Ke,t=a("btnPrimaryAction");t.disabled=!0,t.textContent="正在读取照片…";try{let i=await xt(n);if(e!==Ke)return;let c=a("workCanvas"),l=Math.min(1,760/Math.max(i.width,i.height));c.width=Math.max(1,Math.round(i.width*l)),c.height=Math.max(1,Math.round(i.height*l));let h=c.getContext("2d");h.save(),h.drawImage(i,0,0,c.width,c.height),h.restore(),Ct(c,r),o&&await Ut()}catch(i){e===Ke&&ve(i.message)}finally{e===Ke&&(t.disabled=!1,t.textContent=s.currentImageData?"开始测肤":"拍照测肤")}}function Ct(n,r=!1){let e=n.getContext("2d").getImageData(0,0,n.width,n.height),t=n.toDataURL("image/jpeg",.9);s.tryon.sourceImageUrl&&s.tryon.sourceImageUrl===s.currentImageUrl&&it(t),s.currentImageData=e,s.currentImageUrl=t,s.isSample=r,document.querySelector(".scan-extras").open=!1,window.scrollTo(0,0);let i=a("previewImage");i.src=t,i.hidden=!1,a("qualityGateCard").hidden=!0,a("btnReupload").hidden=!1,a("btnPrimaryAction").textContent="开始测肤",St()}function va(n){if(W(),n==="darkBlur"){let o=a("workCanvas");o.width=360,o.height=420;let e=o.getContext("2d");e.fillStyle="#191618",e.fillRect(0,0,360,420),e.fillStyle="#2d2320",e.beginPath(),e.ellipse(180,210,95,128,0,0,Math.PI*2),e.fill(),Ct(o,!0);return}Nt(n==="oilyRed"?ASSETS["/samples/sample-oily-red.jpg"]:ASSETS["/samples/sample-balanced.jpg"],!0)}function ba(){return s.profile.barrierDamaged=a("flagBarrier").checked,s.profile.redFlags={severePainOrOozing:a("flagPain").checked,nodularAcne:a("flagNodular").checked,changingMole:a("flagMole").checked,acuteAllergy:a("flagAllergy").checked},JSON.parse(JSON.stringify(s.profile))}function Cn(n,r){n.innerHTML=r.map(o=>`
-      <div class="check-item ${o.status}">
+/**
+ * LUMIÈRE 肌镜主控制器（法式珍珠玫瑰高定版 + 小红书 3:4 晒图海报合成）
+ * 100% 复用 /core/ 独立核心视觉与成分安全引擎（与微信小程序完全同源）
+ */
+
+import { analyzeSkinImage, DIMENSION_META } from './core/skin-cv-engine.js';
+import { generateSkinPlan } from './core/baumann-routine-engine.js';
+import {
+  getHairPreset,
+  getMakeupPreset,
+  HAIR_PRESETS,
+  MAKEUP_PRESETS
+} from './core/makeover-presets.js?v=392';
+import { COLORS, hairLabel, renderStudio } from './studio.js?v=392';
+import { analyzeFaceGeometry, FACE_SUBSCORE_META } from './core/face-score-engine.js';
+import { DESIGN_THEMES, getThemeById } from './themes.js?v=392';
+
+const PRIVATE = document.documentElement.hasAttribute('data-private-camera');
+const STUDIO_URL = 'http://192.168.3.128:3210/?v=392';
+const STORAGE_KEY = 'skinlab_history_v1';
+const SETTINGS_KEY = 'skinlab_settings_v2';
+const CLIENT_APP_VERSION = 'v3.9.2';
+const LAN_CAMERA = !PRIVATE && !window.isSecureContext;
+const CAMERA_SITE = 'https://qianguang-mirror-3726.melodicswan2.chatgpt.site/';
+const DEFAULT_THEME_ID = 'ivory';
+
+/**
+ * 将专业 Baumann 16 型翻译成小红书女生一眼秒懂且爱分享的肤质人设昵称
+ */
+const XHS_PERSONA_MAP = {
+  OSPT: '外油内敏 · 脆皮玻璃肌',
+  OSPW: '油敏初老 · 娇气发光肌',
+  OSNT: '轻油易红 · 舒缓小甜肌',
+  OSNW: '油敏抗老 · 丝绒稳护肌',
+  ORPT: '元气油皮 · 易黑抛光肌',
+  ORPW: '耐受油肌 · 进阶抗老肌',
+  ORNT: '健康油光 · 清爽瓷感肌',
+  ORNW: '耐受微油 · 紧致绸缎肌',
+  DSPT: '干敏易暗 · 珍珠修护肌',
+  DSPW: '干敏熟龄 · 奢养焕亮肌',
+  DSNT: '娇嫩干敏 · 云朵屏障肌',
+  DSNW: '干敏初老 · 柔润抚纹肌',
+  DRPT: '清透耐受 · 易暗沉初光肌',
+  DRPW: '干性耐受 · 提亮抗初老肌',
+  DRNT: '天生好底 · 水光白瓷肌',
+  DRNW: '干润耐受 · 优雅紧致肌'
+};
+
+const state = {
+  currentImageUrl: null,
+  currentImageData: null,
+  isSample: false,
+  cameraStream: null,
+  profile: {
+    afterWashFeeling: 'combination',
+    sensitivity: 'medium',
+    pigmentTendency: 'high',
+    primaryGoal: 'balanced',
+    barrierDamaged: false,
+    redFlags: {
+      severePainOrOozing: false,
+      nodularAcne: false,
+      changingMole: false,
+      acuteAllergy: false
+    }
+  },
+  settings: {
+    autoAi: false,
+    autoSaveHistory: true,
+    showFaceGuide: true
+  },
+  serverConfig: {
+    vlm: { provider: 'none', configured: false, model: '' }
+  },
+  latestReport: null,
+  activeRoutineTab: 'am',
+  activeLayers: new Set(['zones', 'redness']),
+  compareSelection: [],
+  currentThemeId: DEFAULT_THEME_ID,
+  tryon: {
+    mode: 'preset', // 'preset' | 'reference'
+    makeupId: 'seoul_dew',
+    hairId: 'keep',
+    colorId: 'keep',
+    sourceImageUrl: null,
+    referenceImageUrl: null,
+    resultImageUrl: null,
+    usedReference: false,
+    sliderPct: 50,
+    guide: null
+  },
+  faceScore: {
+    sourceImageUrl: null,
+    sourceImageData: null,
+    geo: null,
+    rating: null,
+    activeLayers: new Set(['courts', 'axis']),
+
+  }
+};
+
+const $ = (id) => document.getElementById(id);
+
+function getCurrentTheme() {
+  return getThemeById(state.currentThemeId);
+}
+
+function applyDesignTheme(themeId) {
+  const theme = getThemeById(themeId);
+  state.currentThemeId = theme.id;
+  document.documentElement.setAttribute('data-theme', theme.id);
+  if ($('wordmarkEn')) $('wordmarkEn').textContent = theme.wordmarkEn;
+  if ($('wordmarkCn')) $('wordmarkCn').textContent = theme.wordmarkCn;
+  if ($('heroTitle')) $('heroTitle').textContent = theme.heroTitle;
+  if ($('heroSub')) $('heroSub').textContent = theme.heroSub;
+  if ($('heroArtImg')) $('heroArtImg').src = theme.heroImage;
+
+  if (state.latestReport) {
+    renderRadarSvg(state.latestReport.cv.dimensions);
+  }
+  if ($('tab-history')?.classList.contains('active')) {
+    renderHistoryPage();
+  }
+}
+
+function initDesignTheme() {
+  const params = new URLSearchParams(window.location.search);
+  const urlTheme = params.get('theme');
+  // 素白画报为正式默认主题；显式 theme 参数保留原画廊预览
+  applyDesignTheme(urlTheme || DEFAULT_THEME_ID);
+}
+
+function getPersonaName(code) {
+  return XHS_PERSONA_MAP[code] || '定制光学肤质画像';
+}
+
+let toastTimer = null;
+function showToast(text, duration = 2200) {
+  const el = $('globalToast');
+  if (!el) return;
+  el.textContent = text;
+  el.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    el.hidden = true;
+  }, duration);
+}
+
+function applyUserPrefsToUi() {
+  if ($('prefAutoAi')) $('prefAutoAi').checked = Boolean(state.settings.autoAi);
+  if ($('prefAutoSave')) $('prefAutoSave').checked = Boolean(state.settings.autoSaveHistory);
+  if ($('prefFaceGuide')) $('prefFaceGuide').checked = Boolean(state.settings.showFaceGuide);
+  const oval = document.querySelector('#faceGuide .mirror-oval');
+  if (oval) oval.hidden = !state.settings.showFaceGuide;
+}
+
+function loadSettings() {
+  try {
+    const raw = localStorage.getItem(SETTINGS_KEY);
+    if (raw) {
+      const prefs = JSON.parse(raw);
+      for (const key of ['autoSaveHistory', 'showFaceGuide']) {
+        if (typeof prefs?.[key] === 'boolean') state.settings[key] = prefs[key];
+      }
+      // 旧版本默认为 true，无法区分首次默认值和用户主动选择。
+      state.settings.autoAi = prefs?.cloudOptIn === true && prefs.autoAi === true;
+    }
+  } catch {
+    // 忽略损坏缓存
+  }
+  if (PRIVATE) state.settings.autoAi = false;
+  applyUserPrefsToUi();
+  updateEngineStatusBanner();
+}
+
+function saveSettings() {
+  try {
+    localStorage.setItem(SETTINGS_KEY, JSON.stringify({ ...state.settings, cloudOptIn: state.settings.autoAi }));
+  } catch {
+    showToast('浏览器未保存偏好，本次设置仅在当前页面生效')
+  }
+  applyUserPrefsToUi();
+  updateEngineStatusBanner();
+}
+
+function loadHistory() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    const records = raw ? JSON.parse(raw) : [];
+    return Array.isArray(records) ? records.filter(item => item?.id && item.dimensions) : [];
+  } catch {
+    return [];
+  }
+}
+
+let historyEpoch = 0;
+
+function saveHistory(list) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 24)));
+    return true;
+  } catch {
+    showToast('保存失败，请检查浏览器存储空间或隐私设置');
+    return false;
+  }
+}
+
+function switchTab(tabName) {
+  document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
+  document.querySelectorAll('.tab-item').forEach((b) => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+  $(`tab-${tabName}`)?.classList.add('active');
+  // 皮肤报告视图属于「测肤」主栏下属视图
+  $('btnSettings').setAttribute('aria-pressed', String(tabName === 'settings'));
+  const navTab = tabName === 'report' ? 'scan' : tabName;
+  document.querySelector(`.tab-item[data-tab="${navTab}"]`)?.classList.add('active');
+  document.querySelector(`.tab-item[data-tab="${navTab}"]`)?.setAttribute('aria-selected', 'true');
+  if (tabName !== 'scan' || $('selfie').open) stopCamera();
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  if (tabName === 'history') renderHistoryPage();
+  if (tabName === 'tryon') syncTryonSourceFromScan();
+  if (tabName === 'face') $('btnUseScan').hidden = !state.currentImageUrl || state.isSample;
+}
+
+async function fetchServerConfig() {
+  if (PRIVATE) return;
+  try {
+    const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
+    const data = await res.json();
+    if (data?.ok) {
+      state.serverConfig = data;
+      const verEl = $('appVersionText');
+      if (verEl) {
+        const srvVer = data.appVersion || CLIENT_APP_VERSION;
+        const theme = getCurrentTheme();
+        const brandLabel = [theme.wordmarkEn, theme.wordmarkCn].filter(Boolean).join(' ');
+        verEl.textContent =
+          srvVer.localeCompare(CLIENT_APP_VERSION, undefined, { numeric: true }) > 0
+            ? `当前 ${CLIENT_APP_VERSION} · 发现新版 ${srvVer}`
+            : `${brandLabel} · 当前版本 ${CLIENT_APP_VERSION}`;
+      }
+    }
+  } catch {
+    state.serverConfig = { vlm: { provider: 'none', configured: false, model: '' } };
+  }
+  updateEngineStatusBanner();
+  if (state.latestReport && !state.latestReport.reviewStarted) renderVlmCard(state.latestReport);
+}
+
+function updateEngineStatusBanner() {
+  const vlm = state.serverConfig.vlm || {};
+  const hint = $('engineStatusText');
+  const box = $('serverStatusBox');
+
+  const automatic = state.settings.autoAi;
+  hint.textContent = state.isSample && !state.cameraStream ? '样图体验 · 不存入日记'
+    : automatic ? '已开启云端复核 · 将上传照片' : '本机分析 · 不上传照片';
+  $('facePrivacy').textContent = automatic
+    ? '已开启云端复核，分析时会上传所选正脸照。'
+    : '用一张正脸照，在本机分析脸型和五官比例。';
+
+  if (box) {
+    box.innerHTML = vlm.configured
+      ? `<strong>云端 AI 精评与试妆服务正常：</strong>当前模型 <code>${vlm.model}</code>，已就绪。`
+      : `<strong>本机离线模式运行中：</strong>暂未配置云端 AI 密钥，6 分区测肤与三庭五眼测量仍可免费使用。`;
+  }
+}
+
+function updateProfileSummaryLine() {
+  const feelMap = { tight: '干性偏紧', combination: 'T区油两颊干', oily: '全脸易油', normal: '水油舒适' };
+  const sensMap = { low: '耐受', medium: '偶发泛红', high: '高敏感' };
+  const goalMap = { balanced: '稳屏障', oilPore: '控油毛孔', bright: '提亮淡印', antiAging: '淡纹紧致' };
+  $('profileSummaryLine').textContent = `${feelMap[state.profile.afterWashFeeling]} · ${sensMap[state.profile.sensitivity]} · 目标${goalMap[state.profile.primaryGoal]}`;
+}
+
+/* ==================== 拍照、上传与真实像素测试样例 ==================== */
+
+function startNewScan() {
+  stopCamera();
+  state.currentImageData = null;
+  state.currentImageUrl = null;
+  state.isSample = false;
+  $('previewImage').removeAttribute('src');
+  $('previewImage').hidden = true; $('btnReupload').hidden = true; $('qualityGateCard').hidden = true;
+  $('btnPrimaryAction').textContent = '拍照测肤';
+  updateCapturePresentation();
+  switchTab('scan');
+}
+
+function updateCapturePresentation() {
+  $('tab-scan').classList.toggle('capture-active', !!state.cameraStream || !!state.currentImageData);
+  $('btnReupload').hidden = !state.currentImageData || Boolean(state.cameraStream);
+  $('btnOpenCamera').hidden = Boolean(state.currentImageData || state.cameraStream);
+  $('flipPhoto').hidden = !state.currentImageData || Boolean(state.cameraStream);
+  $('btnRestartCamera').hidden = !state.currentImageData || !!state.cameraStream;
+  $('btnSampleReport').hidden = Boolean(state.currentImageData || state.cameraStream || state.latestReport);
+  $('btnViewLastReport').hidden = !state.latestReport || Boolean(state.cameraStream);
+  const theme = getCurrentTheme();
+  $('heroTitle').textContent = state.cameraStream ? '正脸对准镜头' : state.currentImageData ? (state.isSample ? '样图体验' : '确认测肤照片') : theme.heroTitle;
+  $('heroSub').textContent = state.cameraStream ? '保持自然光，关闭美颜和滤镜' : state.currentImageData ? '请检查光线是否均匀，五官是否清晰' : theme.heroSub;
+  updateEngineStatusBanner();
+}
+
+let cameraRequest = 0;
+let scanRequest = 0;
+let paintHandle = 0;
+let cameraTarget = 'scan';
+let reverseLive = false;
+let pendingNative = null;
+const directionKey = 'qianguang.webViewfinder.v1';
+let frozen = false;
+try { reverseLive = localStorage.getItem(directionKey) === 'reversed'; } catch {}
+
+function saveViewDirection(reverse) {
+  reverseLive = reverse;
+  try { localStorage.setItem(directionKey, reverse ? 'reversed' : 'original'); } catch {}
+}
+
+function releaseCameraStream() {
+  ++cameraRequest;
+  ++scanRequest;
+  cancelAnimationFrame(paintHandle);
+  clearTimeout(cameraTimeout);
+  const video = $('cameraVideo');
+  video.pause();
+  video.srcObject = null;
+  state.cameraStream?.getTracks().forEach(track => track.stop());
+  state.cameraStream = null;
+}
+
+function stopCamera() {
+  releaseCameraStream();
+  frozen = false;
+  $('selfie').close();
+  $('cameraFrame').width = 720;
+  $('btnPrimaryAction').disabled = false;
+  $('btnPrimaryAction').textContent = state.currentImageData ? '开始测肤' : '拍照测肤';
+  updateCapturePresentation();
+}
+
+let cameraTimeout;
+function nativePicker(target) {
+  $(target === 'face' ? 'faceCameraInput' : 'cameraFileInput').click();
+}
+
+function cameraFailure(request, error) {
+  if (request !== cameraRequest) return;
+  stopCamera();
+  $('liveViewport').hidden = $('btnSnapPhoto').hidden = $('flipLive').hidden = true;
+  $('cameraAlternatives').hidden = false;
+  $('selfieTitle').textContent = '浅光相机';
+  const messages = {
+    NotAllowedError:'请在浏览器的网站设置中允许浅光使用相机，再点重新连接。',
+    NotReadableError:'相机可能正被其他应用使用。请关闭其他取景页面后重试。',
+    NotFoundError:'没有检测到可用的摄像头，可从相册选择照片。',
+    unsupported:'这个浏览器无法直接取景。请用 Safari 或 Chrome 打开，或改用系统拍照。'
+  };
+  $('cameraStatus').textContent = messages[error?.name] || '没有收到相机画面，请重新连接或选择照片。';
+  $('selfie').showModal();
+}
+
+function cameraSupported() {
+  const policy = document.permissionsPolicy || document.featurePolicy;
+  return Boolean(navigator.mediaDevices?.getUserMedia) && policy?.allowsFeature?.('camera') !== false;
+}
+
+function initCaptureEntry() {
+  $('localScanShot').hidden = $('localFaceShot').hidden = !LAN_CAMERA;
+  $('localScanShot').onclick = () => nativePicker('scan');
+  $('localFaceShot').onclick = () => nativePicker('face');
+  $('cameraAvailability').textContent = LAN_CAMERA
+    ? '拍照会进入浅光 HTTPS 版，首次使用可能需要登录。两边的照片和日记分开保存。点「系统拍照」可留在当前页面。'
+    : cameraSupported() ? '当前浏览器支持网页取景。首次打开时请允许相机权限。'
+      : '当前浏览器不支持网页取景，可选择系统拍照或从相册导入。';
+  if (!PRIVATE || !window.isSecureContext || window.top !== window) return;
+  const entry = new URL(location.href);
+  const target = entry.searchParams.get('page');
+  if (entry.searchParams.get('camera') !== '1' || !['face','scan'].includes(target)) return;
+  // A deliberate camera deep link is consumed once. Reloads and back navigation do not re-open it.
+  entry.searchParams.delete('camera');
+  history.replaceState(history.state, '', entry);
+  if (performance.getEntriesByType('navigation')[0]?.type === 'back_forward') return;
+  const begin = () => {
+    if (document.hidden) return;
+    document.removeEventListener('visibilitychange', begin);
+    if ($('tab-' + target).classList.contains('active')) openCamera(target);
+  };
+  if (document.hidden) document.addEventListener('visibilitychange', begin);
+  else begin();
+}
+
+// The video is only a frame source. The visible bitmap is also the shutter buffer.
+function drawCameraFrame() {
+  const video = $('cameraVideo');
+  if (video.readyState < 2 || !video.videoWidth || !video.videoHeight) return;
+  const frame = $('cameraFrame');
+  const ctx = frame.getContext('2d');
+  const width = Math.min(video.videoWidth, video.videoHeight * frame.width / frame.height);
+  const height = width * frame.height / frame.width;
+  ctx.save();
+  if (reverseLive) { ctx.translate(frame.width, 0); ctx.scale(-1, 1); }
+  ctx.drawImage(video, (video.videoWidth-width)/2, (video.videoHeight-height)/2,
+    width, height, 0, 0, frame.width, frame.height);
+  ctx.restore();
+  if ($('btnSnapPhoto').disabled) {
+    clearTimeout(cameraTimeout);
+    $('cameraStatus').textContent = '照片将保持当前画面的左右方向';
+    $('btnSnapPhoto').disabled = false;
+    $('faceGuide').hidden = $('flipLive').hidden = false;
+  }
+}
+
+async function openCamera(target = 'scan') {
+  if (LAN_CAMERA) {
+    // Use the trusted top-level HTTPS page. Never forward the old URL or any user content.
+    const next = new URL(CAMERA_SITE);
+    next.searchParams.set('v', CLIENT_APP_VERSION.slice(1).replaceAll('.', ''));
+    next.searchParams.set('page', target === 'face' ? 'face' : 'scan');
+    next.searchParams.set('camera', '1');
+    const link = document.createElement('a');
+    link.href = next.href;
+    link.referrerPolicy = 'no-referrer';
+    link.rel = 'noreferrer';
+    link.click();
+    return;
+  }
+  stopCamera();
+  cameraTarget = target;
+  $('cameraAlternatives').hidden = $('useSelfie').hidden = $('retakeSelfie').hidden = true;
+  if (!cameraSupported()) return cameraFailure(cameraRequest, {name:'unsupported'});
+  const request = cameraRequest;
+  $('selfieTitle').textContent = target === 'face' ? '浅光相机 · 测脸' : '浅光相机 · 测肤';
+  $('cameraStatus').textContent = '正在打开前置相机…';
+  $('faceGuide').hidden = $('flipLive').hidden = $('btnSnapPhoto').disabled = true;
+  $('liveViewport').hidden = $('btnSnapPhoto').hidden = false;
+  $('selfie').showModal();
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({
+      video: {facingMode:'user', width:{ideal:960}, height:{ideal:1280}}, audio:false
+    });
+    if (request !== cameraRequest || document.hidden || !$('tab-' + target).classList.contains('active')) {
+      stream.getTracks().forEach(track => track.stop());
+      if (request === cameraRequest) stopCamera();
+      return;
+    }
+    state.cameraStream = stream;
+    const video = $('cameraVideo');
+    video.muted = true;
+    video.srcObject = stream;
+    cameraTimeout = setTimeout(() => cameraFailure(request), 8000);
+    await video.play();
+    function paint() {
+      if (request !== cameraRequest) return;
+      if (stream.active === false) return cameraFailure(request);
+      try { drawCameraFrame(); } catch { return cameraFailure(request); }
+      paintHandle = requestAnimationFrame(paint);
+    }
+    paint();
+  } catch (err) { cameraFailure(request, err); }
+}
+
+function snapFromCamera() {
+  if (!state.cameraStream || $('btnSnapPhoto').disabled) return;
+  // Stop the stream, leaving the on-screen bitmap and its position untouched.
+  frozen = true;
+  releaseCameraStream();
+  $('faceGuide').hidden = $('btnSnapPhoto').hidden = $('flipLive').hidden = true;
+  $('useSelfie').hidden = $('retakeSelfie').hidden = false;
+  $('cameraStatus').textContent = '已定格，保留取景方向';
+  $('useSelfie').focus({preventScroll:true});
+}
+
+function useSelfie() {
+  if (!frozen) return;
+  // Both consumers read the same displayed canvas synchronously before it is cleared.
+  acceptPhoto(cameraTarget, $('cameraFrame'));
+  stopCamera();
+}
+
+function acceptPhoto(target, canvas) {
+  if (target === 'face') {
+    resetFacePhoto();
+    setFaceCanvas(canvas);
+  } else {
+    ingestCanvasAsCurrentImage(canvas);
+  }
+}
+
+function discardNative() {
+  pendingNative = null;
+  $('nativeChoice').close();
+  $('nativeOriginal').removeAttribute('src');
+  $('nativeReverse').removeAttribute('src');
+}
+
+function acceptNative(direction) {
+  if (!pendingNative) return;
+  const {target, image} = pendingNative;
+  discardNative();
+  const canvas = document.createElement('canvas');
+  const ratio = Math.min(1, 960 / Math.max(image.width, image.height));
+  canvas.width = Math.max(1, Math.round(image.width * ratio));
+  canvas.height = Math.max(1, Math.round(image.height * ratio));
+  const ctx = canvas.getContext('2d');
+  if (direction === 'reverse') { ctx.translate(canvas.width, 0); ctx.scale(-1, 1); }
+  ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+  ctx.resetTransform();
+  acceptPhoto(target, canvas);
+}
+
+async function readNativePhoto(file, target) {
+  if (!file) return;
+  stopCamera();
+  const request = cameraRequest;
+  try {
+    const image = await readImage(file);
+    if (request !== cameraRequest || !$('tab-' + target).classList.contains('active')) return;
+    pendingNative = {target, image};
+    const preview = document.createElement('canvas');
+    const ratio = Math.min(1, 480 / Math.max(image.width, image.height));
+    preview.width = Math.max(1, Math.round(image.width * ratio));
+    preview.height = Math.max(1, Math.round(image.height * ratio));
+    preview.getContext('2d').drawImage(image, 0, 0, preview.width, preview.height);
+    $('nativeOriginal').src = $('nativeReverse').src = preview.toDataURL('image/jpeg', .92);
+    $('nativeChoice').showModal();
+  } catch (error) {
+    if (request === cameraRequest) showToast(error.message);
+  }
+}
+
+async function readImage(source) {
+  const local = source instanceof File;
+  if (local && (source.size === 0 || source.size > 30 * 1024 * 1024)) {
+    throw new Error('请选择 30 MB 以内的有效照片');
+  }
+  const url = local ? URL.createObjectURL(source) : source;
+  try {
+    const image = new Image();
+    image.src = url;
+    await image.decode();
+    return image;
+  } catch {
+    throw new Error('无法读取照片，请改用 JPG 或 PNG 图片');
+  } finally {
+    if (local) URL.revokeObjectURL(url);
+  }
+}
+
+async function loadUploadedFile(file, sample = false, analyze = false) {
+  if (!file) return;
+  stopCamera();
+  const token = scanRequest;
+  const btn = $('btnPrimaryAction');
+  btn.disabled = true;
+  btn.textContent = '正在读取照片…';
+  try {
+    const img = await readImage(file);
+    if (token !== scanRequest) return;
+    const canvas = $('workCanvas');
+    const scale = Math.min(1, 760 / Math.max(img.width, img.height));
+    canvas.width = Math.max(1, Math.round(img.width * scale));
+    canvas.height = Math.max(1, Math.round(img.height * scale));
+    const context = canvas.getContext('2d');
+    context.save();
+    context.drawImage(img, 0, 0, canvas.width, canvas.height);
+    context.restore();
+    ingestCanvasAsCurrentImage(canvas, sample);
+    if (analyze) await runAnalysis();
+  } catch (error) {
+    if (token === scanRequest) showToast(error.message);
+  } finally {
+    if (token === scanRequest) {
+      btn.disabled = false;
+      btn.textContent = state.currentImageData ? '开始测肤' : '拍照测肤';
+    }
+  }
+}
+
+function ingestCanvasAsCurrentImage(canvas, sample = false) {
+  const ctx = canvas.getContext('2d');
+  const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  const dataUrl = canvas.toDataURL('image/jpeg', 0.9);
+  if (state.tryon.sourceImageUrl && state.tryon.sourceImageUrl === state.currentImageUrl) setTryonSource(dataUrl);
+  state.currentImageData = imageData;
+  state.currentImageUrl = dataUrl;
+  state.isSample = sample;
+  document.querySelector('.scan-extras').open = false;
+  window.scrollTo(0, 0);
+
+  const preview = $('previewImage');
+  preview.src = dataUrl;
+  preview.hidden = false;
+  $('qualityGateCard').hidden = true;
+  $('btnReupload').hidden = false;
+  $('btnPrimaryAction').textContent = '开始测肤';
+  updateCapturePresentation();
+}
+
+/**
+ * 加载真实自然光素颜示范人像（或暗光失焦门禁测试图），送入同一套像素级 CV 算法实测
+ */
+function generateSyntheticSample(kind) {
+  stopCamera();
+  if (kind === 'darkBlur') {
+    const canvas = $('workCanvas');
+    canvas.width = 360;
+    canvas.height = 420;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#191618';
+    ctx.fillRect(0, 0, 360, 420);
+    ctx.fillStyle = '#2d2320';
+    ctx.beginPath();
+    ctx.ellipse(180, 210, 95, 128, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ingestCanvasAsCurrentImage(canvas, true);
+    return;
+  }
+
+  const sampleUrl = kind === 'oilyRed' ? './samples/sample-oily-red.jpg' : './samples/sample-balanced.jpg';
+  loadUploadedFile(sampleUrl, true);
+}
+
+/* ==================== 执行分析 ==================== */
+
+function collectProfile() {
+  state.profile.barrierDamaged = $('flagBarrier').checked;
+  state.profile.redFlags = {
+    severePainOrOozing: $('flagPain').checked,
+    nodularAcne: $('flagNodular').checked,
+    changingMole: $('flagMole').checked,
+    acuteAllergy: $('flagAllergy').checked
+  };
+  return JSON.parse(JSON.stringify(state.profile));
+}
+
+function renderQualityChecks(container, checks) {
+  container.innerHTML = checks
+    .map(
+      (c) => `
+      <div class="check-item ${c.status}">
         <div class="check-item-top">
-          <span>${o.label}</span>
-          <span>${o.status==="pass"?"通过":o.status==="warn"?"提示":"未达标"}</span>
+          <span>${c.label}</span>
+          <span>${c.status === 'pass' ? '通过' : c.status === 'warn' ? '提示' : '未达标'}</span>
         </div>
-        <div class="check-item-val">${o.valueText}</div>
-        <div class="check-item-adv">${o.advice}</div>
-      </div>`).join("")}async function Ut({allowForceAnalyze:n=!1}={}){if(!s.currentImageData){a("fileInput").click();return}let r=ba(),o=a("btnPrimaryAction");o.disabled=!0,o.textContent="正在解析六分区微光...";try{let e=en(s.currentImageData,{allowForceAnalyze:n});if(e.status==="rejected"){a("qualityGateCard").hidden=!1,Cn(a("qualityChecksList"),e.quality.checks),a("qualityGateCard").scrollIntoView({behavior:"smooth",block:"center"});return}a("qualityGateCard").hidden=!0;let t=tn(e,r),i={id:`rep_${Date.now()}`,createdAt:new Date().toISOString(),imageUrl:s.currentImageUrl,isSample:s.isSample,profile:r,cv:e,plan:t,vlm:null};s.latestReport=i,St(),xa(i),he("report"),s.settings.autoSaveHistory&&!i.isSample&&$a(i)}catch(e){ve("分析失败，请换一张清晰的正脸照"),console.error(e)}finally{o.disabled=!1,o.textContent=s.currentImageData?"开始测肤":"拍照测肤"}}function xa(n){a("reportEmpty").hidden=!0,a("reportContent").hidden=!1,a("reportTitle").textContent=n.isSample?"样图测肤报告":"我的肌肤报告",a("btnReportScan").textContent=n.isSample?"测测我的":"重新测肤",a("reportContext").textContent=n.isSample?"仅供体验 · 不上传照片，不计入个人日记":s.settings.autoSaveHistory?"正在保存到本机日记…":"本次未开启自动保存",a("reportPortrait").hidden=!n.imageUrl,n.imageUrl&&(a("reportPortrait").src=n.imageUrl);let{cv:r,plan:o}=n,e=a("reportRedFlagCard");o.redFlags.triggered?(e.hidden=!1,a("reportRedFlagList").innerHTML=o.redFlags.alerts.map(i=>`<li>${i}</li>`).join(""),a("reportRedFlagAction").textContent=o.redFlags.action):e.hidden=!0,a("reportLowConfidenceCard").hidden=!r.lowConfidence,a("overallScoreNum").textContent=r.overallScore,a("personaNickname").textContent=st(o.baumann.code),a("baumannAcademic").textContent=o.baumann.title,a("itaSummary").textContent=`ITA° ${r.ita.angle}° · ${r.ita.label}`,a("baumannSummary").textContent=o.baumann.summary,a("topConcernLine").textContent=`优先关注 · ${r.topConcerns.map(i=>i.label).join("、")}`,wn(n),kn(r.dimensions),a("dimensionBars").innerHTML=ke.map(i=>{let c=r.dimensions[i.id],l=c>=80?"#2D7A67":c>=65?"#B57632":"#C13D4D";return`
+        <div class="check-item-val">${c.valueText}</div>
+        <div class="check-item-adv">${c.advice}</div>
+      </div>`
+    )
+    .join('');
+}
+
+async function runAnalysis({ allowForceAnalyze = false } = {}) {
+  if (!state.currentImageData) {
+    $('fileInput').click();
+    return;
+  }
+  const profile = collectProfile();
+  const btn = $('btnPrimaryAction');
+  btn.disabled = true;
+  btn.textContent = '正在解析六分区微光...';
+
+  try {
+    const cvResult = analyzeSkinImage(state.currentImageData, { allowForceAnalyze });
+    if (cvResult.status === 'rejected') {
+      $('qualityGateCard').hidden = false;
+      renderQualityChecks($('qualityChecksList'), cvResult.quality.checks);
+      $('qualityGateCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    $('qualityGateCard').hidden = true;
+    const plan = generateSkinPlan(cvResult, profile);
+
+    const report = {
+      id: `rep_${Date.now()}`,
+      createdAt: new Date().toISOString(),
+      imageUrl: state.currentImageUrl,
+      isSample: state.isSample,
+      profile,
+      cv: cvResult,
+      plan,
+      vlm: null
+    };
+
+    state.latestReport = report;
+    updateCapturePresentation();
+    renderReportPage(report);
+    switchTab('report');
+    if (state.settings.autoSaveHistory && !report.isSample) saveReportToHistory(report);
+    if (!report.isSample && state.settings.autoAi) reviewIfEnabled(report);
+  } catch (error) {
+    showToast('分析失败，请换一张清晰的正脸照');
+    console.error(error);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = state.currentImageData ? '开始测肤' : '拍照测肤';
+  }
+}
+
+async function reviewIfEnabled(report) {
+  await fetchServerConfig();
+  if (report === state.latestReport && state.serverConfig.vlm?.configured &&
+      state.settings.autoAi && state.currentImageUrl === report.imageUrl && !report.reviewStarted) {
+    await fetchVlmReview(report);
+  }
+}
+
+async function fetchVlmReview(report) {
+  if (report !== state.latestReport || report.isSample || report.reviewStarted) return;
+  report.reviewStarted = true;
+  const badge = $('vlmBadge');
+  const body = $('vlmBody');
+  badge.textContent = '云端复核中...';
+  body.innerHTML = '<p class="muted">正在结合六分区光学锚点与原图生成多模态复核，请稍候...</p>';
+
+  try {
+    const res = await fetch('/api/analyze-vlm', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        imageBase64: report.imageUrl,
+        mimeType: 'image/jpeg',
+        cvResult: report.cv,
+        profile: report.profile,
+        baumann: report.plan.baumann,
+        redFlags: report.plan.redFlags
+      })
+    });
+    const data = await res.json();
+    if (state.latestReport !== report) return;
+    if (data.ok && data.result) {
+      report.vlm = { provider: data.provider, model: data.model, ...data.result };
+      renderVlmCard(report);
+    } else {
+      throw new Error('云端未返回结果');
+    }
+  } catch {
+    if (state.latestReport !== report) return;
+    report.reviewStarted = false;
+    renderVlmCard(report);
+    badge.textContent = '复核失败，已保留本机报告';
+  }
+}
+
+/* ==================== 报告页渲染 ==================== */
+
+function renderReportPage(report) {
+  $('reportEmpty').hidden = true;
+  $('reportContent').hidden = false;
+  $('reportTitle').textContent = report.isSample ? '样图测肤报告' : '我的肌肤报告';
+  $('btnReportScan').textContent = report.isSample ? '测测我的' : '重新测肤';
+  $('reportContext').textContent = report.isSample ? '仅供体验 · 不上传照片，不计入个人日记'
+    : state.settings.autoSaveHistory ? '正在保存到本机日记…' : '本次未开启自动保存';
+  $('reportPortrait').hidden = !report.imageUrl;
+  if (report.imageUrl) $('reportPortrait').src = report.imageUrl;
+
+  const { cv, plan } = report;
+
+  const rfCard = $('reportRedFlagCard');
+  if (plan.redFlags.triggered) {
+    rfCard.hidden = false;
+    $('reportRedFlagList').innerHTML = plan.redFlags.alerts.map((a) => `<li>${a}</li>`).join('');
+    $('reportRedFlagAction').textContent = plan.redFlags.action;
+  } else {
+    rfCard.hidden = true;
+  }
+  $('reportLowConfidenceCard').hidden = !cv.lowConfidence;
+
+  $('overallScoreNum').textContent = cv.overallScore;
+  $('personaNickname').textContent = getPersonaName(plan.baumann.code);
+  $('baumannAcademic').textContent = plan.baumann.title;
+  $('itaSummary').textContent = `ITA° ${cv.ita.angle}° · ${cv.ita.label}`;
+  $('baumannSummary').textContent = plan.baumann.summary;
+  $('topConcernLine').textContent = `优先关注 · ${cv.topConcerns.map(c => c.label).join('、')}`;
+
+  renderOverlayCanvas(report);
+  renderRadarSvg(cv.dimensions);
+
+  $('dimensionBars').innerHTML = DIMENSION_META.map((m) => {
+    const val = cv.dimensions[m.id];
+    const color = val >= 80 ? '#2D7A67' : val >= 65 ? '#B57632' : '#C13D4D';
+    return `
       <div class="dim-row">
-        <span>${i.label}</span>
-        <div class="dim-track"><div class="dim-fill" style="width:${c}%;background:${l}"></div></div>
-        <span class="dim-val" style="color:${l}">${c}</span>
-      </div>`}).join(""),a("comboHint").textContent=r.isCombinationPattern?`检测到混合肌水油差异（双颊控油分高于 T 区 ${r.tZoneVsCheekOilDiff} 分），建议 T 区清透控油、两颊温柔保湿。`:"全脸水油分布相对均衡，可针对薄弱区域重点护理。",a("zoneGrid").innerHTML=Object.values(r.zones).map(i=>`
+        <span>${m.label}</span>
+        <div class="dim-track"><div class="dim-fill" style="width:${val}%;background:${color}"></div></div>
+        <span class="dim-val" style="color:${color}">${val}</span>
+      </div>`;
+  }).join('');
+
+  $('comboHint').textContent = cv.isCombinationPattern
+    ? `检测到混合肌水油差异（双颊控油分高于 T 区 ${cv.tZoneVsCheekOilDiff} 分），建议 T 区清透控油、两颊温柔保湿。`
+    : '全脸水油分布相对均衡，可针对薄弱区域重点护理。';
+
+  $('zoneGrid').innerHTML = Object.values(cv.zones)
+    .map(
+      (z) => `
       <div class="zone-cell">
-        <div class="zone-name">${i.name}</div>
+        <div class="zone-name">${z.name}</div>
         <div class="zone-scores">
-          控油 ${i.scores.oilBalance} · 抗红 ${i.scores.rednessCalm}<br>
-          淡斑 ${i.scores.pigmentClarity} · 毛孔 ${i.scores.poreSmoothness} · 平滑 ${i.scores.fineLineFirmness}
+          控油 ${z.scores.oilBalance} · 抗红 ${z.scores.rednessCalm}<br>
+          淡斑 ${z.scores.pigmentClarity} · 毛孔 ${z.scores.poreSmoothness} · 平滑 ${z.scores.fineLineFirmness}
         </div>
-      </div>`).join("");let t=a("safetyBanner");if(o.safetyAudit.interceptCount>0||o.safetyAudit.conflictWarnings.length>0){t.className="safety-line intercepted";let i=o.safetyAudit.intercepted.map(c=>`已拦截「${c.blockedItem}」（${c.reason}），替换为 ${c.safeAlternative}`).concat(o.safetyAudit.conflictWarnings);t.textContent=`安全规则护航：${i.join("；")}`}else t.className="safety-line",t.textContent="已通过成分配伍冲突审核，早晚活性成分温和协同不打架。";Mn(n,s.activeRoutineTab),Cn(a("reportQualityChecks"),r.quality.checks),a("complianceNotice").textContent=o.complianceNotice}function wn(n){let r=a("overlayCanvas"),o=r.getContext("2d"),e=new Image;e.onload=()=>{if(s.latestReport!==n)return;r.width=e.width,r.height=e.height,o.drawImage(e,0,0);let t=r.width,i=r.height;if(s.activeLayers.has("zones")){o.save(),o.strokeStyle="rgba(253, 251, 252, 0.82)",o.lineWidth=Math.max(1.2,t/250),o.setLineDash([4,4]),o.font=`600 ${Math.max(11,Math.round(t/29))}px -apple-system, sans-serif`;for(let l of n.cv.zoneBoxes){let h=l.x*t,d=l.y*i,p=l.width*t,m=l.height*i;o.strokeRect(h,d,p,m);let u=l.name.split("（")[0],S=o.measureText(u).width+10;o.fillStyle="rgba(36, 23, 29, 0.65)",o.fillRect(h,Math.max(0,d-18),S,17),o.fillStyle="#FDFBFC",o.fillText(u,h+5,Math.max(13,d-5))}o.restore()}let c=(l,h,d)=>{let p=Math.max(4,t*d);for(let m of l){let u=m.x*t,S=m.y*i,y=o.createRadialGradient(u,S,0,u,S,p);y.addColorStop(0,`rgba(${h}, ${(.46*m.intensity).toFixed(2)})`),y.addColorStop(1,`rgba(${h}, 0)`),o.fillStyle=y,o.beginPath(),o.arc(u,S,p,0,Math.PI*2),o.fill()}};s.activeLayers.has("redness")&&c(n.cv.overlays.redness,"209, 68, 89",.028),s.activeLayers.has("oil")&&c(n.cv.overlays.oil,"224, 166, 70",.028),s.activeLayers.has("pigment")&&c(n.cv.overlays.pigment,"138, 86, 62",.024),s.activeLayers.has("pores")&&c(n.cv.overlays.pores,"106, 114, 178",.018)},e.src=n.imageUrl}function kn(n){let r=rt(),o=236,e=o/2,t=o/2,i=78,c=ke.length,l=(m,u)=>{let S=Math.PI*2*m/c-Math.PI/2;return[e+Math.cos(S)*i*u,t+Math.sin(S)*i*u]},h=[.33,.66,1].map(m=>`<polygon points="${ke.map((S,y)=>l(y,m).join(",")).join(" ")}" fill="none" stroke="${r.radarGrid}" stroke-width="1"/>`).join(""),d=ke.map((m,u)=>{let[S,y]=l(u,1),[v,T]=l(u,1.24);return`
-      <line x1="${e}" y1="${t}" x2="${S}" y2="${y}" stroke="${r.radarGrid}"/>
-      <text x="${v}" y="${T}" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="${r.radarText}">${m.short}</text>`}).join(""),p=ke.map((m,u)=>l(u,n[m.id]/100).join(",")).join(" ");a("radarContainer").innerHTML=`
-    <svg width="${o}" height="${o}" viewBox="0 0 ${o} ${o}">
-      ${h}
-      ${d}
-      <polygon points="${p}" fill="${r.accentSoft}" stroke="${r.accent}" stroke-width="2"/>
-    </svg>`}function Mn(n,r){s.activeRoutineTab=r,document.querySelectorAll(".routine-seg .seg-opt").forEach(c=>{c.classList.toggle("active",c.dataset.rtab===r)});let o=a("routineList"),{routine:e,avoidList:t,lifestyle:i}=n.plan;if(r==="am"||r==="pm"){let c=e[r]||[];o.innerHTML=c.map(l=>`
+      </div>`
+    )
+    .join('');
+
+  renderVlmCard(report);
+
+  const banner = $('safetyBanner');
+  if (plan.safetyAudit.interceptCount > 0 || plan.safetyAudit.conflictWarnings.length > 0) {
+    banner.className = 'safety-line intercepted';
+    const items = plan.safetyAudit.intercepted
+      .map((x) => `已拦截「${x.blockedItem}」（${x.reason}），替换为 ${x.safeAlternative}`)
+      .concat(plan.safetyAudit.conflictWarnings);
+    banner.textContent = `安全规则护航：${items.join('；')}`;
+  } else {
+    banner.className = 'safety-line';
+    banner.textContent = '已通过成分配伍冲突审核，早晚活性成分温和协同不打架。';
+  }
+
+  renderRoutineTab(report, state.activeRoutineTab);
+  renderQualityChecks($('reportQualityChecks'), cv.quality.checks);
+  $('complianceNotice').textContent = plan.complianceNotice;
+}
+
+function renderOverlayCanvas(report) {
+  const canvas = $('overlayCanvas');
+  const ctx = canvas.getContext('2d');
+  const img = new Image();
+  img.onload = () => {
+    if (state.latestReport !== report) return;
+    canvas.width = img.width;
+    canvas.height = img.height;
+    ctx.drawImage(img, 0, 0);
+
+    const w = canvas.width;
+    const h = canvas.height;
+
+    if (state.activeLayers.has('zones')) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(253, 251, 252, 0.82)';
+      ctx.lineWidth = Math.max(1.2, w / 250);
+      ctx.setLineDash([4, 4]);
+      ctx.font = `600 ${Math.max(11, Math.round(w / 29))}px -apple-system, sans-serif`;
+      for (const box of report.cv.zoneBoxes) {
+        const bx = box.x * w;
+        const by = box.y * h;
+        const bw = box.width * w;
+        const bh = box.height * h;
+        ctx.strokeRect(bx, by, bw, bh);
+        const label = box.name.split('（')[0];
+        const tw = ctx.measureText(label).width + 10;
+        ctx.fillStyle = 'rgba(36, 23, 29, 0.65)';
+        ctx.fillRect(bx, Math.max(0, by - 18), tw, 17);
+        ctx.fillStyle = '#FDFBFC';
+        ctx.fillText(label, bx + 5, Math.max(13, by - 5));
+      }
+      ctx.restore();
+    }
+
+    const drawHeatPoints = (points, rgb, radiusRatio) => {
+      const r = Math.max(4, w * radiusRatio);
+      for (const pt of points) {
+        const px = pt.x * w;
+        const py = pt.y * h;
+        const g = ctx.createRadialGradient(px, py, 0, px, py, r);
+        g.addColorStop(0, `rgba(${rgb}, ${(0.46 * pt.intensity).toFixed(2)})`);
+        g.addColorStop(1, `rgba(${rgb}, 0)`);
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(px, py, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    };
+
+    if (state.activeLayers.has('redness')) drawHeatPoints(report.cv.overlays.redness, '209, 68, 89', 0.028);
+    if (state.activeLayers.has('oil')) drawHeatPoints(report.cv.overlays.oil, '224, 166, 70', 0.028);
+    if (state.activeLayers.has('pigment')) drawHeatPoints(report.cv.overlays.pigment, '138, 86, 62', 0.024);
+    if (state.activeLayers.has('pores')) drawHeatPoints(report.cv.overlays.pores, '106, 114, 178', 0.018);
+  };
+  img.src = report.imageUrl;
+}
+
+function renderRadarSvg(dimensions) {
+  const theme = getCurrentTheme();
+  const size = 236;
+  const cx = size / 2;
+  const cy = size / 2;
+  const maxR = 78;
+  const count = DIMENSION_META.length;
+
+  const pointAt = (i, ratio) => {
+    const angle = (Math.PI * 2 * i) / count - Math.PI / 2;
+    return [cx + Math.cos(angle) * maxR * ratio, cy + Math.sin(angle) * maxR * ratio];
+  };
+
+  const grids = [0.33, 0.66, 1]
+    .map((r) => {
+      const pts = DIMENSION_META.map((_, i) => pointAt(i, r).join(',')).join(' ');
+      return `<polygon points="${pts}" fill="none" stroke="${theme.radarGrid}" stroke-width="1"/>`;
+    })
+    .join('');
+
+  const axes = DIMENSION_META.map((m, i) => {
+    const [x, y] = pointAt(i, 1);
+    const [lx, ly] = pointAt(i, 1.24);
+    return `
+      <line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${theme.radarGrid}"/>
+      <text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="${theme.radarText}">${m.short}</text>`;
+  }).join('');
+
+  const dataPts = DIMENSION_META.map((m, i) => pointAt(i, dimensions[m.id] / 100).join(',')).join(' ');
+  $('radarContainer').innerHTML = `
+    <svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
+      ${grids}
+      ${axes}
+      <polygon points="${dataPts}" fill="${theme.accentSoft}" stroke="${theme.accent}" stroke-width="2"/>
+    </svg>`;
+}
+
+function renderVlmCard(report) {
+  const badge = $('vlmBadge');
+  const body = $('vlmBody');
+  const sub = $('vlmCardSub');
+
+  if (report.vlm) {
+    badge.textContent = `${report.vlm.model} 已精评`;
+    sub.textContent = '已完成云端多模态 6 维精细语义点评与本机成分安全二次审核。';
+    const fd = report.vlm.fineDetails || {};
+    const fineCards = [
+      { label: '痘痘与闭口', item: fd.acneAndClosedComedones },
+      { label: '黑头 vs 脂质微丝', item: fd.blackheadVsFilament },
+      { label: '黑眼圈分型', item: fd.darkCircles },
+      { label: '毛孔形态', item: fd.poreMorphology },
+      { label: '眼纹与法令纹', item: fd.linesAndFolds },
+      { label: '红印 PIE vs 黑印 PIH', item: fd.pieVsPih }
+    ];
+
+    const safetyNote =
+      report.vlm.safetyAudit?.interceptCount > 0
+        ? `<p class="safety-line intercepted" style="margin-top:10px">安全护栏生效：本机成分规则已自动拦截云端建议中的 ${report.vlm.safetyAudit.interceptCount} 项高刺激成分并替换为屏障修护方案。</p>`
+        : '';
+
+    body.innerHTML = `
+      <p class="vlm-insight">${report.vlm.expertInsight || '已完成多模态局部皮肤观察。'}</p>
+      <div class="fine-grid">
+        ${fineCards
+          .map(
+            (c) => `
+          <div class="fine-cell">
+            <div class="fine-label">${c.label}</div>
+            <div class="fine-type">${c.item?.type || '状态平稳'}</div>
+            <p class="fine-detail">${c.item?.detail || '暂未发现需要特别干预的明显外观特征。'}</p>
+          </div>`
+          )
+          .join('')}
+      </div>
+      ${
+        report.vlm.priorityIngredients?.length || report.vlm.cautionIngredients?.length
+          ? `<div class="vlm-ing-summary">
+               ${report.vlm.priorityIngredients?.length ? `<div><strong>优先关注成分：</strong>${report.vlm.priorityIngredients.join(' · ')}</div>` : ''}
+               ${report.vlm.cautionIngredients?.length ? `<div><strong>现阶段慎用避坑：</strong>${report.vlm.cautionIngredients.join(' · ')}</div>` : ''}
+             </div>`
+          : ''
+      }
+      ${safetyNote}`;
+    return;
+  }
+
+  badge.textContent = report.isSample ? '样图体验' : '本机分析';
+  sub.textContent = '本机六分区报告已生成。';
+  body.replaceChildren();
+  if (report.isSample) {
+    sub.textContent = '样图只在本机分析，不会发往云端。';
+  } else if (state.serverConfig.vlm?.configured) {
+    sub.textContent = '继续复核会把本次报告的照片和肤质问卷发送给云端 AI 服务。';
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'link-action';
+    trigger.id = 'btnTriggerVlmNow';
+    trigger.textContent = '上传本次照片并复核';
+    trigger.onclick = () => fetchVlmReview(report);
+    body.append(trigger);
+  } else {
+    sub.textContent = '云端复核暂不可用，你仍可查看本机报告。';
+  }
+}
+
+function renderRoutineTab(report, tab) {
+  state.activeRoutineTab = tab;
+  document.querySelectorAll('.routine-seg .seg-opt').forEach((b) => {
+    b.classList.toggle('active', b.dataset.rtab === tab);
+  });
+
+  const listEl = $('routineList');
+  const { routine, avoidList, lifestyle } = report.plan;
+
+  if (tab === 'am' || tab === 'pm') {
+    const steps = routine[tab] || [];
+    listEl.innerHTML = steps
+      .map(
+        (s) => `
         <div class="timeline-step">
           <div class="step-top">
-            <span class="step-name">${l.step}</span>
-            <span class="step-freq">${l.frequency||""}</span>
+            <span class="step-name">${s.step}</span>
+            <span class="step-freq">${s.frequency || ''}</span>
           </div>
-          <div class="step-ing">${l.ingredient}</div>
-          <p class="step-guide">${l.guidance}</p>
-        </div>`).join("");return}o.innerHTML=`
-    ${(e.weekly||[]).map(c=>`
+          <div class="step-ing">${s.ingredient}</div>
+          <p class="step-guide">${s.guidance}</p>
+        </div>`
+      )
+      .join('');
+    return;
+  }
+
+  listEl.innerHTML = `
+    ${(routine.weekly || [])
+      .map(
+        (w) => `
       <div class="timeline-step">
         <div class="step-top">
-          <span class="step-name">${c.title}</span>
-          <span class="step-freq">${c.frequency}</span>
+          <span class="step-name">${w.title}</span>
+          <span class="step-freq">${w.frequency}</span>
         </div>
-        <p class="step-guide">${c.guidance}</p>
-      </div>`).join("")}
+        <p class="step-guide">${w.guidance}</p>
+      </div>`
+      )
+      .join('')}
     <div class="timeline-step">
       <div class="step-top"><span class="step-name">现阶段避坑清单</span></div>
-      <ul class="plain-list">${t.map(c=>`<li>${c}</li>`).join("")}</ul>
+      <ul class="plain-list">${avoidList.map((a) => `<li>${a}</li>`).join('')}</ul>
     </div>
     <div class="timeline-step">
       <div class="step-top"><span class="step-name">作息与饮食节律</span></div>
-      <ul class="plain-list">${i.map(c=>`<li>${c}</li>`).join("")}</ul>
-    </div>`}var ze="",_t="";function Ca(n){let r=st(n.plan.baumann.code),o=n.cv.topConcerns[0],e=n.cv.topConcerns[1],t=n.plan.routine.pm[1]||n.plan.routine.am[1],i=t?t.ingredient.split("（")[0]:"神经酰胺与泛醇B5";return`原来我不是乱长闭口，测出来是「${r}」(${n.plan.baumann.code}) ✨
-综合评分 ${n.cv.overallScore} 分，最需要优先照顾的是 ${o.label}(${o.score}分) 和 ${e.label}(${e.score}分)！
-难怪之前盲目叠加猛药反而越护越红，先老老实实回归精简修护，重点盯紧 ${i} 打卡 14 天再复测对比～
+      <ul class="plain-list">${lifestyle.map((l) => `<li>${l}</li>`).join('')}</ul>
+    </div>`;
+}
 
-#光学测肤 #我的真实肤质 #护肤功课 #科学护肤 #${n.plan.baumann.code}肤质`}function An(n,r,o,e,t,i,c){n.save(),n.beginPath(),n.moveTo(o+c,e),n.arcTo(o+t,e,o+t,e+i,c),n.arcTo(o+t,e+i,o,e+i,c),n.arcTo(o,e+i,o,e,c),n.arcTo(o,e,o+t,e,c),n.closePath(),n.clip();let l=r.width/r.height,h=t/i,d=0,p=0,m=r.width,u=r.height;l>h?(m=r.height*h,d=(r.width-m)/2):(u=r.width/h,p=(r.height-u)*.25),n.drawImage(r,d,p,m,u,o,e,t,i),n.restore(),n.strokeStyle="rgba(166, 61, 87, 0.24)",n.lineWidth=2,n.beginPath(),n.moveTo(o+c,e),n.arcTo(o+t,e,o+t,e+i,c),n.arcTo(o+t,e+i,o,e+i,c),n.arcTo(o,e+i,o,e,c),n.arcTo(o,e,o+t,e,c),n.closePath(),n.stroke()}function wa(n){if(!n)return;let r=a("posterCanvas"),o=1080,e=1440;r.width=o,r.height=e;let t=r.getContext("2d"),i=l=>{let h=rt(),d=h.poster,p=t.createLinearGradient(0,0,o,e);p.addColorStop(0,d.bgStops[0]),p.addColorStop(.55,d.bgStops[1]),p.addColorStop(1,d.bgStops[2]),t.fillStyle=p,t.fillRect(0,0,o,e),t.strokeStyle=d.frame,t.lineWidth=2,t.strokeRect(48,48,o-96,e-96),t.fillStyle=d.ink,t.font='700 34px "Songti SC", Georgia, serif',t.fillText(`${h.wordmarkEn}  ${h.wordmarkCn}`,92,118),t.fillStyle=d.muted,t.font='400 24px -apple-system, "PingFang SC", sans-serif';let m=new Date(n.createdAt).toLocaleDateString("zh-CN");t.textAlign="right",t.fillText(`光学测肤报告  ${m}`,o-92,118),t.textAlign="left",t.strokeStyle=d.divider,t.beginPath(),t.moveTo(92,146),t.lineTo(o-92,146),t.stroke(),t.fillStyle=d.accent,t.font='700 148px "Songti SC", Georgia, serif',t.fillText(String(n.cv.overallScore),92,298),t.fillStyle=d.muted,t.font='500 26px -apple-system, "PingFang SC", sans-serif',t.fillText("综合肤质分 / 100",292,290),t.fillStyle=d.ink,t.font='700 46px "Songti SC", "PingFang SC", serif',t.fillText(st(n.plan.baumann.code),92,378),t.fillStyle=d.accentDeep,t.font='500 25px -apple-system, "PingFang SC", sans-serif',t.fillText(`${n.plan.baumann.code}  ·  ITA° ${n.cv.ita.angle}°`,92,426),l&&An(t,l,o-322,178,230,274,28);let u=516;t.fillStyle=d.ink,t.font='700 30px "Songti SC", "PingFang SC", serif',t.fillText("六维肤质表现",92,u),u+=44;for(let y of ke){let v=n.cv.dimensions[y.id];t.fillStyle=d.ink,t.font='500 27px -apple-system, "PingFang SC", sans-serif',t.fillText(y.label,92,u);let T=248,x=620;t.fillStyle=d.track,t.fillRect(T,u-15,x,11),t.fillStyle=v>=80?"#2D7A67":v>=65?"#B57632":d.accent,t.fillRect(T,u-15,x*v/100,11),t.textAlign="right",t.fillStyle=d.ink,t.font='700 28px -apple-system, "PingFang SC", sans-serif',t.fillText(String(v),o-92,u),t.textAlign="left",u+=58}u+=20,t.strokeStyle=d.divider,t.beginPath(),t.moveTo(92,u),t.lineTo(o-92,u),t.stroke(),u+=50,t.fillStyle=d.ink,t.font='700 30px "Songti SC", "PingFang SC", serif',t.fillText("专属不踩雷护肤关键词",92,u),u+=46;let S=[...n.plan.routine.am.slice(1,3),...n.plan.routine.pm.slice(1,2)];t.font='500 25px -apple-system, "PingFang SC", sans-serif';for(let y of S){t.fillStyle=d.accent,t.fillText(`• ${y.step}`,92,u),t.fillStyle=d.muted;let v=y.ingredient.length>30?`${y.ingredient.slice(0,30)}...`:y.ingredient;t.fillText(v,92,u+36),u+=84}t.fillStyle=d.muted,t.font='400 22px -apple-system, "PingFang SC", sans-serif',t.fillText(`${h.wordmarkEn} ${h.wordmarkCn} · 日常皮肤外观参考（非医疗诊断）`,92,e-74),ze=r.toDataURL("image/png"),_t=`浅光-测肤报告-${n.plan.baumann.code}-${n.cv.overallScore}分.png`,a("posterModalTitle").textContent="小红书 3:4 测肤晒图海报",a("posterPreviewImg").src=ze,a("xhsCopyText").textContent=Ca(n),a("posterModal").hidden=!1},c=new Image;c.onload=()=>i(c),c.onerror=()=>i(null),c.src=n.imageUrl}function Gt(){It(s.tryon,Ze,qe,_e)}function ln(){(location.hash==="#face"||new URLSearchParams(location.search).get("page")==="face")&&he("face")}function Tn(n){let r=Math.max(0,Math.min(100,Number.isFinite(Number(n))?Number(n):50));s.tryon.sliderPct=r;let o=a("tryonBeforeImg"),e=a("compareDivider"),t=a("compareRange");o&&s.tryon.resultImageUrl&&(o.style.clipPath=`inset(0 ${100-r}% 0 0)`),e&&(e.style.left=`${r}%`),t&&(t.value=String(r))}function Fn(){let n=a("tryonBeforeImg"),r=a("tryonAfterImg"),o=a("tryonEmpty"),e=a("compareSliderUi");if(a("btnTryonUpload").hidden=!s.tryon.sourceImageUrl,a("sampleLead").hidden=!!s.tryon.sourceImageUrl,!s.tryon.sourceImageUrl){n.hidden=!0,r.hidden=!0,e.hidden=!0,o.hidden=!1;return}o.hidden=!0,n.src=s.tryon.sourceImageUrl,n.hidden=!1,s.tryon.resultImageUrl?(r.src=s.tryon.resultImageUrl,r.hidden=!1,e.hidden=!1,Tn(s.tryon.sliderPct),a("tryonResultActions").hidden=!1):(n.style.clipPath="none",r.hidden=!0,e.hidden=!0,a("tryonResultActions").hidden=!0)}function ka(){!s.tryon.sourceImageUrl&&s.currentImageUrl&&it(s.currentImageUrl)}var Ma=0,nt={source:0,ref:0};function _e(){++Ma,s.tryon.resultImageUrl=null,s.tryon.guide=null,a("makeoverGuideBox").hidden=!0,a("tryonStatusMsg").hidden=!0,a("btnRunTryon").textContent=yt?"查看我的搭配":"生成试妆效果",Fn()}function it(n){++nt.source,s.tryon.sourceImageUrl=n,_e()}function Aa(n){Ot(n==="oilyRed"?ASSETS["/samples/sample-oily-red.jpg"]:ASSETS["/samples/sample-balanced.jpg"],"source")}async function Ot(n,r){if(!n)return;let o=++nt[r];try{let e=await xt(n);if(o!==nt[r])return;let t=Math.min(1,680/Math.max(e.width,e.height)),i=document.createElement("canvas");i.width=Math.max(1,Math.round(e.width*t)),i.height=Math.max(1,Math.round(e.height*t)),i.getContext("2d").drawImage(e,0,0,i.width,i.height);let c=i.toDataURL("image/jpeg",.88);r==="ref"?(s.tryon.referenceImageUrl=c,a("refPreviewImg").src=c,a("refPreviewImg").hidden=!1,a("refUploadHint").hidden=!0,_e()):it(c)}catch(e){o===nt[r]&&ve(e.message)}}function Ta(){let n=a("tryonStatusMsg"),r=s.tryon,o=r.mode==="reference"?"参考图妆容":Be(r.makeupId).name,e=a("tryonCustomNote").value.trim();n.hidden=!1,n.textContent=[o,nn(r),e].filter(Boolean).join(" · "),n.style.color="var(--accent)",n.style.overflowWrap="anywhere",n.scrollIntoView({block:"nearest"})}var at=0,We=!1,In=ASSETS["/samples/sample-balanced.jpg"];function zt(){++at,Object.assign(s.faceScore,{sourceImageUrl:null,sourceImageData:null,geo:null,rating:null}),We=!1,a("flipFacePhoto").hidden=!0,a("facePhoto").src=In,a("facePhoto").alt=a("faceCaption").textContent="正脸示例",a("facePicker").hidden=!1,a("faceMeasureBlock").hidden=a("faceReportContent").hidden=!0,a("btnFaceAnalyze").hidden=a("faceScoreStatus").hidden=!0,a("faceMeasureCanvas").width=0}function qt(n){a("faceScoreStatus").textContent=n,a("faceScoreStatus").hidden=!n}function Wt(n,r=!1){s.faceScore.sourceImageData=n.getContext("2d").getImageData(0,0,n.width,n.height),s.faceScore.sourceImageUrl=n.toDataURL("image/jpeg",.92),We=r,a("facePhoto").src=s.faceScore.sourceImageUrl,a("facePhoto").alt=a("faceCaption").textContent=r?"正脸示例":"照片预览",a("btnFaceAnalyze").hidden=!1,a("flipFacePhoto").hidden=r}async function Rt(n,r=!1){if(!n)return;zt();let o=at;try{let e=await xt(n);if(o!==at)return;let t=document.createElement("canvas"),i=Math.min(1,760/Math.max(e.width,e.height));t.width=Math.max(1,Math.round(e.width*i)),t.height=Math.max(1,Math.round(e.height*i)),t.getContext("2d").drawImage(e,0,0,t.width,t.height),Wt(t,r),r&&await $n()}catch(e){o===at&&qt(e.message)}}function Ln(){let n=s.faceScore.geo;if(!n||!s.faceScore.sourceImageUrl)return;let r=a("faceMeasureCanvas"),o=r.getContext("2d"),e=new Image;e.onload=()=>{if(s.faceScore.geo!==n)return;r.width=e.width,r.height=e.height,o.drawImage(e,0,0);let t=r.width,i=r.height,c=n.faceBox,l=c.x*t,h=(c.x+c.width)*t,d=c.y*i,p=(c.y+c.height)*i;if(s.faceScore.activeLayers.has("axis")&&(o.save(),o.strokeStyle="rgba(23, 198, 163, 0.9)",o.lineWidth=Math.max(1.5,t/260),o.setLineDash([6,5]),o.beginPath(),o.moveTo(n.axisX*t,Math.max(12,d-16)),o.lineTo(n.axisX*t,Math.min(i-12,p+16)),o.stroke(),o.restore()),s.faceScore.activeLayers.has("courts")){o.save(),o.strokeStyle="rgba(255, 255, 255, 0.92)",o.lineWidth=Math.max(1.4,t/280);let m=Math.max(12,Math.round(t/28));o.font=`600 ${m}px -apple-system, "PingFang SC", sans-serif`;let u=Math.max(14,l-t*.06),S=Math.min(t-14,h+t*.06);for(let y=0;y<n.threeCourtLines.length;y++){let v=n.threeCourtLines[y],T=v.y*i;if(o.beginPath(),o.moveTo(u,T),o.lineTo(S,T),o.stroke(),y>0){let O=(n.threeCourtLines[y-1].y*i+T)/2,R=v.label,j=o.measureText(R).width+12,Q=Math.min(t-j-8,S-j+4);o.fillStyle="rgba(24, 41, 36, 0.74)",o.fillRect(Q,O-m*.7,j,m*1.4),o.fillStyle="#FFFFFF",o.fillText(R,Q+6,O+m*.35)}}o.restore()}if(s.faceScore.activeLayers.has("eyes")){o.save(),o.strokeStyle="rgba(130, 232, 206, 0.72)",o.lineWidth=Math.max(1.1,t/340),o.setLineDash([3,4]);let m=d+(p-d)*.22,u=d+(p-d)*.56;for(let S of n.fiveEyeLines){let y=S*t;o.beginPath(),o.moveTo(y,m),o.lineTo(y,u),o.stroke()}o.restore()}a("faceMeasureBlock").hidden=!1},e.src=s.faceScore.sourceImageUrl}function Fa(n,r,o="本机估算"){let e=r||n;a("faceReportContent").hidden=!1,a("faceOverallNum").textContent=Number(e.overallScore).toFixed(1),a("facePotentialNum").textContent=Number(e.potentialScore).toFixed(1),a("facePercentileLine").textContent=`三庭比例估算 ${n.threeCourtRatio.upper}% : ${n.threeCourtRatio.middle}% : ${n.threeCourtRatio.lower}%`,a("faceArchetypeTitle").textContent=e.styleArchetype,a("faceShapeBadge").textContent=`${e.faceShape} · 宽高比 ${n.aspectRatio}`,a("faceArchetypeSummary").textContent=e.archetypeSummary||n.faceShapeNote,a("faceEngineTag").textContent=o,a("faceSubscoreBars").innerHTML=Lt.map(h=>{let d=e.subscores[h.id]??80,p=d>=84?"#178870":d>=76?"#B57632":"#C13D4D";return`
+/* ==================== 一键生成小红书 3:4 精致晒图海报 + 预览弹窗 + 笔记文案 ==================== */
+
+let latestPosterDataUrl = '';
+let latestPosterFilename = '';
+
+function buildXiaohongshuNoteCopy(report) {
+  const persona = getPersonaName(report.plan.baumann.code);
+  const top1 = report.cv.topConcerns[0];
+  const top2 = report.cv.topConcerns[1];
+  const keyStep = report.plan.routine.pm[1] || report.plan.routine.am[1];
+  const keyIng = keyStep ? keyStep.ingredient.split('（')[0] : '神经酰胺与泛醇B5';
+  return `原来我不是乱长闭口，测出来是「${persona}」(${report.plan.baumann.code}) ✨
+综合评分 ${report.cv.overallScore} 分，最需要优先照顾的是 ${top1.label}(${top1.score}分) 和 ${top2.label}(${top2.score}分)！
+难怪之前盲目叠加猛药反而越护越红，先老老实实回归精简修护，重点盯紧 ${keyIng} 打卡 14 天再复测对比～
+
+#光学测肤 #我的真实肤质 #护肤功课 #科学护肤 #${report.plan.baumann.code}肤质`;
+}
+
+function drawRoundedPortrait(ctx, img, x, y, w, h, radius) {
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(x + radius, y);
+  ctx.arcTo(x + w, y, x + w, y + h, radius);
+  ctx.arcTo(x + w, y + h, x, y + h, radius);
+  ctx.arcTo(x, y + h, x, y, radius);
+  ctx.arcTo(x, y, x + w, y, radius);
+  ctx.closePath();
+  ctx.clip();
+
+  // cover 裁切居中
+  const imgRatio = img.width / img.height;
+  const boxRatio = w / h;
+  let sx = 0;
+  let sy = 0;
+  let sw = img.width;
+  let sh = img.height;
+  if (imgRatio > boxRatio) {
+    sw = img.height * boxRatio;
+    sx = (img.width - sw) / 2;
+  } else {
+    sh = img.width / boxRatio;
+    sy = (img.height - sh) * 0.25;
+  }
+  ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+  ctx.restore();
+
+  ctx.strokeStyle = 'rgba(166, 61, 87, 0.24)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(x + radius, y);
+  ctx.arcTo(x + w, y, x + w, y + h, radius);
+  ctx.arcTo(x + w, y + h, x, y + h, radius);
+  ctx.arcTo(x, y + h, x, y, radius);
+  ctx.arcTo(x, y, x + w, y, radius);
+  ctx.closePath();
+  ctx.stroke();
+}
+
+function openXiaohongshuPosterModal(report) {
+  if (!report) return;
+  const canvas = $('posterCanvas');
+  const W = 1080;
+  const H = 1440;
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext('2d');
+
+  const finishRender = (portraitImg) => {
+    const theme = getCurrentTheme();
+    const p = theme.poster;
+    // 1. 跟随当前选中的 5 套高定主题渲染渐变画报底
+    const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+    bgGrad.addColorStop(0, p.bgStops[0]);
+    bgGrad.addColorStop(0.55, p.bgStops[1]);
+    bgGrad.addColorStop(1, p.bgStops[2]);
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.strokeStyle = p.frame;
+    ctx.lineWidth = 2;
+    ctx.strokeRect(48, 48, W - 96, H - 96);
+
+    // 2. 刊头
+    ctx.fillStyle = p.ink;
+    ctx.font = '700 34px "Songti SC", Georgia, serif';
+    ctx.fillText(`${theme.wordmarkEn}  ${theme.wordmarkCn}`, 92, 118);
+    ctx.fillStyle = p.muted;
+    ctx.font = '400 24px -apple-system, "PingFang SC", sans-serif';
+    const dateStr = new Date(report.createdAt).toLocaleDateString('zh-CN');
+    ctx.textAlign = 'right';
+    ctx.fillText(`光学测肤报告  ${dateStr}`, W - 92, 118);
+    ctx.textAlign = 'left';
+
+    ctx.strokeStyle = p.divider;
+    ctx.beginPath();
+    ctx.moveTo(92, 146);
+    ctx.lineTo(W - 92, 146);
+    ctx.stroke();
+
+    // 3. 左侧大号评分 + 右侧素颜圆角镜框
+    ctx.fillStyle = p.accent;
+    ctx.font = '700 148px "Songti SC", Georgia, serif';
+    ctx.fillText(String(report.cv.overallScore), 92, 298);
+
+    ctx.fillStyle = p.muted;
+    ctx.font = '500 26px -apple-system, "PingFang SC", sans-serif';
+    ctx.fillText('综合肤质分 / 100', 292, 290);
+
+    ctx.fillStyle = p.ink;
+    ctx.font = '700 46px "Songti SC", "PingFang SC", serif';
+    ctx.fillText(getPersonaName(report.plan.baumann.code), 92, 378);
+
+    ctx.fillStyle = p.accentDeep;
+    ctx.font = '500 25px -apple-system, "PingFang SC", sans-serif';
+    ctx.fillText(`${report.plan.baumann.code}  ·  ITA° ${report.cv.ita.angle}°`, 92, 426);
+
+    if (portraitImg) {
+      drawRoundedPortrait(ctx, portraitImg, W - 322, 178, 230, 274, 28);
+    }
+
+    // 4. 六维极简刻度条
+    let y = 516;
+    ctx.fillStyle = p.ink;
+    ctx.font = '700 30px "Songti SC", "PingFang SC", serif';
+    ctx.fillText('六维肤质表现', 92, y);
+    y += 44;
+
+    for (const m of DIMENSION_META) {
+      const val = report.cv.dimensions[m.id];
+      ctx.fillStyle = p.ink;
+      ctx.font = '500 27px -apple-system, "PingFang SC", sans-serif';
+      ctx.fillText(m.label, 92, y);
+
+      const barX = 248;
+      const barW = 620;
+      ctx.fillStyle = p.track;
+      ctx.fillRect(barX, y - 15, barW, 11);
+
+      ctx.fillStyle = val >= 80 ? '#2D7A67' : val >= 65 ? '#B57632' : p.accent;
+      ctx.fillRect(barX, y - 15, (barW * val) / 100, 11);
+
+      ctx.textAlign = 'right';
+      ctx.fillStyle = p.ink;
+      ctx.font = '700 28px -apple-system, "PingFang SC", sans-serif';
+      ctx.fillText(String(val), W - 92, y);
+      ctx.textAlign = 'left';
+      y += 58;
+    }
+
+    // 5. 核心配方建议摘要
+    y += 20;
+    ctx.strokeStyle = p.divider;
+    ctx.beginPath();
+    ctx.moveTo(92, y);
+    ctx.lineTo(W - 92, y);
+    ctx.stroke();
+
+    y += 50;
+    ctx.fillStyle = p.ink;
+    ctx.font = '700 30px "Songti SC", "PingFang SC", serif';
+    ctx.fillText('专属不踩雷护肤关键词', 92, y);
+
+    y += 46;
+    const picks = [...report.plan.routine.am.slice(1, 3), ...report.plan.routine.pm.slice(1, 2)];
+    ctx.font = '500 25px -apple-system, "PingFang SC", sans-serif';
+    for (const step of picks) {
+      ctx.fillStyle = p.accent;
+      ctx.fillText(`• ${step.step}`, 92, y);
+      ctx.fillStyle = p.muted;
+      const text = step.ingredient.length > 30 ? `${step.ingredient.slice(0, 30)}...` : step.ingredient;
+      ctx.fillText(text, 92, y + 36);
+      y += 84;
+    }
+
+    // 6. 底部精致注脚
+    ctx.fillStyle = p.muted;
+    ctx.font = '400 22px -apple-system, "PingFang SC", sans-serif';
+    ctx.fillText(`${theme.wordmarkEn} ${theme.wordmarkCn} · 日常皮肤外观参考（非医疗诊断）`, 92, H - 74);
+
+    latestPosterDataUrl = canvas.toDataURL('image/png');
+    latestPosterFilename = `浅光-测肤报告-${report.plan.baumann.code}-${report.cv.overallScore}分.png`;
+    $('posterModalTitle').textContent = '小红书 3:4 测肤晒图海报';
+    $('posterPreviewImg').src = latestPosterDataUrl;
+    $('xhsCopyText').textContent = buildXiaohongshuNoteCopy(report);
+    $('posterModal').hidden = false;
+  };
+
+  const img = new Image();
+  img.onload = () => finishRender(img);
+  img.onerror = () => finishRender(null);
+  img.src = report.imageUrl;
+}
+
+/* ==================== GlowUp AI 虚拟试妆 + 试发型工作室 ==================== */
+
+function renderTryonPresetGrids() {
+  renderStudio(state.tryon, MAKEUP_PRESETS, HAIR_PRESETS, resetMakeover);
+}
+
+function openLocalStudio() {
+  const {makeupId,hairId,colorId,mode} = state.tryon;
+  // Only pass validated catalogue values, never user photos, notes or skin metrics.
+  location.assign(STUDIO_URL+'#look='+[makeupId,hairId,colorId,mode].join(','));
+}
+
+function loadEntryPoint() {
+  if (location.hash === '#face' || new URLSearchParams(location.search).get('page') === 'face') switchTab('face');
+  if (PRIVATE || !location.hash.startsWith('#look=')) return;
+  const [makeup,hair,color,mode]=location.hash.slice(6).split(',');
+  state.tryon.makeupId=getMakeupPreset(makeup).id;
+  state.tryon.hairId=getHairPreset(hair).id;
+  state.tryon.colorId=COLORS.find(c=>c[0]===color)?.[0] || 'keep';
+  document.querySelector(mode==='reference'?'[data-tryon-mode="reference"]':'[data-tryon-mode="preset"]').click();
+  renderTryonPresetGrids();
+  switchTab('tryon');
+  history.replaceState(null,'',location.pathname+location.search);
+  showToast('搭配已带入，请重新选图');
+}
+
+function setCompareSliderPosition(pct) {
+  const clamped = Math.max(0, Math.min(100, Number.isFinite(Number(pct)) ? Number(pct) : 50));
+  state.tryon.sliderPct = clamped;
+  const beforeImg = $('tryonBeforeImg');
+  const divider = $('compareDivider');
+  const range = $('compareRange');
+  if (beforeImg && state.tryon.resultImageUrl) {
+    beforeImg.style.clipPath = `inset(0 ${100 - clamped}% 0 0)`;
+  }
+  if (divider) divider.style.left = `${clamped}%`;
+  if (range) range.value = String(clamped);
+}
+
+function renderTryonMirror() {
+  const beforeImg = $('tryonBeforeImg');
+  const afterImg = $('tryonAfterImg');
+  const empty = $('tryonEmpty');
+  const sliderUi = $('compareSliderUi');
+
+  $('btnTryonUpload').hidden = !state.tryon.sourceImageUrl;
+  $('sampleLead').hidden = !!state.tryon.sourceImageUrl;
+  if (!state.tryon.sourceImageUrl) {
+    beforeImg.hidden = true;
+    afterImg.hidden = true;
+    sliderUi.hidden = true;
+    empty.hidden = false;
+    return;
+  }
+
+  empty.hidden = true;
+  beforeImg.src = state.tryon.sourceImageUrl;
+  beforeImg.hidden = false;
+
+  if (state.tryon.resultImageUrl) {
+    afterImg.src = state.tryon.resultImageUrl;
+    afterImg.hidden = false;
+    sliderUi.hidden = false;
+    setCompareSliderPosition(state.tryon.sliderPct);
+    $('tryonResultActions').hidden = false;
+  } else {
+    beforeImg.style.clipPath = 'none';
+    afterImg.hidden = true;
+    sliderUi.hidden = true;
+    $('tryonResultActions').hidden = true;
+  }
+}
+
+function syncTryonSourceFromScan() {
+  if (!state.tryon.sourceImageUrl && state.currentImageUrl) {
+    setTryonSource(state.currentImageUrl);
+  }
+}
+
+function resizeDataUrlForEdit(srcUrl, maxDim = 640) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement('canvas');
+      const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+      c.width = Math.max(128, Math.round(img.width * scale));
+      c.height = Math.max(128, Math.round(img.height * scale));
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      resolve(c.toDataURL('image/jpeg', 0.88));
+    };
+    img.onerror = () => reject(new Error('图片预处理失败'));
+    img.src = srcUrl;
+  });
+}
+
+let tryonRevision = 0;
+const photoRequest = {source: 0, ref: 0};
+
+function resetMakeover() {
+  ++tryonRevision;
+  state.tryon.resultImageUrl = null;
+  state.tryon.guide = null;
+  $('makeoverGuideBox').hidden = true;
+  $('tryonStatusMsg').hidden = true;
+  $('btnRunTryon').textContent = PRIVATE ? '带搭配去局域网版试妆' : '生成试妆效果';
+  renderTryonMirror();
+}
+
+function setTryonSource(url) {
+  ++photoRequest.source;
+  state.tryon.sourceImageUrl = url;
+  resetMakeover();
+}
+
+function loadTryonSample(kind) {
+  loadTryonFile(kind === 'oilyRed' ? './samples/sample-oily-red.jpg' : './samples/sample-balanced.jpg', 'source');
+}
+
+async function loadTryonFile(file, target) {
+  if (!file) return;
+  const revision = ++photoRequest[target];
+  try {
+    const img = await readImage(file);
+    if (revision !== photoRequest[target]) return;
+    const scale = Math.min(1, 680 / Math.max(img.width, img.height));
+    const c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(img.width * scale));
+    c.height = Math.max(1, Math.round(img.height * scale));
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    const dataUrl = c.toDataURL('image/jpeg', 0.88);
+    if (target === 'ref') {
+      state.tryon.referenceImageUrl = dataUrl;
+      $('refPreviewImg').src = dataUrl;
+      $('refPreviewImg').hidden = false;
+      $('refUploadHint').hidden = true;
+      resetMakeover();
+    } else {
+      setTryonSource(dataUrl);
+    }
+  } catch (error) {
+    if (revision === photoRequest[target]) showToast(error.message);
+  }
+}
+
+async function runTryonMakeover() {
+  if (PRIVATE) return openLocalStudio();
+  const revision = ++tryonRevision;
+  const msg = $('tryonStatusMsg');
+  if (!state.tryon.sourceImageUrl) {
+    msg.hidden = false;
+    msg.style.color = '#C13D4D';
+    msg.textContent = '请选择一张正脸照或体验样图。';
+    return;
+  }
+  if (state.tryon.mode === 'reference' && !state.tryon.referenceImageUrl) {
+    msg.hidden = false;
+    msg.style.color = '#C13D4D';
+    msg.textContent = '请选择一张带妆参考图。';
+    return;
+  }
+
+  const btn = $('btnRunTryon');
+  btn.disabled = true;
+  btn.textContent = 'AI 正在为你精细上妆...';
+  $('tryonLoading').hidden = false;
+  msg.hidden = true;
+  $('makeoverGuideBox').hidden = true;
+
+  try {
+    const srcSmall = await resizeDataUrlForEdit(state.tryon.sourceImageUrl, 576);
+    const refSmall =
+      state.tryon.mode === 'reference' && state.tryon.referenceImageUrl
+        ? await resizeDataUrlForEdit(state.tryon.referenceImageUrl, 576)
+        : null;
+
+    if (revision !== tryonRevision) return;
+    const res = await fetch('/api/tryon-makeover', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        imageBase64: srcSmall,
+        referenceImageBase64: refSmall,
+        makeupId: state.tryon.makeupId,
+        hairId: state.tryon.hairId,
+        colorId: state.tryon.colorId,
+        // The running 3.6 server only accepts customNote. Keep the colour instruction within its 80-character limit.
+        customNote: '发色以此为准：' + (state.tryon.colorId === 'keep' ? '保持原发色' : COLORS.find(c=>c[0]===state.tryon.colorId)[1]) + '。' + $('tryonCustomNote').value
+      })
+    });
+    const data = await res.json();
+    if (revision !== tryonRevision) return;
+    if (!data.ok || !data.resultImageUrl) {
+      msg.hidden = false;
+      msg.style.color = '#C13D4D';
+      msg.textContent = data.message || 'AI 试妆未能返回结果，请稍后重试。';
+      return;
+    }
+
+    state.tryon.resultImageUrl = data.resultImageUrl;
+    state.tryon.usedReference = Boolean(data.usedReference);
+    state.tryon.sliderPct = 46;
+    renderTryonMirror();
+    msg.hidden = false;
+    msg.style.color = '#178870';
+    msg.textContent = `上妆完成（耗时 ${(data.latencyMs / 1000).toFixed(1)}s），左右拖动上方滑杆对比素颜与妆后！`;
+  } catch (err) {
+    if (revision !== tryonRevision) return;
+    msg.hidden = false;
+    msg.style.color = '#C13D4D';
+    msg.textContent = `试妆请求失败：${err.message}`;
+  } finally {
+    $('tryonLoading').hidden = true;
+    btn.disabled = false;
+    btn.textContent = state.tryon.resultImageUrl ? '再换一套风格试妆' : '生成试妆效果';
+    if (revision === tryonRevision && !msg.hidden) {
+      (state.tryon.resultImageUrl ? $('tryonMirror') : msg).scrollIntoView({block:'center'});
+    }
+  }
+}
+
+async function runMakeoverGuide() {
+  if (!state.tryon.resultImageUrl) return;
+  const revision = tryonRevision;
+  const btn = $('btnGenMakeoverGuide');
+  btn.disabled = true;
+  btn.textContent = '正在为你拆解 4 步化妆教程与显白色号...';
+
+  try {
+    const imgForVlm = await resizeDataUrlForEdit(state.tryon.resultImageUrl, 640);
+    if (revision !== tryonRevision) return;
+    const skinContext = state.latestReport?.imageUrl === state.tryon.sourceImageUrl
+      ? {
+          ita: state.latestReport.cv.ita,
+          baumannCode: state.latestReport.plan.baumann.title,
+          topConcerns: state.latestReport.cv.topConcerns
+        }
+      : {};
+
+    const res = await fetch('/api/makeover-guide', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        imageBase64: imgForVlm,
+        makeupId: state.tryon.makeupId,
+        hairId: state.tryon.hairId,
+        colorId: state.tryon.colorId,
+        usedReference: state.tryon.usedReference,
+        skinContext
+      })
+    });
+    const data = await res.json();
+    if (revision !== tryonRevision) return;
+    if (!data.ok || !data.guide) {
+      alert(data.message || '生成化妆教程失败，请稍后重试。');
+      return;
+    }
+
+    state.tryon.guide = data.guide;
+    $('guideSummaryText').textContent = data.guide.lookSummary;
+    const sp = data.guide.shadePicks || {};
+    $('guideShadesGrid').innerHTML = [
+      ['推荐底妆色调', sp.foundation],
+      ['推荐腮红色系', sp.blush],
+      ['显白口红色系', sp.lip],
+      ['发型打理建议', sp.hairAdvice]
+    ]
+      .map(
+        ([k, v]) => `
+        <div class="fine-cell">
+          <div class="fine-label">${k}</div>
+          <p class="fine-detail" style="margin-top:4px;font-weight:600">${v || '-'}</p>
+        </div>`
+      )
+      .join('');
+
+    $('guideStepsList').innerHTML = (data.guide.steps || [])
+      .map(
+        (s, i) => `
+        <div class="timeline-step">
+          <div class="step-top"><span class="step-name">Step ${i + 1} · ${s.step}</span></div>
+          <p class="step-guide">${s.technique}</p>
+          ${s.avoid ? `<div class="step-ing" style="margin-top:4px">避坑：${s.avoid}</div>` : ''}
+        </div>`
+      )
+      .join('');
+
+    $('makeoverGuideBox').hidden = false;
+    $('makeoverGuideBox').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } catch {
+    if (revision === tryonRevision) showToast('暂时无法生成教程，请稍后重试');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '重新生成 4 步化妆教程与色号';
+  }
+}
+
+function openTryonComparisonPosterModal() {
+  if (!state.tryon.sourceImageUrl || !state.tryon.resultImageUrl) return;
+  const canvas = $('posterCanvas');
+  const W = 1080;
+  const H = 1440;
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext('2d');
+  const theme = getCurrentTheme();
+  const p = theme.poster;
+
+  const loadImg = (src) =>
+    new Promise((resolve) => {
+      const im = new Image();
+      im.onload = () => resolve(im);
+      im.onerror = () => resolve(null);
+      im.src = src;
+    });
+
+  Promise.all([loadImg(state.tryon.sourceImageUrl), loadImg(state.tryon.resultImageUrl)]).then(([beforeIm, afterIm]) => {
+    const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+    bgGrad.addColorStop(0, p.bgStops[0]);
+    bgGrad.addColorStop(0.55, p.bgStops[1]);
+    bgGrad.addColorStop(1, p.bgStops[2]);
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.strokeStyle = p.frame;
+    ctx.lineWidth = 2;
+    ctx.strokeRect(48, 48, W - 96, H - 96);
+
+    // 刊头
+    ctx.fillStyle = p.ink;
+    ctx.font = '700 34px "Songti SC", Georgia, serif';
+    ctx.fillText(`${theme.wordmarkEn}  ${theme.wordmarkCn}`, 92, 118);
+    ctx.fillStyle = p.muted;
+    ctx.font = '400 24px -apple-system, "PingFang SC", sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText('AI 变美试妆对比', W - 92, 118);
+    ctx.textAlign = 'left';
+
+    ctx.strokeStyle = p.divider;
+    ctx.beginPath();
+    ctx.moveTo(92, 146);
+    ctx.lineTo(W - 92, 146);
+    ctx.stroke();
+
+    const makeupName = state.tryon.usedReference ? '参考图同款仿妆' : getMakeupPreset(state.tryon.makeupId).name;
+    const hairName = hairLabel(state.tryon);
+
+    ctx.fillStyle = p.ink;
+    ctx.font = '700 50px "Songti SC", "PingFang SC", serif';
+    ctx.fillText(`${makeupName}`, 92, 232);
+    ctx.fillStyle = p.accent;
+    ctx.font = '600 28px -apple-system, "PingFang SC", sans-serif';
+    ctx.fillText(`发型发色：${hairName}   ·   100% 保留本人五官`, 92, 282);
+
+    // 左右大幅 Before / After 对比镜
+    const cardW = 434;
+    const cardH = 680;
+    const topY = 336;
+    if (beforeIm) drawRoundedPortrait(ctx, beforeIm, 92, topY, cardW, cardH, 26);
+    if (afterIm) drawRoundedPortrait(ctx, afterIm, 554, topY, cardW, cardH, 26);
+
+    // 轻标签
+    ctx.fillStyle = 'rgba(24, 41, 36, 0.65)';
+    ctx.fillRect(114, topY + 22, 120, 44);
+    ctx.fillRect(576, topY + 22, 138, 44);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '600 24px -apple-system, "PingFang SC", sans-serif';
+    ctx.fillText('BEFORE', 128, topY + 52);
+    ctx.fillText('AFTER ✨', 590, topY + 52);
+
+    // 底部风格摘要
+    ctx.fillStyle = p.ink;
+    ctx.font = '700 32px "Songti SC", "PingFang SC", serif';
+    ctx.fillText('素颜 vs AI 试妆一键上脸实测', 92, 1110);
+    ctx.fillStyle = p.muted;
+    ctx.font = '400 26px -apple-system, "PingFang SC", sans-serif';
+    const subLine = state.tryon.guide?.lookSummary
+      ? state.tryon.guide.lookSummary.slice(0, 36)
+      : '先试妆再买彩妆，不花冤枉钱轻松找到你的本命妆造。';
+    ctx.fillText(subLine, 92, 1166);
+
+    if (state.tryon.guide?.shadePicks?.lip) {
+      ctx.fillStyle = p.accentDeep;
+      ctx.font = '600 25px -apple-system, "PingFang SC", sans-serif';
+      ctx.fillText(`显白色号灵感：${state.tryon.guide.shadePicks.lip.slice(0, 32)}`, 92, 1226);
+    }
+
+    ctx.fillStyle = p.muted;
+    ctx.font = '400 22px -apple-system, "PingFang SC", sans-serif';
+    ctx.fillText(`${theme.wordmarkEn} ${theme.wordmarkCn} · AI 虚拟试妆预览（非医疗建议）`, 92, H - 74);
+
+    latestPosterDataUrl = canvas.toDataURL('image/png');
+    latestPosterFilename = `浅光-试妆对比-${makeupName}.png`;
+    $('posterModalTitle').textContent = '小红书 3:4 素颜 vs 试妆对比海报';
+    $('posterPreviewImg').src = latestPosterDataUrl;
+    $('xhsCopyText').textContent = `姐妹们看下这个对比！原相机素颜 vs AI 一键试妆「${makeupName}」+「${hairName}」✨
+居然 100% 保留了我的五官没有换脸，妆前先试好风格和发色再买彩妆真的太省钱了！
+你们觉得左边素颜自然，还是右边这套更显白？评论区帮我选一下～
+
+#AI试妆 #我的本命妆容 #${makeupName} #小红书美妆 #低成本变美`;
+    $('posterModal').hidden = false;
+  });
+}
+
+// 单张正脸照。换图时让上一张照片的解码和复核结果失效。
+let faceRevision = 0;
+let demoMode = false;
+const faceSample = './samples/sample-balanced.jpg';
+
+function resetFacePhoto() {
+  ++faceRevision;
+  Object.assign(state.faceScore, {sourceImageUrl:null, sourceImageData:null, geo:null, rating:null});
+  demoMode = false;
+  $('flipFacePhoto').hidden = true;
+  $('facePhoto').src = faceSample;
+  $('facePhoto').alt = $('faceCaption').textContent = '正脸示例';
+  $('facePicker').hidden = false;
+  $('faceMeasureBlock').hidden = $('faceReportContent').hidden = true;
+  $('btnFaceAnalyze').hidden = $('faceScoreStatus').hidden = true;
+  $('faceMeasureCanvas').width = 0;
+}
+
+function faceMessage(message) {
+  $('faceScoreStatus').textContent = message;
+  $('faceScoreStatus').hidden = !message;
+}
+
+function setFaceCanvas(canvas, sample = false) {
+  state.faceScore.sourceImageData = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height);
+  state.faceScore.sourceImageUrl = canvas.toDataURL('image/jpeg', 0.92);
+  demoMode = sample;
+  $('facePhoto').src = state.faceScore.sourceImageUrl;
+  $('facePhoto').alt = $('faceCaption').textContent = sample ? '正脸示例' : '照片预览';
+  $('btnFaceAnalyze').hidden = false;
+  $('flipFacePhoto').hidden = sample;
+}
+
+async function loadFacePhoto(source, sample = false) {
+  if (!source) return;
+  resetFacePhoto();
+  const revision = faceRevision;
+  try {
+    const img = await readImage(source);
+    if (revision !== faceRevision) return;
+    const canvas = document.createElement('canvas');
+    const scale = Math.min(1, 760 / Math.max(img.width, img.height));
+    canvas.width = Math.max(1, Math.round(img.width * scale));
+    canvas.height = Math.max(1, Math.round(img.height * scale));
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    setFaceCanvas(canvas, sample);
+    if (sample) await runFaceScoreAnalysis();
+  } catch (error) {
+    if (revision === faceRevision) faceMessage(error.message);
+  }
+}
+
+function drawFaceMeasureCanvas() {
+  const geo = state.faceScore.geo;
+  if (!geo || !state.faceScore.sourceImageUrl) return;
+  const canvas = $('faceMeasureCanvas');
+  const ctx = canvas.getContext('2d');
+  const img = new Image();
+  img.onload = () => {
+    if (state.faceScore.geo !== geo) return;
+    canvas.width = img.width;
+    canvas.height = img.height;
+    ctx.drawImage(img, 0, 0);
+
+    const w = canvas.width;
+    const h = canvas.height;
+    const fb = geo.faceBox;
+    const fx0 = fb.x * w;
+    const fx1 = (fb.x + fb.width) * w;
+    const fy0 = fb.y * h;
+    const fy1 = (fb.y + fb.height) * h;
+
+    // 1. 中轴对称虚线
+    if (state.faceScore.activeLayers.has('axis')) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(23, 198, 163, 0.9)';
+      ctx.lineWidth = Math.max(1.5, w / 260);
+      ctx.setLineDash([6, 5]);
+      ctx.beginPath();
+      ctx.moveTo(geo.axisX * w, Math.max(12, fy0 - 16));
+      ctx.lineTo(geo.axisX * w, Math.min(h - 12, fy1 + 16));
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // 2. 三庭 4 条水平黄金标尺 + 右侧精确百分比
+    if (state.faceScore.activeLayers.has('courts')) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.92)';
+      ctx.lineWidth = Math.max(1.4, w / 280);
+      const fontSize = Math.max(12, Math.round(w / 28));
+      ctx.font = `600 ${fontSize}px -apple-system, "PingFang SC", sans-serif`;
+
+      const lineLeft = Math.max(14, fx0 - w * 0.06);
+      const lineRight = Math.min(w - 14, fx1 + w * 0.06);
+
+      for (let i = 0; i < geo.threeCourtLines.length; i++) {
+        const line = geo.threeCourtLines[i];
+        const py = line.y * h;
+        ctx.beginPath();
+        ctx.moveTo(lineLeft, py);
+        ctx.lineTo(lineRight, py);
+        ctx.stroke();
+
+        if (i > 0) {
+          const prevY = geo.threeCourtLines[i - 1].y * h;
+          const midY = (prevY + py) / 2;
+          const text = line.label;
+          const tw = ctx.measureText(text).width + 12;
+          const tx = Math.min(w - tw - 8, lineRight - tw + 4);
+          ctx.fillStyle = 'rgba(24, 41, 36, 0.74)';
+          ctx.fillRect(tx, midY - fontSize * 0.7, tw, fontSize * 1.4);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillText(text, tx + 6, midY + fontSize * 0.35);
+        }
+      }
+      ctx.restore();
+    }
+
+    // 3. 五眼 6 条垂直刻度线
+    if (state.faceScore.activeLayers.has('eyes')) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(130, 232, 206, 0.72)';
+      ctx.lineWidth = Math.max(1.1, w / 340);
+      ctx.setLineDash([3, 4]);
+      const ey0 = fy0 + (fy1 - fy0) * 0.22;
+      const ey1 = fy0 + (fy1 - fy0) * 0.56;
+      for (const nx of geo.fiveEyeLines) {
+        const px = nx * w;
+        ctx.beginPath();
+        ctx.moveTo(px, ey0);
+        ctx.lineTo(px, ey1);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    $('faceMeasureBlock').hidden = false;
+  };
+  img.src = state.faceScore.sourceImageUrl;
+}
+
+function renderFaceScoreReport(geo, rating, sourceLabel = '本机估算') {
+  const data = rating || geo;
+  $('faceReportContent').hidden = false;
+  $('faceOverallNum').textContent = Number(data.overallScore).toFixed(1);
+  $('facePotentialNum').textContent = Number(data.potentialScore).toFixed(1);
+  $('facePercentileLine').textContent = `三庭比例估算 ${geo.threeCourtRatio.upper}% : ${geo.threeCourtRatio.middle}% : ${geo.threeCourtRatio.lower}%`;
+  $('faceArchetypeTitle').textContent = data.styleArchetype;
+  $('faceShapeBadge').textContent = `${data.faceShape} · 宽高比 ${geo.aspectRatio}`;
+  $('faceArchetypeSummary').textContent = data.archetypeSummary || geo.faceShapeNote;
+  $('faceEngineTag').textContent = sourceLabel;
+
+  $('faceSubscoreBars').innerHTML = FACE_SUBSCORE_META.map((m) => {
+    const val = data.subscores[m.id] ?? 80;
+    const color = val >= 84 ? '#178870' : val >= 76 ? '#B57632' : '#C13D4D';
+    return `
       <div class="dim-row">
-        <span>${h.label}</span>
-        <div class="dim-track"><div class="dim-fill" style="width:${d}%;background:${p}"></div></div>
-        <span class="dim-val" style="color:${p}">${d}</span>
-      </div>`}).join(""),a("faceHighlightsList").innerHTML=(e.highlights||[]).map(h=>`<li>${h}</li>`).join(""),a("faceUpgradesList").innerHTML=(e.upgrades||[]).map(h=>`<li>${h}</li>`).join("");let t=e.stylingGuide||n.stylingGuide;a("faceStylingGrid").innerHTML=[["最衬眉形",t.browShape],["轮廓发型",t.hairAdvice],["耳饰 / 镜框",t.accessory],["最出片角度",t.cameraAngle]].map(([h,d])=>`
-      <div class="fine-cell">
-        <div class="fine-label">${h}</div>
-        <p class="fine-detail" style="margin-top:4px;font-weight:600">${d}</p>
-      </div>`).join("");let i=e.recommendedTryon||n.recommendedTryon,c=Be(i.makeupId),l=je(i.hairId);a("faceBridgeTitle").textContent=`为你匹配的本命妆造：${c.name} + ${l.name}`,a("faceBridgeReason").textContent=i.reason||""}async function $n(){let n=s.faceScore;if(!n.sourceImageData||n.geo)return;let r=at,o=an(n.sourceImageData);if(o.status==="rejected"){qt("请换一张光线均匀、清晰居中的正脸照。");return}n.geo=o,a("facePicker").hidden=!0,qt(We?"样图演示 · 换一张照片即可测自己的脸型":""),Ln(),Fa(o,null,We?"样图演示":"本机估算"),a("tab-face").classList.contains("active")&&window.scrollTo(0,0)}function Ia(){let n=s.faceScore.geo;if(!n)return;let r=s.faceScore.rating||n,o=a("posterCanvas"),e=1080,t=1440;o.width=e,o.height=t;let i=o.getContext("2d"),c=rt(),l=c.poster,h=a("faceMeasureCanvas").toDataURL("image/jpeg",.92),d=new Image;d.onload=()=>{let p=i.createLinearGradient(0,0,e,t);p.addColorStop(0,l.bgStops[0]),p.addColorStop(.55,l.bgStops[1]),p.addColorStop(1,l.bgStops[2]),i.fillStyle=p,i.fillRect(0,0,e,t),i.strokeStyle=l.frame,i.lineWidth=2,i.strokeRect(48,48,e-96,t-96),i.fillStyle=l.ink,i.font='700 34px "Songti SC", Georgia, serif',i.fillText(`${c.wordmarkEn}  ${c.wordmarkCn}`,92,118),i.fillStyle=l.muted,i.font='400 24px -apple-system, "PingFang SC", sans-serif',i.textAlign="right",i.fillText(We?"样图演示 · 非实测":"骨相与颜值报告",e-92,118),i.textAlign="left",i.strokeStyle=l.divider,i.beginPath(),i.moveTo(92,146),i.lineTo(e-92,146),i.stroke(),i.fillStyle=l.accent,i.font='700 132px "Songti SC", Georgia, serif',i.fillText(Number(r.overallScore).toFixed(1),92,286),i.fillStyle=l.muted,i.font='500 26px -apple-system, "PingFang SC", sans-serif',i.fillText(`颜值综合分 / 10  ·  潜力 ${Number(r.potentialScore).toFixed(1)}`,92,336),i.fillStyle=l.ink,i.font='700 42px "Songti SC", "PingFang SC", serif',i.fillText(r.styleArchetype,92,404),i.fillStyle=l.accentDeep,i.font='500 24px -apple-system, "PingFang SC", sans-serif',i.fillText(`${r.faceShape}  ·  三庭 ${n.threeCourtRatio.upper}:${n.threeCourtRatio.middle}:${n.threeCourtRatio.lower}`,92,450),An(i,d,e-322,178,230,286,26);let m=532;i.fillStyle=l.ink,i.font='700 30px "Songti SC", "PingFang SC", serif',i.fillText("六大五官骨相拆解",92,m),m+=44;for(let y of Lt){let v=r.subscores[y.id]??80;i.fillStyle=l.ink,i.font='500 27px -apple-system, "PingFang SC", sans-serif',i.fillText(y.label,92,m);let T=258,x=610;i.fillStyle=l.track,i.fillRect(T,m-15,x,11),i.fillStyle=v>=84?l.accent:"#B57632",i.fillRect(T,m-15,x*v/100,11),i.textAlign="right",i.fillStyle=l.ink,i.font='700 28px -apple-system, "PingFang SC", sans-serif',i.fillText(String(v),e-92,m),i.textAlign="left",m+=58}m+=18,i.strokeStyle=l.divider,i.beginPath(),i.moveTo(92,m),i.lineTo(e-92,m),i.stroke(),m+=52,i.fillStyle=l.ink,i.font='700 30px "Songti SC", "PingFang SC", serif',i.fillText("原生优势与本命造型方向",92,m),m+=46;let u=r.recommendedTryon||n.recommendedTryon,S=[`• 原生王牌：${(r.highlights?.[0]||"").slice(0,30)}`,`• 最佳妆造：${Be(u.makeupId).name} + ${je(u.hairId).name}`,`• 眉形建议：${(r.stylingGuide?.browShape||n.stylingGuide.browShape).slice(0,28)}`];i.font='500 25px -apple-system, "PingFang SC", sans-serif';for(let y of S)i.fillStyle=l.muted,i.fillText(y,92,m),m+=54;i.fillStyle=l.muted,i.font='400 22px -apple-system, "PingFang SC", sans-serif',i.fillText(`${c.wordmarkEn} ${c.wordmarkCn} · 骨相美学趣味参考（非医疗标准）`,92,t-74),ze=o.toDataURL("image/png"),_t=`浅光-骨相颜值-${Number(r.overallScore).toFixed(1)}分.png`,a("posterModalTitle").textContent="小红书 3:4 骨相颜值成绩单海报",a("posterPreviewImg").src=ze,a("xhsCopyText").textContent=We?"浅光 · 测脸流程演示，使用内置样图，非本人实测。":`家人们快看我的三庭五眼骨相报告！测出来颜值 ${Number(r.overallScore).toFixed(1)} 分（妆造潜力居然能冲到 ${Number(r.potentialScore).toFixed(1)} ✨）
-风格基因是「${r.styleArchetype}」· ${r.faceShape}，三庭比例 ${n.threeCourtRatio.upper}% : ${n.threeCourtRatio.middle}% : ${n.threeCourtRatio.lower}%！
-终于知道为什么以前照搬别人的妆总怪怪的，换上推荐的「${Be(u.makeupId).name} + ${je(u.hairId).name}」真的瞬间对味～
+        <span>${m.label}</span>
+        <div class="dim-track"><div class="dim-fill" style="width:${val}%;background:${color}"></div></div>
+        <span class="dim-val" style="color:${color}">${val}</span>
+      </div>`;
+  }).join('');
 
-#测脸 #三庭五眼 #骨相分析 #颜值打分 #找到自己的风格`,a("posterModal").hidden=!1},d.src=h}function La(n){return new Promise(r=>{let o=new Image;o.onload=()=>{let e=document.createElement("canvas"),t=Math.min(1,140/o.width,210/o.height);e.width=Math.max(1,Math.round(o.width*t)),e.height=Math.max(1,Math.round(o.height*t)),e.getContext("2d").drawImage(o,0,0,e.width,e.height),r(e.toDataURL("image/jpeg",.72))},o.onerror=()=>r(null),o.src=n})}async function $a(n){let r=Dt,o=await La(n.imageUrl);if(!o||r!==Dt||!s.settings.autoSaveHistory){n===s.latestReport&&(a("reportContext").textContent="本次未保存");return}let e=ot();e.unshift({id:n.id,createdAt:n.createdAt,thumb:o,overallScore:n.cv.overallScore,baumannCode:n.plan.baumann.code,baumannTitle:st(n.plan.baumann.code),dimensions:n.cv.dimensions}),e.sort((i,c)=>Date.parse(c.createdAt)-Date.parse(i.createdAt));let t=mn(e);s.latestReport===n&&(a("reportContext").textContent=t?"已存入本机日记 · 仅保留缩略图与分析数据":"未保存，请检查本机存储空间"),a("tab-history").classList.contains("active")&&Fe()}function Fe(){let n=ot();a("diaryTools").hidden=n.length<2,s.compareSelection=s.compareSelection.filter(e=>n.some(t=>t.id===e)),a("historyCountText").textContent=n.length>0?`已为你保存 ${n.length} 次测肤日记（仅存本机），勾选任意两次即可对比变化。`:s.settings.autoSaveHistory?"用自己的照片测肤后，记录会保存在这台设备上。":"自动保存已关闭，可在设置中开启。";let r=a("trendChartWrap");if(n.length>=2){r.hidden=!1;let e=n.slice(0,8).reverse(),t=360,i=112,c=e.map((d,p)=>{let m=24+p*(t-48)/Math.max(1,e.length-1),u=i-22-(d.overallScore-30)/70*(i-42);return[m,Math.max(18,Math.min(i-20,u)),d.overallScore]}),l=rt(),h=c.map(([d,p])=>`${d.toFixed(1)},${p.toFixed(1)}`).join(" ");r.innerHTML=`
-      <svg viewBox="0 0 ${t} ${i}" width="100%" height="112">
-        <polyline fill="none" stroke="${l.accent}" stroke-width="2.2" points="${h}" />
-        ${c.map(([d,p,m])=>`<circle cx="${d}" cy="${p}" r="4" fill="${l.accent}"/><text x="${d}" y="${p-9}" text-anchor="middle" font-size="11" fill="${l.trendText}">${m}</text>`).join("")}
-      </svg>`}else r.hidden=!0;let o=a("historyList");if(!n.length){o.innerHTML='<div class="empty-atelier"><p class="muted">样图不会影响你的个人记录。</p></div>',a("compareCard").hidden=!0;return}o.innerHTML=n.map(e=>{let t=s.compareSelection.includes(e.id)?"checked":"",i=new Date(e.createdAt).toLocaleString("zh-CN",{month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"});return`
+  $('faceHighlightsList').innerHTML = (data.highlights || []).map((t) => `<li>${t}</li>`).join('');
+  $('faceUpgradesList').innerHTML = (data.upgrades || []).map((t) => `<li>${t}</li>`).join('');
+
+  const sg = data.stylingGuide || geo.stylingGuide;
+  $('faceStylingGrid').innerHTML = [
+    ['最衬眉形', sg.browShape],
+    ['轮廓发型', sg.hairAdvice],
+    ['耳饰 / 镜框', sg.accessory],
+    ['最出片角度', sg.cameraAngle]
+  ]
+    .map(
+      ([k, v]) => `
+      <div class="fine-cell">
+        <div class="fine-label">${k}</div>
+        <p class="fine-detail" style="margin-top:4px;font-weight:600">${v}</p>
+      </div>`
+    )
+    .join('');
+
+  const rec = data.recommendedTryon || geo.recommendedTryon;
+  const mPreset = getMakeupPreset(rec.makeupId);
+  const hPreset = getHairPreset(rec.hairId);
+  $('faceBridgeTitle').textContent = `为你匹配的本命妆造：${mPreset.name} + ${hPreset.name}`;
+  $('faceBridgeReason').textContent = rec.reason || '';
+}
+
+async function runFaceScoreAnalysis() {
+  const face = state.faceScore;
+  if (!face.sourceImageData || face.geo) return;
+  const revision = faceRevision;
+  const geo = analyzeFaceGeometry(face.sourceImageData);
+  if (geo.status === 'rejected') {
+    faceMessage('请换一张光线均匀、清晰居中的正脸照。');
+    return;
+  }
+  face.geo = geo;
+  $('facePicker').hidden = true;
+  faceMessage(demoMode ? '样图演示 · 换一张照片即可测自己的脸型' : '');
+  drawFaceMeasureCanvas();
+  renderFaceScoreReport(geo, null, demoMode ? '样图演示' : '本机估算');
+  if ($('tab-face').classList.contains('active')) window.scrollTo(0, 0);
+  if (PRIVATE || demoMode || !state.settings.autoAi) return;
+  await fetchServerConfig();
+  if (revision !== faceRevision || !state.settings.autoAi || !state.serverConfig.vlm?.configured) return;
+  faceMessage('正在复核这张正脸照…');
+  try {
+    const response = await fetch('/api/face-rating', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({imageBase64: face.sourceImageUrl, geoResult: geo})
+    });
+    const result = await response.json();
+    if (revision !== faceRevision) return;
+    if (!state.settings.autoAi) return faceMessage('');
+    if (!response.ok || !result.ok || !result.rating) throw new Error();
+    renderFaceScoreReport(geo, result.rating, 'AI 复核');
+    face.rating = result.rating;
+    faceMessage('');
+  } catch {
+    if (revision === faceRevision) faceMessage('云端复核未完成，已保留本机结果。');
+  }
+}
+
+function openFaceScorePosterModal() {
+  const geo = state.faceScore.geo;
+  if (!geo) return;
+  const data = state.faceScore.rating || geo;
+  const canvas = $('posterCanvas');
+  const W = 1080;
+  const H = 1440;
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext('2d');
+  const theme = getCurrentTheme();
+  const p = theme.poster;
+
+  const measureImgUrl = $('faceMeasureCanvas').toDataURL('image/jpeg', 0.92);
+  const portraitIm = new Image();
+  portraitIm.onload = () => {
+    const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+    bgGrad.addColorStop(0, p.bgStops[0]);
+    bgGrad.addColorStop(0.55, p.bgStops[1]);
+    bgGrad.addColorStop(1, p.bgStops[2]);
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.strokeStyle = p.frame;
+    ctx.lineWidth = 2;
+    ctx.strokeRect(48, 48, W - 96, H - 96);
+
+    ctx.fillStyle = p.ink;
+    ctx.font = '700 34px "Songti SC", Georgia, serif';
+    ctx.fillText(`${theme.wordmarkEn}  ${theme.wordmarkCn}`, 92, 118);
+    ctx.fillStyle = p.muted;
+    ctx.font = '400 24px -apple-system, "PingFang SC", sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText(demoMode ? '样图演示 · 非实测' : '骨相与颜值报告', W - 92, 118);
+    ctx.textAlign = 'left';
+
+    ctx.strokeStyle = p.divider;
+    ctx.beginPath();
+    ctx.moveTo(92, 146);
+    ctx.lineTo(W - 92, 146);
+    ctx.stroke();
+
+    // 左侧双分 + 右侧带三庭五眼标尺实测图
+    ctx.fillStyle = p.accent;
+    ctx.font = '700 132px "Songti SC", Georgia, serif';
+    ctx.fillText(Number(data.overallScore).toFixed(1), 92, 286);
+    ctx.fillStyle = p.muted;
+    ctx.font = '500 26px -apple-system, "PingFang SC", sans-serif';
+    ctx.fillText(`颜值综合分 / 10  ·  潜力 ${Number(data.potentialScore).toFixed(1)}`, 92, 336);
+
+    ctx.fillStyle = p.ink;
+    ctx.font = '700 42px "Songti SC", "PingFang SC", serif';
+    ctx.fillText(data.styleArchetype, 92, 404);
+    ctx.fillStyle = p.accentDeep;
+    ctx.font = '500 24px -apple-system, "PingFang SC", sans-serif';
+    ctx.fillText(
+      `${data.faceShape}  ·  三庭 ${geo.threeCourtRatio.upper}:${geo.threeCourtRatio.middle}:${geo.threeCourtRatio.lower}`,
+      92,
+      450
+    );
+
+    drawRoundedPortrait(ctx, portraitIm, W - 322, 178, 230, 286, 26);
+
+    // 6 大骨相五官子分
+    let y = 532;
+    ctx.fillStyle = p.ink;
+    ctx.font = '700 30px "Songti SC", "PingFang SC", serif';
+    ctx.fillText('六大五官骨相拆解', 92, y);
+    y += 44;
+
+    for (const m of FACE_SUBSCORE_META) {
+      const val = data.subscores[m.id] ?? 80;
+      ctx.fillStyle = p.ink;
+      ctx.font = '500 27px -apple-system, "PingFang SC", sans-serif';
+      ctx.fillText(m.label, 92, y);
+
+      const barX = 258;
+      const barW = 610;
+      ctx.fillStyle = p.track;
+      ctx.fillRect(barX, y - 15, barW, 11);
+      ctx.fillStyle = val >= 84 ? p.accent : '#B57632';
+      ctx.fillRect(barX, y - 15, (barW * val) / 100, 11);
+
+      ctx.textAlign = 'right';
+      ctx.fillStyle = p.ink;
+      ctx.font = '700 28px -apple-system, "PingFang SC", sans-serif';
+      ctx.fillText(String(val), W - 92, y);
+      ctx.textAlign = 'left';
+      y += 58;
+    }
+
+    // 底部颜值王牌与造型建议
+    y += 18;
+    ctx.strokeStyle = p.divider;
+    ctx.beginPath();
+    ctx.moveTo(92, y);
+    ctx.lineTo(W - 92, y);
+    ctx.stroke();
+
+    y += 52;
+    ctx.fillStyle = p.ink;
+    ctx.font = '700 30px "Songti SC", "PingFang SC", serif';
+    ctx.fillText('原生优势与本命造型方向', 92, y);
+
+    y += 46;
+    const rec = data.recommendedTryon || geo.recommendedTryon;
+    const lines = [
+      `• 原生王牌：${(data.highlights?.[0] || '').slice(0, 30)}`,
+      `• 最佳妆造：${getMakeupPreset(rec.makeupId).name} + ${getHairPreset(rec.hairId).name}`,
+      `• 眉形建议：${(data.stylingGuide?.browShape || geo.stylingGuide.browShape).slice(0, 28)}`
+    ];
+    ctx.font = '500 25px -apple-system, "PingFang SC", sans-serif';
+    for (const line of lines) {
+      ctx.fillStyle = p.muted;
+      ctx.fillText(line, 92, y);
+      y += 54;
+    }
+
+    ctx.fillStyle = p.muted;
+    ctx.font = '400 22px -apple-system, "PingFang SC", sans-serif';
+    ctx.fillText(`${theme.wordmarkEn} ${theme.wordmarkCn} · 骨相美学趣味参考（非医疗标准）`, 92, H - 74);
+
+    latestPosterDataUrl = canvas.toDataURL('image/png');
+    latestPosterFilename = `浅光-骨相颜值-${Number(data.overallScore).toFixed(1)}分.png`;
+    $('posterModalTitle').textContent = '小红书 3:4 骨相颜值成绩单海报';
+    $('posterPreviewImg').src = latestPosterDataUrl;
+    $('xhsCopyText').textContent = demoMode ? '浅光 · 测脸流程演示，使用内置样图，非本人实测。' : `家人们快看我的三庭五眼骨相报告！测出来颜值 ${Number(data.overallScore).toFixed(1)} 分（妆造潜力居然能冲到 ${Number(data.potentialScore).toFixed(1)} ✨）
+风格基因是「${data.styleArchetype}」· ${data.faceShape}，三庭比例 ${geo.threeCourtRatio.upper}% : ${geo.threeCourtRatio.middle}% : ${geo.threeCourtRatio.lower}%！
+终于知道为什么以前照搬别人的妆总怪怪的，换上推荐的「${getMakeupPreset(rec.makeupId).name} + ${getHairPreset(rec.hairId).name}」真的瞬间对味～
+
+#测脸 #三庭五眼 #骨相分析 #颜值打分 #找到自己的风格`;
+    $('posterModal').hidden = false;
+  };
+  portraitIm.src = measureImgUrl;
+}
+
+/* ==================== 变美日记与对比 ==================== */
+
+function makeThumbnail(dataUrl) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement('canvas');
+      const scale = Math.min(1, 140 / img.width, 210 / img.height);
+      c.width = Math.max(1, Math.round(img.width * scale));
+      c.height = Math.max(1, Math.round(img.height * scale));
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      resolve(c.toDataURL('image/jpeg', 0.72));
+    };
+    img.onerror = () => resolve(null);
+    img.src = dataUrl;
+  });
+}
+
+async function saveReportToHistory(report) {
+  const epoch = historyEpoch;
+  const thumb = await makeThumbnail(report.imageUrl);
+  if (!thumb || epoch !== historyEpoch || !state.settings.autoSaveHistory) {
+    if (report === state.latestReport) $('reportContext').textContent = '本次未保存';
+    return;
+  }
+  const history = loadHistory();
+  history.unshift({
+    id: report.id,
+    createdAt: report.createdAt,
+    thumb,
+    overallScore: report.cv.overallScore,
+    baumannCode: report.plan.baumann.code,
+    baumannTitle: getPersonaName(report.plan.baumann.code),
+    dimensions: report.cv.dimensions
+  });
+  history.sort((a,b) => Date.parse(b.createdAt) - Date.parse(a.createdAt));
+  const saved = saveHistory(history);
+  if (state.latestReport === report) $('reportContext').textContent = saved ? '已存入本机日记 · 仅保留缩略图与分析数据' : '未保存，请检查本机存储空间';
+  if ($('tab-history').classList.contains('active')) renderHistoryPage();
+}
+
+function renderHistoryPage() {
+  const history = loadHistory();
+  $('diaryTools').hidden = history.length < 2;
+  state.compareSelection = state.compareSelection.filter(id => history.some(item => item.id === id));
+  $('historyCountText').textContent =
+    history.length > 0
+      ? `已为你保存 ${history.length} 次测肤日记（仅存本机），勾选任意两次即可对比变化。`
+      : state.settings.autoSaveHistory ? '用自己的照片测肤后，记录会保存在这台设备上。' : '自动保存已关闭，可在设置中开启。';
+
+  const trendWrap = $('trendChartWrap');
+  if (history.length >= 2) {
+    trendWrap.hidden = false;
+    const recent = history.slice(0, 8).reverse();
+    const w = 360;
+    const h = 112;
+    const pts = recent.map((item, i) => {
+      const x = 24 + (i * (w - 48)) / Math.max(1, recent.length - 1);
+      const y = h - 22 - ((item.overallScore - 30) / 70) * (h - 42);
+      return [x, Math.max(18, Math.min(h - 20, y)), item.overallScore];
+    });
+    const theme = getCurrentTheme();
+    const polyline = pts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
+    trendWrap.innerHTML = `
+      <svg viewBox="0 0 ${w} ${h}" width="100%" height="112">
+        <polyline fill="none" stroke="${theme.accent}" stroke-width="2.2" points="${polyline}" />
+        ${pts
+          .map(
+            ([x, y, s]) =>
+              `<circle cx="${x}" cy="${y}" r="4" fill="${theme.accent}"/><text x="${x}" y="${y - 9}" text-anchor="middle" font-size="11" fill="${theme.trendText}">${s}</text>`
+          )
+          .join('')}
+      </svg>`;
+  } else {
+    trendWrap.hidden = true;
+  }
+
+  const listEl = $('historyList');
+  if (!history.length) {
+    listEl.innerHTML = '<div class="empty-atelier"><p class="muted">样图不会影响你的个人记录。</p></div>';
+    $('compareCard').hidden = true;
+    return;
+  }
+
+  listEl.innerHTML = history
+    .map((item) => {
+      const checked = state.compareSelection.includes(item.id) ? 'checked' : '';
+      const timeText = new Date(item.createdAt).toLocaleString('zh-CN', {
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+      return `
         <div class="diary-item">
-          <img class="diary-thumb" src="${e.thumb}" alt="测肤日记缩略图" />
+          <img class="diary-thumb" src="${item.thumb}" alt="测肤日记缩略图" />
           <div class="diary-info">
             <div class="diary-top">
-              <span class="diary-name">${e.baumannTitle||st(e.baumannCode)}</span>
-              <span class="diary-score">${e.overallScore}</span>
+              <span class="diary-name">${item.baumannTitle || getPersonaName(item.baumannCode)}</span>
+              <span class="diary-score">${item.overallScore}</span>
             </div>
-            <p class="muted">${i} · ${e.baumannCode}</p>
+            <p class="muted">${timeText} · ${item.baumannCode}</p>
             <div class="diary-bottom">
-              <label class="diary-check" ${n.length<2?"hidden":""}>
-                <input type="checkbox" class="cmp-check" data-id="${e.id}" ${t} /> ${t?"已选对比":"加入对比"}
+              <label class="diary-check" ${history.length < 2 ? 'hidden' : ''}>
+                <input type="checkbox" class="cmp-check" data-id="${item.id}" ${checked} /> ${checked ? '已选对比' : '加入对比'}
               </label>
-              <button type="button" class="link-action diary-remove" data-id="${e.id}" aria-label="删除 ${i} 的日记">删除</button>
+              <button type="button" class="link-action diary-remove" data-id="${item.id}" aria-label="删除 ${timeText} 的日记">删除</button>
             </div>
           </div>
-        </div>`}).join(""),o.querySelectorAll(".diary-remove").forEach(e=>{e.onclick=()=>{if(!confirm("删除这条日记及其缩略图？删除后无法恢复。"))return;let t=e.dataset.id;mn(ot().filter(i=>i.id!==t))&&(s.latestReport?.id===t&&(a("reportContext").textContent="这条日记已删除"),Fe(),ve("已删除这条日记"))}}),o.querySelectorAll(".cmp-check").forEach(e=>{e.onchange=()=>{let t=e.dataset.id;e.checked?s.compareSelection=[...s.compareSelection.filter(i=>i!==t),t].slice(-2):s.compareSelection=s.compareSelection.filter(i=>i!==t),Fe(),s.compareSelection.length===2&&a("compareCard").scrollIntoView({block:"start"})}}),Ea(n)}function Ea(n){let r=a("compareCard");if(s.compareSelection.length!==2){r.hidden=!0;return}let[o,e]=s.compareSelection.map(h=>n.find(d=>d.id===h)).filter(Boolean);if(!o||!e){r.hidden=!0;return}let[t,i]=new Date(o.createdAt)<=new Date(e.createdAt)?[o,e]:[e,o];r.hidden=!1;let c=h=>new Date(h.createdAt).toLocaleString("zh-CN",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit"}),l=i.overallScore-t.overallScore;a("compareSubtitle").textContent=`${c(t)} → ${c(i)} · 综合分${l===0?"持平":(l>0?"+":"")+l}`,a("compareGrid").innerHTML=ke.map(h=>{let d=i.dimensions[h.id]-t.dimensions[h.id],p=d>0?"delta-pos":d<0?"delta-neg":"",m=d>0?`+${d}`:`${d}`;return`<div class="compare-cell"><span>${h.label}</span><span class="${p}">${t.dimensions[h.id]} → ${i.dimensions[h.id]} (${m})</span></div>`}).join("")}function Pa(){window.addEventListener("scroll",()=>{a("topbar").classList.toggle("scrolled",window.scrollY>16)}),document.querySelectorAll(".tab-item").forEach(e=>{e.addEventListener("click",()=>he(e.dataset.tab))}),a("btnPrimaryAction").addEventListener("click",()=>{s.currentImageData?Ut({allowForceAnalyze:!1}):pt()}),a("btnSampleReport").onclick=()=>Nt(ASSETS["/samples/sample-balanced.jpg"],!0,!0),a("btnReportScan").onclick=Pt,a("btnRestartCamera").onclick=()=>pt(),a("btnReupload").addEventListener("click",()=>a("fileInput").click()),a("btnViewLastReport")?.addEventListener("click",()=>{s.latestReport&&he("report")}),a("btnOpenCamera").addEventListener("click",()=>a("fileInput").click()),a("btnCancelCamera").addEventListener("click",W),a("selfie").oncancel=W,a("flipLive").onclick=()=>{sn(!vt),vn()},a("useSelfie").onclick=ya,a("retakeSelfie").onclick=a("retrySelfie").onclick=()=>pt(et),a("nativeFallback").onclick=()=>{W(),Sn(et)},a("albumFallback").onclick=()=>{W(),a(et==="face"?"faceFileInput":"fileInput").click()},a("nativeChoice").oncancel=a("discardPhoto").onclick=xn,a("useOriginal").onclick=()=>cn("original"),a("useReverse").onclick=()=>cn("reverse"),a("resetCameraChoice").onclick=()=>{sn(!1),ve("已恢复摄像头原始方向")},a("flipPhoto").onclick=()=>n("scan"),a("flipFacePhoto").onclick=()=>n("face");function n(e){let t=e==="face"?s.faceScore.sourceImageData:s.currentImageData;if(!t)return;let i=a("workCanvas");i.width=t.width,i.height=t.height;let c=i.getContext("2d"),l=c.createImageData(t.width,t.height),h=new Uint32Array(t.data.buffer,t.data.byteOffset,t.data.length/4),d=new Uint32Array(l.data.buffer);for(let p=0;p<t.height;p++){let m=p*t.width;for(let u=0;u<t.width;u++)d[m+u]=h[m+t.width-1-u]}c.putImageData(l,0,0),e==="face"?Wt(i):Ct(i,s.isSample)}for(let[e,t]of[["cameraFileInput","scan"],["faceCameraInput","face"]])a(e).onchange=i=>{Sa(i.target.files?.[0],t),i.target.value=""};a("btnCompareRecent").onclick=()=>{s.compareSelection=ot().slice(0,2).map(e=>e.id),Fe(),a("compareCard").scrollIntoView({block:"start"})},a("btnClearCompare").onclick=()=>{s.compareSelection=[],Fe()},a("btnDiaryScan").addEventListener("click",Pt),a("btnSnapPhoto").addEventListener("click",ga),a("fileInput").addEventListener("change",e=>{Nt(e.target.files?.[0]),e.target.value=""}),document.querySelectorAll(".sample-link[data-sample]").forEach(e=>{e.addEventListener("click",()=>va(e.dataset.sample))}),a("btnToggleProfile").addEventListener("click",()=>{let e=a("profileFields"),t=e.hidden;e.hidden=!t,a("btnToggleProfile").setAttribute("aria-expanded",String(t))}),document.querySelectorAll(".seg-track[data-field]").forEach(e=>{let t=e.dataset.field;e.querySelectorAll(".seg-opt").forEach(i=>{i.addEventListener("click",()=>{e.querySelectorAll(".seg-opt").forEach(c=>c.classList.remove("active")),i.classList.add("active"),s.profile[t]=i.dataset.val,fn()})})}),a("btnForceAnalyze").addEventListener("click",()=>Ut({allowForceAnalyze:!0})),a("btnRetake").addEventListener("click",()=>{a("qualityGateCard").hidden=!0,a("fileInput").click()}),a("btnGoScanFromReport").addEventListener("click",()=>he("scan")),a("btnGoTryonFromReport").addEventListener("click",()=>{s.latestReport&&it(s.latestReport.imageUrl),he("tryon")}),a("btnNewScan").addEventListener("click",Pt),a("choosePortrait").onclick=()=>a("tryonFileInput").click(),a("resetLook").onclick=()=>{Object.assign(s.tryon,{makeupId:"seoul_dew",hairId:"keep",colorId:"keep",referenceImageUrl:null}),++nt.ref,a("refPreviewImg").removeAttribute("src"),a("refPreviewImg").hidden=!0,a("refUploadHint").hidden=!1,a("tryonCustomNote").value="",a("noteCount").textContent="0 / 60",document.querySelector('[data-tryon-mode="preset"]').click(),_e(),Gt(),ve("已恢复默认搭配")},a("btnTryonUpload").addEventListener("click",()=>a("tryonFileInput").click()),a("tryonFileInput").addEventListener("change",e=>{Ot(e.target.files?.[0],"source"),e.target.value=""}),document.querySelectorAll("[data-tryon-sample]").forEach(e=>{e.addEventListener("click",()=>Aa(e.dataset.tryonSample))}),a("refUploadBox").onkeydown=e=>{(e.key==="Enter"||e.key===" ")&&(e.preventDefault(),a("refFileInput").click())},a("refFileInput").addEventListener("change",e=>{Ot(e.target.files?.[0],"ref"),e.target.value=""}),document.querySelectorAll("#tryonModeSeg .seg-opt").forEach(e=>{e.addEventListener("click",()=>{document.querySelectorAll("#tryonModeSeg .seg-opt").forEach(t=>t.classList.remove("active")),e.classList.add("active"),s.tryon.mode!==e.dataset.tryonMode&&_e(),s.tryon.mode=e.dataset.tryonMode,a("tryonPresetPane").hidden=s.tryon.mode!=="preset",a("tryonRefPane").hidden=s.tryon.mode!=="reference"})}),a("tryonCustomNote").addEventListener("input",e=>{a("noteCount").textContent=e.target.value.length+" / 60",_e()}),a("compareRange").addEventListener("input",e=>Tn(e.target.value)),a("btnRunTryon").addEventListener("click",Ta),a("btnFaceCamera").onclick=()=>pt("face"),a("btnFaceAlbum").onclick=()=>a("faceFileInput").click(),a("faceFileInput").onchange=e=>{Rt(e.target.files?.[0]),e.target.value=""},a("btnUseScan").onclick=()=>Rt(s.currentImageUrl,s.isSample),a("btnFaceSample").onclick=()=>Rt(In,!0),a("btnFaceAnalyze").onclick=$n,a("btnNewFace").onclick=zt;function r(){!bt&&s.cameraStream&&W()}window.addEventListener("pagehide",()=>{a("selfie").open&&W()}),document.addEventListener("visibilitychange",()=>{document.hidden&&r()}),document.querySelectorAll("#faceLayerSwitch .layer-opt").forEach(e=>{e.addEventListener("click",()=>{let t=e.dataset.faceLayer;s.faceScore.activeLayers.has(t)?(s.faceScore.activeLayers.delete(t),e.classList.remove("active")):(s.faceScore.activeLayers.add(t),e.classList.add("active")),Ln()})}),a("btnSaveFacePoster").addEventListener("click",Ia),a("btnJumpTryonWithRec").addEventListener("click",()=>{let e=s.faceScore.rating?.recommendedTryon||s.faceScore.geo?.recommendedTryon;s.faceScore.sourceImageUrl&&it(s.faceScore.sourceImageUrl),e&&(document.querySelector('[data-tryon-mode="preset"]').click(),s.tryon.makeupId=Be(e.makeupId).id,s.tryon.hairId=je(e.hairId).id,s.tryon.colorId={ash_brown:"ash",collarbone_black:"tea"}[e.hairId]||"keep",a("selectedMakeupText").textContent=Be(e.makeupId).name,a("selectedHairText").textContent=je(e.hairId).name,Gt()),Fn(),he("tryon")}),a("btnDownloadPoster").addEventListener("click",()=>wa(s.latestReport)),a("btnClosePoster").addEventListener("click",()=>a("posterModal").hidden=!0),a("posterBackdrop").addEventListener("click",()=>a("posterModal").hidden=!0),a("btnConfirmSavePoster").addEventListener("click",()=>{if(!ze)return;let e=document.createElement("a");e.href=ze,e.download=_t||`浅光-${Date.now()}.png`,e.click()}),a("btnCopyXhsCopy").addEventListener("click",async()=>{let e=a("xhsCopyText").textContent||"";try{await navigator.clipboard.writeText(e),a("btnCopyXhsCopy").textContent="已复制，去小红书粘贴吧",setTimeout(()=>a("btnCopyXhsCopy").textContent="一键复制文案",2e3)}catch{alert("请长按上方文字手动复制。")}}),document.querySelectorAll("#overlayToggles .layer-opt").forEach(e=>{e.addEventListener("click",()=>{let t=e.dataset.layer;s.activeLayers.has(t)?(s.activeLayers.delete(t),e.classList.remove("active")):(s.activeLayers.add(t),e.classList.add("active")),s.latestReport&&wn(s.latestReport)})}),document.querySelectorAll(".routine-seg .seg-opt").forEach(e=>{e.addEventListener("click",()=>{s.latestReport&&Mn(s.latestReport,e.dataset.rtab)})}),a("btnExportReport").addEventListener("click",()=>{if(!s.latestReport)return;let e={...s.latestReport,imageUrl:"[omitted-for-privacy]"},t=new Blob([JSON.stringify(e,null,2)],{type:"application/json"}),i=document.createElement("a");i.href=URL.createObjectURL(t),i.download=`qianguang-report-${Date.now()}.json`,i.click()}),a("prefAutoAi")?.addEventListener("change",e=>{if(e.target.checked&&!confirm("开启后，测肤照片、问卷和测脸照片会自动发送给已配置的云端 AI 服务。确定开启吗？")){e.target.checked=!1;return}s.settings.autoAi=e.target.checked,Et(),ve(e.target.checked?"已开启 AI 精细点评与骨相解读":"已切换为仅本机快速分析")}),a("prefAutoSave")?.addEventListener("change",e=>{s.settings.autoSaveHistory=e.target.checked,Et()}),a("prefFaceGuide")?.addEventListener("change",e=>{s.settings.showFaceGuide=e.target.checked,Et()});let o=()=>{let e=a("capsuleMenu");e&&(e.hidden=!0),a("btnCapsuleMore")?.setAttribute("aria-expanded","false")};a("btnCapsuleMore")?.addEventListener("click",e=>{e.stopPropagation();let t=a("capsuleMenu");if(!t)return;let i=t.hidden;t.hidden=!i,a("btnCapsuleMore").setAttribute("aria-expanded",String(i))}),a("brandHome").onclick=()=>{o(),W(),he("scan")},a("btnSettings").onclick=()=>{o(),he("settings")},a("menuTips").onclick=()=>{o(),a("shootHelp").showModal()},a("menuProfile").onclick=()=>{o(),W(),he("scan"),a("profileFields").hidden&&a("btnToggleProfile").click(),a("btnToggleProfile").scrollIntoView({block:"start"})},a("menuLook").onclick=()=>{o(),he("tryon")},document.addEventListener("keydown",e=>{e.key==="Escape"&&!a("capsuleMenu").hidden&&(o(),a("btnCapsuleMore").focus())}),document.addEventListener("click",e=>{let t=a("capsuleMenu");t&&!t.hidden&&!t.contains(e.target)&&!e.target.closest("#btnCapsuleMore")&&o()}),a("btnExportAllHistory").addEventListener("click",()=>{let e=ot(),t=new Blob([JSON.stringify(e,null,2)],{type:"application/json"}),i=document.createElement("a");i.href=URL.createObjectURL(t),i.download=`qianguang-diary-${Date.now()}.json`,i.click()}),a("btnClearHistory").addEventListener("click",()=>{confirm("确定彻底删除本机保存的全部测肤日记吗？此操作不可撤销。")&&(++Dt,localStorage.removeItem(jt),s.latestReport&&!s.latestReport.isSample&&(a("reportContext").textContent="本机日记已清空"),s.compareSelection=[],Fe())})}function Ra(){ma(),fa(),fn(),Gt(),Pa(),yt&&(a("prefAutoAi").closest("label").hidden=!0,a("vlmCard").closest("details").hidden=!0,a("tryonPrivacy").textContent="照片只在本机处理。这里可搭配妆容和发型，不生成云端试妆图。",a("btnRunTryon").textContent="查看我的搭配"),ln(),pa(),window.addEventListener("hashchange",ln)}try{Ra(),(document.getElementById("startup")&&document.getElementById("startup").remove())}catch(n){if(document.getElementById("bootLabel"))document.getElementById("bootLabel").textContent="启动未完成，请用最新版浏览器打开。",console.error(n)}})();
-})();
+        </div>`;
+    })
+    .join('');
+
+  listEl.querySelectorAll('.diary-remove').forEach(button => {
+    button.onclick = () => {
+      if (!confirm('删除这条日记及其缩略图？删除后无法恢复。')) return;
+      const id = button.dataset.id;
+      if (!saveHistory(loadHistory().filter(row => row.id !== id))) return;
+      if (state.latestReport?.id === id) $('reportContext').textContent = '这条日记已删除';
+      renderHistoryPage();
+      showToast('已删除这条日记');
+    };
+  });
+
+  listEl.querySelectorAll('.cmp-check').forEach((cb) => {
+    cb.onchange = () => {
+      const id = cb.dataset.id;
+      if (cb.checked) {
+        state.compareSelection = [...state.compareSelection.filter((x) => x !== id), id].slice(-2);
+      } else {
+        state.compareSelection = state.compareSelection.filter((x) => x !== id);
+      }
+      renderHistoryPage();
+      if (state.compareSelection.length === 2) $('compareCard').scrollIntoView({block:'start'});
+    };
+  });
+
+  renderCompareCard(history);
+}
+
+function renderCompareCard(history) {
+  const card = $('compareCard');
+  if (state.compareSelection.length !== 2) {
+    card.hidden = true;
+    return;
+  }
+  const [a, b] = state.compareSelection.map((id) => history.find((h) => h.id === id)).filter(Boolean);
+  if (!a || !b) {
+    card.hidden = true;
+    return;
+  }
+  const [older, newer] = new Date(a.createdAt) <= new Date(b.createdAt) ? [a, b] : [b, a];
+  card.hidden = false;
+  const stamp = entry => new Date(entry.createdAt).toLocaleString('zh-CN', {month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  const delta = newer.overallScore - older.overallScore;
+  $('compareSubtitle').textContent = `${stamp(older)} → ${stamp(newer)} · 综合分${delta === 0 ? '持平' : (delta > 0 ? '+' : '') + delta}`;
+  $('compareGrid').innerHTML = DIMENSION_META.map((m) => {
+    const diff = newer.dimensions[m.id] - older.dimensions[m.id];
+    const cls = diff > 0 ? 'delta-pos' : diff < 0 ? 'delta-neg' : '';
+    const sign = diff > 0 ? `+${diff}` : `${diff}`;
+    return `<div class="compare-cell"><span>${m.label}</span><span class="${cls}">${older.dimensions[m.id]} → ${newer.dimensions[m.id]} (${sign})</span></div>`;
+  }).join('');
+}
+
+/* ==================== 事件绑定与初始化 ==================== */
+
+function bindEvents() {
+  window.addEventListener('scroll', () => {
+    $('topbar').classList.toggle('scrolled', window.scrollY > 16);
+  });
+
+  document.querySelectorAll('.tab-item').forEach((btn) => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+  });
+
+  $('btnPrimaryAction').addEventListener('click', () => {
+    if (!state.currentImageData) {
+      openCamera();
+    } else {
+      runAnalysis({ allowForceAnalyze: false });
+    }
+  });
+
+  $('btnSampleReport').onclick = () => loadUploadedFile('./samples/sample-balanced.jpg', true, true);
+  $('btnReportScan').onclick = startNewScan;
+  $('btnRestartCamera').onclick = () => openCamera();
+  $('btnReupload').addEventListener('click', () => $('fileInput').click());
+  $('btnViewLastReport')?.addEventListener('click', () => {
+    if (state.latestReport) switchTab('report');
+  });
+  $('btnOpenCamera').addEventListener('click', () => $('fileInput').click());
+  $('btnCancelCamera').addEventListener('click', stopCamera);
+  $('selfie').oncancel = stopCamera;
+  $('flipLive').onclick = () => {
+    saveViewDirection(!reverseLive);
+    drawCameraFrame();
+  };
+  $('useSelfie').onclick = useSelfie;
+  $('retakeSelfie').onclick = $('retrySelfie').onclick = () => openCamera(cameraTarget);
+  $('nativeFallback').onclick = () => { stopCamera(); nativePicker(cameraTarget); };
+  $('albumFallback').onclick = () => {
+    stopCamera();
+    $(cameraTarget === 'face' ? 'faceFileInput' : 'fileInput').click();
+  };
+  $('nativeChoice').oncancel = $('discardPhoto').onclick = discardNative;
+  $('useOriginal').onclick = () => acceptNative('original');
+  $('useReverse').onclick = () => acceptNative('reverse');
+  $('resetCameraChoice').onclick = () => {
+    saveViewDirection(false);
+    showToast('已恢复摄像头原始方向');
+  };
+  $('flipPhoto').onclick = () => flipStill('scan');
+  $('flipFacePhoto').onclick = () => flipStill('face');
+  function flipStill(target) {
+    const source = target === 'face' ? state.faceScore.sourceImageData : state.currentImageData;
+    if (!source) return;
+    const canvas = $('workCanvas');
+    canvas.width = source.width;
+    canvas.height = source.height;
+    const ctx = canvas.getContext('2d');
+    const flipped = ctx.createImageData(source.width,source.height);
+    const from = new Uint32Array(source.data.buffer,source.data.byteOffset,source.data.length/4);
+    const to = new Uint32Array(flipped.data.buffer);
+    for (let y=0; y<source.height; y++) {
+      const row = y * source.width;
+      for (let x=0; x<source.width; x++) to[row+x] = from[row+source.width-1-x];
+    }
+    ctx.putImageData(flipped,0,0);
+    if (target === 'face') setFaceCanvas(canvas);
+    else ingestCanvasAsCurrentImage(canvas, state.isSample);
+  }
+  for (const [id,target] of [['cameraFileInput','scan'],['faceCameraInput','face']]) {
+    $(id).onchange = e => { readNativePhoto(e.target.files?.[0], target); e.target.value = ''; };
+  }
+  $('btnCompareRecent').onclick = () => {
+    state.compareSelection = loadHistory().slice(0, 2).map(item => item.id);
+    renderHistoryPage();
+    $('compareCard').scrollIntoView({ block: 'start' });
+  };
+  $('btnClearCompare').onclick = () => {
+    state.compareSelection = [];
+    renderHistoryPage();
+  };
+  $('btnDiaryScan').addEventListener('click', startNewScan);
+  $('btnSnapPhoto').addEventListener('click', snapFromCamera);
+  $('fileInput').addEventListener('change', (e) => { loadUploadedFile(e.target.files?.[0]); e.target.value = ''; });
+
+  document.querySelectorAll('.sample-link[data-sample]').forEach((btn) => {
+    btn.addEventListener('click', () => generateSyntheticSample(btn.dataset.sample));
+  });
+
+  $('btnToggleProfile').addEventListener('click', () => {
+    const body = $('profileFields');
+    const isHidden = body.hidden;
+    body.hidden = !isHidden;
+    $('btnToggleProfile').setAttribute('aria-expanded', String(isHidden));
+  });
+
+  document.querySelectorAll('.seg-track[data-field]').forEach((grp) => {
+    const field = grp.dataset.field;
+    grp.querySelectorAll('.seg-opt').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        grp.querySelectorAll('.seg-opt').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.profile[field] = btn.dataset.val;
+        updateProfileSummaryLine();
+      });
+    });
+  });
+
+  $('btnForceAnalyze').addEventListener('click', () => runAnalysis({ allowForceAnalyze: true }));
+  $('btnRetake').addEventListener('click', () => {
+    $('qualityGateCard').hidden = true;
+    $('fileInput').click();
+  });
+
+  $('btnGoScanFromReport').addEventListener('click', () => switchTab('scan'));
+  $('btnGoTryonFromReport').addEventListener('click', () => {
+    if (state.latestReport) setTryonSource(state.latestReport.imageUrl);
+    switchTab('tryon');
+  });
+  $('btnNewScan').addEventListener('click', startNewScan);
+
+  // GlowUp 试妆间事件绑定
+  $('choosePortrait').onclick = () => $('tryonFileInput').click();
+  $('resetLook').onclick = () => {
+    Object.assign(state.tryon, {makeupId:'seoul_dew',hairId:'keep',colorId:'keep',referenceImageUrl:null});
+    ++photoRequest.ref;
+    $('refPreviewImg').removeAttribute('src');
+    $('refPreviewImg').hidden = true;
+    $('refUploadHint').hidden = false;
+    $('tryonCustomNote').value = '';
+    $('noteCount').textContent='0 / 60';
+    document.querySelector('[data-tryon-mode="preset"]').click();
+    resetMakeover();
+    renderTryonPresetGrids();
+    showToast('已恢复默认搭配');
+  };
+  $('btnTryonUpload').addEventListener('click', () => $('tryonFileInput').click());
+  $('tryonFileInput').addEventListener('change', (e) => { loadTryonFile(e.target.files?.[0], 'source'); e.target.value = ''; });
+  document.querySelectorAll('[data-tryon-sample]').forEach((btn) => {
+    btn.addEventListener('click', () => loadTryonSample(btn.dataset.tryonSample));
+  });
+
+  $('refUploadBox').onkeydown = e => {
+    if (e.key==='Enter' || e.key===' ') { e.preventDefault(); $('refFileInput').click(); }
+  };
+  $('refFileInput').addEventListener('change', (e) => { loadTryonFile(e.target.files?.[0], 'ref'); e.target.value = ''; });
+
+  document.querySelectorAll('#tryonModeSeg .seg-opt').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#tryonModeSeg .seg-opt').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      if (state.tryon.mode !== btn.dataset.tryonMode) resetMakeover();
+      state.tryon.mode = btn.dataset.tryonMode;
+      $('tryonPresetPane').hidden = state.tryon.mode !== 'preset';
+      $('tryonRefPane').hidden = state.tryon.mode !== 'reference';
+    });
+  });
+
+  $('tryonCustomNote').addEventListener('input', e => {
+    $('noteCount').textContent=e.target.value.length+' / 60';
+    resetMakeover();
+  });
+  $('compareRange').addEventListener('input', (e) => setCompareSliderPosition(e.target.value));
+  $('btnRunTryon').addEventListener('click', runTryonMakeover);
+  $('btnSaveTryonPoster').addEventListener('click', openTryonComparisonPosterModal);
+  $('btnGenMakeoverGuide').addEventListener('click', runMakeoverGuide);
+
+  $('btnFaceCamera').onclick = () => openCamera('face');
+  $('btnFaceAlbum').onclick = () => $('faceFileInput').click();
+  $('faceFileInput').onchange = e => { loadFacePhoto(e.target.files?.[0]); e.target.value = ''; };
+  $('btnUseScan').onclick = () => loadFacePhoto(state.currentImageUrl, state.isSample);
+  $('btnFaceSample').onclick = () => loadFacePhoto(faceSample, true);
+  $('btnFaceAnalyze').onclick = runFaceScoreAnalysis;
+  $('btnNewFace').onclick = resetFacePhoto;
+
+  function pauseCapture() {
+    // 文件选择器在手机上也会切到后台，保留选图流程。
+    if (!frozen && state.cameraStream) stopCamera();
+  }
+  window.addEventListener('pagehide', () => { if ($('selfie').open) stopCamera(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) pauseCapture(); });
+  document.querySelectorAll('#faceLayerSwitch .layer-opt').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const layer = btn.dataset.faceLayer;
+      if (state.faceScore.activeLayers.has(layer)) {
+        state.faceScore.activeLayers.delete(layer);
+        btn.classList.remove('active');
+      } else {
+        state.faceScore.activeLayers.add(layer);
+        btn.classList.add('active');
+      }
+      drawFaceMeasureCanvas();
+    });
+  });
+  $('btnSaveFacePoster').addEventListener('click', openFaceScorePosterModal);
+  $('btnJumpTryonWithRec').addEventListener('click', () => {
+    const rec = state.faceScore.rating?.recommendedTryon || state.faceScore.geo?.recommendedTryon;
+    if (state.faceScore.sourceImageUrl) {
+      setTryonSource(state.faceScore.sourceImageUrl);
+    }
+    if (rec) {
+      document.querySelector('[data-tryon-mode="preset"]').click();
+      state.tryon.makeupId = getMakeupPreset(rec.makeupId).id;
+      state.tryon.hairId = getHairPreset(rec.hairId).id;
+      state.tryon.colorId = ({ash_brown:'ash',collarbone_black:'tea'})[rec.hairId] || 'keep';
+      $('selectedMakeupText').textContent = getMakeupPreset(rec.makeupId).name;
+      $('selectedHairText').textContent = getHairPreset(rec.hairId).name;
+      renderTryonPresetGrids();
+    }
+    renderTryonMirror();
+    switchTab('tryon');
+  });
+  $('btnDownloadPoster').addEventListener('click', () => openXiaohongshuPosterModal(state.latestReport));
+  $('btnClosePoster').addEventListener('click', () => ($('posterModal').hidden = true));
+  $('posterBackdrop').addEventListener('click', () => ($('posterModal').hidden = true));
+  $('btnConfirmSavePoster').addEventListener('click', () => {
+    if (!latestPosterDataUrl) return;
+    const link = document.createElement('a');
+    link.href = latestPosterDataUrl;
+    link.download = latestPosterFilename || `浅光-${Date.now()}.png`;
+    link.click();
+  });
+  $('btnCopyXhsCopy').addEventListener('click', async () => {
+    const text = $('xhsCopyText').textContent || '';
+    try {
+      await navigator.clipboard.writeText(text);
+      $('btnCopyXhsCopy').textContent = '已复制，去小红书粘贴吧';
+      setTimeout(() => ($('btnCopyXhsCopy').textContent = '一键复制文案'), 2000);
+    } catch {
+      alert('请长按上方文字手动复制。');
+    }
+  });
+
+  document.querySelectorAll('#overlayToggles .layer-opt').forEach((opt) => {
+    opt.addEventListener('click', () => {
+      const layer = opt.dataset.layer;
+      if (state.activeLayers.has(layer)) {
+        state.activeLayers.delete(layer);
+        opt.classList.remove('active');
+      } else {
+        state.activeLayers.add(layer);
+        opt.classList.add('active');
+      }
+      if (state.latestReport) renderOverlayCanvas(state.latestReport);
+    });
+  });
+
+  document.querySelectorAll('.routine-seg .seg-opt').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (state.latestReport) renderRoutineTab(state.latestReport, btn.dataset.rtab);
+    });
+  });
+
+  $('btnExportReport').addEventListener('click', () => {
+    if (!state.latestReport) return;
+    const exportObj = { ...state.latestReport, imageUrl: '[omitted-for-privacy]' };
+    const blob = new Blob([JSON.stringify(exportObj, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `qianguang-report-${Date.now()}.json`;
+    a.click();
+  });
+
+  // 偏好开关（替代原分析模式单选）
+  $('prefAutoAi')?.addEventListener('change', (e) => {
+    if (e.target.checked && !confirm('开启后，测肤照片、问卷和测脸照片会自动发送给已配置的云端 AI 服务。确定开启吗？')) {
+      e.target.checked = false;
+      return;
+    }
+    state.settings.autoAi = e.target.checked;
+    saveSettings();
+    showToast(e.target.checked ? '已开启 AI 精细点评与骨相解读' : '已切换为仅本机快速分析');
+  });
+  $('prefAutoSave')?.addEventListener('change', (e) => {
+    state.settings.autoSaveHistory = e.target.checked;
+    saveSettings();
+  });
+  $('prefFaceGuide')?.addEventListener('change', (e) => {
+    state.settings.showFaceGuide = e.target.checked;
+    saveSettings();
+  });
+
+  // 右上角胶囊双按钮真实交互
+  const closeCapsuleMenu = () => {
+    const menu = $('capsuleMenu');
+    if (menu) menu.hidden = true;
+    $('btnCapsuleMore')?.setAttribute('aria-expanded', 'false');
+  };
+
+  $('btnCapsuleMore')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const menu = $('capsuleMenu');
+    if (!menu) return;
+    const nextOpen = menu.hidden;
+    menu.hidden = !nextOpen;
+    $('btnCapsuleMore').setAttribute('aria-expanded', String(nextOpen));
+  });
+
+  $('brandHome').onclick = () => { closeCapsuleMenu(); stopCamera(); switchTab('scan'); };
+  $('btnSettings').onclick = () => { closeCapsuleMenu(); switchTab('settings'); };
+  $('menuTips').onclick = () => {
+    closeCapsuleMenu();
+    $('shootHelp').showModal();
+  };
+  $('menuProfile').onclick = () => {
+    closeCapsuleMenu();
+    stopCamera();
+    switchTab('scan');
+    if ($('profileFields').hidden) $('btnToggleProfile').click();
+    $('btnToggleProfile').scrollIntoView({block:'start'});
+  };
+  $('menuLook').onclick = () => { closeCapsuleMenu(); switchTab('tryon'); };
+  document.addEventListener('keydown', e => {
+    if (e.key==='Escape' && !$('capsuleMenu').hidden) {
+      closeCapsuleMenu();
+      $('btnCapsuleMore').focus();
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    const menu = $('capsuleMenu');
+    if (menu && !menu.hidden && !menu.contains(e.target) && !e.target.closest('#btnCapsuleMore')) {
+      closeCapsuleMenu();
+    }
+  });
+
+  const runVlmConnectivityTest = async () => {
+    const fb = $('vlmTestFeedback');
+    fb.hidden = false;
+    fb.style.color = '#6E5A63';
+    fb.textContent = '正在向云端模型发送轻量握手测试...';
+    try {
+      const res = await fetch('/api/test-vlm', { method: 'POST' });
+      const data = await res.json();
+      await fetchServerConfig();
+      if (data.ok) {
+        fb.style.color = '#2D7A67';
+        fb.textContent = data.message;
+        // 测试连通性不改变照片上传偏好。
+      } else {
+        fb.style.color = '#C13D4D';
+        fb.textContent = data.message || '未能连通云端模型，请核对密钥或模型选择。';
+      }
+    } catch (err) {
+      fb.style.color = '#C13D4D';
+      fb.textContent = `请求本地服务失败：${err.message}`;
+    }
+  };
+
+  const vendorModelOptions = {
+    siliconflow: [
+      ['Qwen/Qwen3-VL-32B-Instruct', 'Qwen3-VL-32B（新一代旗舰，推荐测肤）'],
+      ['Qwen/Qwen3-VL-8B-Instruct', 'Qwen3-VL-8B（极速省额度）']
+    ],
+    dashscope: [
+      ['qwen-vl-max', 'qwen-vl-max（旗舰视觉）'],
+      ['qwen-vl-plus', 'qwen-vl-plus（高性价比）']
+    ],
+    gemini: [['gemini-2.5-flash', 'gemini-2.5-flash（原生多模态）']]
+  };
+
+  $('inputVendor').addEventListener('change', () => {
+    const list = vendorModelOptions[$('inputVendor').value] || vendorModelOptions.siliconflow;
+    $('inputModel').innerHTML = list.map(([val, label]) => `<option value="${val}">${label}</option>`).join('');
+  });
+
+  $('btnSaveAndTestKey').addEventListener('click', async () => {
+    const keyInput = $('inputApiKey');
+    const apiKey = (keyInput.value || '').trim();
+    const fb = $('vlmTestFeedback');
+    if (!apiKey) {
+      fb.hidden = false;
+      fb.style.color = '#C13D4D';
+      fb.textContent = '请先点击上方密码输入框，按 Cmd+V 粘贴你的 API Key。';
+      keyInput.focus();
+      return;
+    }
+
+    const btn = $('btnSaveAndTestKey');
+    btn.disabled = true;
+    btn.textContent = '正在安全写入本机 .env 并测通...';
+    fb.hidden = false;
+    fb.style.color = '#6E5A63';
+    fb.textContent = '正在保存密钥至本机 .env...';
+
+    try {
+      const saveRes = await fetch('/api/save-local-key', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          vendor: $('inputVendor').value,
+          model: $('inputModel').value,
+          apiKey
+        })
+      });
+      const saveData = await saveRes.json();
+      // 无论成功与否，立刻清空前端输入框，绝不在页面残留密钥
+      keyInput.value = '';
+      if (!saveData.ok) {
+        fb.style.color = '#C13D4D';
+        fb.textContent = saveData.message || '保存密钥失败。';
+        return;
+      }
+      await runVlmConnectivityTest();
+    } catch (err) {
+      keyInput.value = '';
+      fb.style.color = '#C13D4D';
+      fb.textContent = `保存失败：${err.message}`;
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '保存密钥并一键测通';
+    }
+  });
+
+  $('btnCheckServer').addEventListener('click', fetchServerConfig);
+  $('btnTestVlm').addEventListener('click', runVlmConnectivityTest);
+
+  $('btnExportAllHistory').addEventListener('click', () => {
+    const data = loadHistory();
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `qianguang-diary-${Date.now()}.json`;
+    a.click();
+  });
+
+  $('btnClearHistory').addEventListener('click', () => {
+    if (confirm('确定彻底删除本机保存的全部测肤日记吗？此操作不可撤销。')) {
+      ++historyEpoch;
+      localStorage.removeItem(STORAGE_KEY);
+      if (state.latestReport && !state.latestReport.isSample) $('reportContext').textContent = '本机日记已清空';
+      state.compareSelection = [];
+      renderHistoryPage();
+    }
+  });
+
+  const triggerForceUpdate = async () => {
+    const btn = $('btnForceUpdate');
+    const label = btn?.querySelector('span');
+    if (btn) btn.disabled = true;
+    if (label) label.textContent = '正在更新...';
+    showToast('正在清理缓存并更新至最新版本…');
+    try {
+      if ('serviceWorker' in navigator) {
+        const reg = await navigator.serviceWorker.getRegistration('./');
+        if (reg?.active?.scriptURL === new URL('./sw.js', location.href).href) await reg.update();
+      }
+      if ('caches' in window) {
+        const keys = await caches.keys();
+        await Promise.all(keys.filter(k => k.startsWith('qianguang-')).map(k => caches.delete(k)));
+      }
+    } catch {
+      // 忽略个别浏览器隐私模式下的缓存清理限制
+    }
+    const url = new URL(window.location.href);
+    url.searchParams.set('v', String(Date.now()));
+    window.location.replace(url.toString());
+  };
+
+  $('btnForceUpdate')?.addEventListener('click', triggerForceUpdate);
+}
+
+function init() {
+  initDesignTheme();
+  loadSettings();
+  updateProfileSummaryLine();
+  renderTryonPresetGrids();
+  bindEvents();
+  if (PRIVATE) {
+    $('prefAutoAi').closest('label').hidden = true;
+    $('serverStatusBox').closest('.editorial-section').hidden = true;
+    $('vlmCard').closest('details').hidden = true;
+    $('tryonPrivacy').textContent = '连接电脑所在的 Wi-Fi 后可带入妆容、发型和发色。照片和文字不会传过去，请在局域网版重新选择。';
+    $('btnRunTryon').textContent = '带搭配去局域网版试妆';
+  }
+  loadEntryPoint();
+  initCaptureEntry();
+  window.addEventListener('hashchange', loadEntryPoint);
+  fetchServerConfig();
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+}
+
+init();

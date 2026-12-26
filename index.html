@@ -1,24 +1,24 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-private-camera data-theme="ivory">
+<html lang="zh-CN" data-theme="ivory">
 <head>
   <meta charset="UTF-8" />
-  <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; media-src blob: 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#FAF8F5" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>浅光 · 随身版</title>
+  <title>浅光 · 测肤、骨相打分与 AI 试妆</title>
+  <link rel="manifest" href="./manifest.json?v=392" />
   <meta name="apple-mobile-web-app-title" content="浅光" />
-  <link rel="icon" type="image/svg+xml" href="./assets/qianguang-mark.svg" />
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="stylesheet" href="./styles.css?v=20261226" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./qianguang-32.png" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg?v=392" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./qianguang-180.png" />
+  <link rel="stylesheet" href="./styles.css?v=392" />
 </head>
 <body>
   <div class="atelier-shell">
     <!-- 无边框通透顶栏（随滚动柔和分离） -->
     <header class="topbar" id="topbar">
       <button type="button" class="wordmark" id="brandHome" aria-label="浅光，返回首页">
-        <img class="wordmark-logo" src="./assets/qianguang-mark.svg" data-src="/qianguang-mark.svg" width="32" height="32" alt="" />
+        <img class="wordmark-logo" src="./qianguang-mark.svg" width="32" height="32" alt="" />
         <span class="wordmark-en" id="wordmarkEn">浅光</span>
         <span class="wordmark-cn" id="wordmarkCn"></span>
       </button>
@@ -58,7 +58,7 @@
       <section id="tab-scan" class="tab-panel active">
         <!-- 全宽流血至 y=0 的韩系清透水光主视觉 -->
         <div class="hero-editorial">
-          <img class="hero-art" id="heroArtImg" fetchpriority="high" src="./assets/themes/ivory.jpg" data-src="/themes/ivory.jpg" alt="素白画报示意人像" />
+          <img class="hero-art" id="heroArtImg" fetchpriority="high" src="./themes/ivory.jpg" alt="素白画报示意人像" />
           <div class="hero-copy">
             <h1 id="heroTitle">素颜，自有光</h1>
             <p id="heroSub">一张照片，读懂你的肌肤。</p>
@@ -282,7 +282,7 @@
             <div class="poster-cta-row">
               <button type="button" class="cta-velvet" id="btnDownloadPoster">保存报告海报</button>
               <button type="button" class="link-action subtle-center" id="btnGoTryonFromReport" style="margin-top:10px;width:100%;justify-content:center">
-                去搭配间 →
+                去试妆间 →
               </button>
             </div>
             <div class="report-bottom-links">
@@ -304,7 +304,7 @@
         <div class="tryon-wrap">
           <div id="facePicker">
             <div class="single-face-frame">
-              <img id="facePhoto" src="./assets/samples/sample-balanced.jpg" data-src="/samples/sample-balanced.jpg" alt="正脸示例" />
+              <img id="facePhoto" src="./samples/sample-balanced.jpg" alt="正脸示例" />
               <span id="faceCaption">正脸示例</span>
               <button type="button" id="flipFacePhoto" hidden>左右翻转</button>
             </div>
@@ -381,7 +381,7 @@
             <ul class="plain-list" id="faceUpgradesList"></ul>
           </div>
 
-          <!-- 量身定制造型公式 + 一键跳搭配间闭环 -->
+          <!-- 量身定制造型公式 + 一键跳试妆间闭环 -->
           <div class="editorial-section tinted">
             <h2>专属脸型造型公式</h2>
             <div class="fine-grid" id="faceStylingGrid" style="margin-top:12px"></div>
@@ -390,17 +390,17 @@
               <p class="bridge-title" id="faceBridgeTitle">推荐本命妆造：--</p>
               <p class="muted" id="faceBridgeReason"></p>
               <button type="button" class="cta-velvet" id="btnJumpTryonWithRec" style="margin-top:12px">
-                带入搭配间
+                一键带入试妆间，上脸看潜力效果
               </button>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ==================== Tab 2.5：试妆（GlowUp 变美搭配间） ==================== -->
+      <!-- ==================== Tab 2.5：试妆（GlowUp 变美试妆间） ==================== -->
       <section id="tab-tryon" class="tab-panel">
         <div class="page-head">
-          <h1>我的搭配间</h1>
+          <h1>我的试妆间</h1>
           <button type="button" id="resetLook" class="link-action">恢复默认</button>
         </div>
 
@@ -444,8 +444,8 @@
             <button type="button" class="link-action" id="btnTryonUpload" hidden>更换照片</button>
             <input type="file" id="tryonFileInput" accept="image/*" hidden />
             <span class="muted" id="sampleLead">体验样图</span>
-            <button type="button" data-tryon-sample="balanced"><img src="./assets/samples/sample-balanced.jpg" data-src="/samples/sample-balanced.jpg" alt="" loading="lazy" />清透</button>
-            <button type="button" data-tryon-sample="oilyRed"><img src="./assets/samples/sample-oily-red.jpg" data-src="/samples/sample-oily-red.jpg" alt="" loading="lazy" />自然</button>
+            <button type="button" data-tryon-sample="balanced"><img src="./samples/sample-balanced.jpg" alt="" loading="lazy" />清透</button>
+            <button type="button" data-tryon-sample="oilyRed"><img src="./samples/sample-oily-red.jpg" alt="" loading="lazy" />自然</button>
           </div>
           <!-- 模式切换：爆款预设 vs 上传参考图扒妆 -->
           <div class="seg-track" id="tryonModeSeg" style="margin-bottom:16px">
@@ -489,9 +489,9 @@
             <div class="tryon-label-row"><label class="tryon-label" for="tryonCustomNote">自定义细节</label><span class="muted" id="noteCount">0 / 60</span></div>
             <textarea id="tryonCustomNote" class="clean-input" rows="2" maxlength="60" placeholder="例如，唇色淡一点，刘海轻薄一些"></textarea>
           </div>
-          <p class="muted" id="tryonPrivacy">照片只在本机处理。</p>
+          <p class="muted" id="tryonPrivacy">点击生成时，照片、所选参考图和要求会发往云端。</p>
           <!-- 单一主生成按钮 -->
-          <button type="button" class="cta-velvet" id="btnRunTryon">查看我的搭配</button>
+          <button type="button" class="cta-velvet" id="btnRunTryon">生成试妆效果</button>
           <p class="muted" id="tryonStatusMsg" role="status" style="margin-top:10px;text-align:center" hidden></p>
 
           <!-- 生成成功后的专属操作与 4 步化妆教程区 -->
@@ -536,7 +536,7 @@
       <section id="tab-settings" class="tab-panel">
         <div class="page-head">
           <h1>设置</h1>
-          <p class="muted">照片只在当前设备处理。清除浏览器数据会移除本机日记。</p>
+          <p class="muted">管理你的拍摄习惯、本地隐私日记与服务状态。</p>
         </div>
 
         <div class="editorial-section">
@@ -592,21 +592,65 @@
           </p>
         </div>
 
+        <div class="editorial-section">
+          <p class="server-note" id="serverStatusBox" style="margin-top:0">正在检测云端服务状态...</p>
+          <details class="clean-details">
+            <summary>高级配置：管理云端 AI 密钥（仅限电脑本机）</summary>
+            <div class="local-key-box">
+              <label for="inputVendor">云端服务商与模型</label>
+              <div class="key-select-row">
+                <select id="inputVendor" class="clean-input">
+                  <option value="siliconflow" selected>硅基流动 SiliconFlow（国内直连）</option>
+                  <option value="dashscope">阿里云百炼 Qwen-VL（国内直连）</option>
+                  <option value="gemini">Google Gemini 2.5 Flash</option>
+                </select>
+                <select id="inputModel" class="clean-input">
+                  <option value="Qwen/Qwen3-VL-32B-Instruct" selected>Qwen3-VL-32B（新一代旗舰，已实测可用）</option>
+                  <option value="Qwen/Qwen3-VL-8B-Instruct">Qwen3-VL-8B（极速省额度，已实测可用）</option>
+                </select>
+              </div>
+              <label for="inputApiKey" style="margin-top:10px">在此粘贴 API Key（星号隐藏，仅保存至本机 .env）</label>
+              <input
+                type="password"
+                id="inputApiKey"
+                class="clean-input"
+                placeholder="点击这里按 Cmd+V 粘贴 sk- 开头的密钥"
+                autocomplete="off"
+                spellcheck="false"
+              />
+              <button type="button" class="cta-velvet" id="btnSaveAndTestKey" style="margin-top:12px">
+                保存密钥并一键测通
+              </button>
+            </div>
+            <div class="settings-links" style="margin-top:14px">
+              <button type="button" class="link-action" id="btnCheckServer">刷新服务状态</button>
+              <span class="link-divider" aria-hidden="true"></span>
+              <button type="button" class="link-action" id="btnTestVlm">测试已保存密钥</button>
+            </div>
+            <p class="muted" id="vlmTestFeedback" style="margin-top:10px" hidden></p>
+          </details>
+        </div>
       </section>
 
       <!-- 页面底部版本号与一键更新版本条 -->
       <footer class="atelier-footer">
-        <span class="footer-ver" id="appVersionText">浅光 · 随身版</span>
-        
+        <span class="footer-ver" id="appVersionText">浅光 · 当前版本 v3.9.2</span>
+        <button type="button" class="link-action footer-update-btn" id="btnForceUpdate">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 12a8 8 0 1 1-2.34-5.66L20 8.5"/>
+            <path d="M20 4v4.5h-4.5"/>
+          </svg>
+          <span>更新版本</span>
+        </button>
       </footer>
     </main>
 
     <!-- 主导航 -->
     <nav class="glass-dock" role="tablist" aria-label="主导航">
-<button type="button" role="tab" aria-selected="true" class="tab-item dock-item active" data-tab="scan"><span class="dock-ico"><img src="./assets/themes/jewel/jewel-skin.png" data-src="/themes/jewel/jewel-skin.png" alt="" width="40" height="40" /></span><span class="dock-label">测肤</span></button>
-<button type="button" role="tab" aria-selected="false" class="tab-item dock-item" data-tab="face"><span class="dock-ico"><img src="./assets/themes/jewel/jewel-face.png" data-src="/themes/jewel/jewel-face.png" alt="" width="40" height="40" /></span><span class="dock-label">测脸</span></button>
-<button type="button" role="tab" aria-selected="false" class="tab-item dock-item" data-tab="tryon"><span class="dock-ico"><img src="./assets/themes/jewel/jewel-makeup.png" data-src="/themes/jewel/jewel-makeup.png" alt="" width="40" height="40" /></span><span class="dock-label">搭配</span></button>
-<button type="button" role="tab" aria-selected="false" class="tab-item dock-item" data-tab="history"><span class="dock-ico"><img src="./assets/themes/jewel/jewel-diary.png" data-src="/themes/jewel/jewel-diary.png" alt="" width="40" height="40" /></span><span class="dock-label">日记</span></button>
+<button type="button" role="tab" aria-selected="true" class="tab-item dock-item active" data-tab="scan"><span class="dock-ico"><img src="./themes/jewel/jewel-skin.png" alt="" width="40" height="40" /></span><span class="dock-label">测肤</span></button>
+<button type="button" role="tab" aria-selected="false" class="tab-item dock-item" data-tab="face"><span class="dock-ico"><img src="./themes/jewel/jewel-face.png" alt="" width="40" height="40" /></span><span class="dock-label">测脸</span></button>
+<button type="button" role="tab" aria-selected="false" class="tab-item dock-item" data-tab="tryon"><span class="dock-ico"><img src="./themes/jewel/jewel-makeup.png" alt="" width="40" height="40" /></span><span class="dock-label">试妆</span></button>
+<button type="button" role="tab" aria-selected="false" class="tab-item dock-item" data-tab="history"><span class="dock-ico"><img src="./themes/jewel/jewel-diary.png" alt="" width="40" height="40" /></span><span class="dock-label">日记</span></button>
 </nav>
   </div>
 
@@ -670,6 +714,6 @@
   <canvas id="workCanvas" hidden></canvas>
   <canvas id="posterCanvas" hidden></canvas>
 
-  <script src="./app.js?v=20261226" defer></script>
+  <script type="module" src="./app.js?v=392"></script>
 </body>
 </html>

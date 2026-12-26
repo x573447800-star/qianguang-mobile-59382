@@ -1,16 +1,30 @@
 {
-  "name": "浅光 · 随身版",
+  "name": "浅光 · 测肤、骨相打分与 AI 试妆",
   "short_name": "浅光",
+  "description": "六分区光学测肤、三庭五眼骨相打分与 AI 虚拟试妆试发型",
   "start_url": "./",
-  "scope": "./",
   "display": "standalone",
   "background_color": "#FAF8F5",
   "theme_color": "#FAF8F5",
   "icons": [
     {
-      "src": "./assets/qianguang-mark.svg",
+      "src": "./qianguang-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./qianguang-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon.svg?v=392",
       "sizes": "any",
-      "type": "image/svg+xml"
+      "type": "image/svg+xml",
+      "purpose": "any"
     }
-  ]
+  ],
+  "scope": "./"
 }

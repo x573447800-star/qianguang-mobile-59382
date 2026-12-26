@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="浅光">
+  <rect width="120" height="120" fill="#FAF8F5"/>
+  <defs>
+    <linearGradient id="leaf" x1=".05" y1="1" x2=".7" y2="0">
+      <stop stop-color="#343b30"/>
+      <stop offset="1" stop-color="#58664e"/>
+    </linearGradient>
+    <linearGradient id="light" x1=".05" y1=".1" x2=".9" y2=".85">
+      <stop stop-color="#b07847"/>
+      <stop offset=".52" stop-color="#dfb789"/>
+      <stop offset="1" stop-color="#ab704a"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(11.4 11.4) scale(.81)">
+  <path fill="url(#leaf)" d="M78 14C47 4 21 25 20 54C19 72 25 82 34 92C18 86 8 72 9 52C10 23 34 4 60 7Q71 8 78 14Z"/>
+  <path fill="url(#leaf)" d="M68 110C39 104 25 78 26 55C27 32 46 12 68 17C83 20 87 30 86 40C85 47 90 50 95 55C98 58 97 61 92 62L88 63L89 68Q89 70 84 71Q89 73 87 76Q85 77 85 81C85 87 78 88 69 87C62 86 59 91 61 99Q63 106 68 110Z"/>
+  <path fill="#faf8f5" d="M57 45Q67 52 79 45Q70 57 57 45Z"/>
+  <path fill="url(#light)" d="M94 9C96 23 99 27 112 29C99 31 96 35 94 49C92 35 89 31 76 29C89 27 92 23 94 9Z"/>
+  <path fill="url(#light)" d="M66 95C84 101 100 88 108 70C103 90 91 101 81 104Q95 114 110 105Q91 124 66 95Z"/>
+  </g>
+</svg>
