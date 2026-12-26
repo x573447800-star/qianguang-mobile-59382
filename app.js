@@ -13,13 +13,25 @@ import {
 } from './core/makeover-presets.js';
 import { COLORS, hairLabel, renderStudio } from './studio.js?v=397';
 import { analyzeFaceGeometry, FACE_SUBSCORE_META } from './core/face-score-engine.js';
+import {
+  applyProActivation,
+  checkFeatureAccess,
+  consumeFeatureQuota,
+  evaluateMembership,
+  normalizeMembershipState,
+  normalizeRedeemCode,
+  PRICING_PLANS
+} from './core/membership-engine.js';
 import { DESIGN_THEMES, getThemeById } from './themes.js?v=397';
 
 const PRIVATE = document.documentElement.hasAttribute('data-private-camera');
 const TRYON_ENDPOINT = 'https://qianguang-pocket-59382.melodicswan2.chatgpt.site/api/tryon-makeover';
 const STORAGE_KEY = 'skinlab_history_v1';
 const SETTINGS_KEY = 'skinlab_settings_v2';
-const CLIENT_APP_VERSION = 'v3.9.7';
+const MEMBERSHIP_KEY = 'qianguang_membership_v1';
+const PRIVACY_CONSENT_KEY = 'qianguang_privacy_consent_v1';
+const USED_HASHES_KEY = 'qianguang_used_hashes_v1';
+const CLIENT_APP_VERSION = 'v4.0.0';
 const LAN_CAMERA = !PRIVATE && !window.isSecureContext;
 const CAMERA_SITE = 'https://qianguang-mirror-3726.melodicswan2.chatgpt.site/';
 const DEFAULT_THEME_ID = 'ivory';
@@ -67,8 +79,12 @@ const state = {
   settings: {
     autoAi: false,
     autoSaveHistory: true,
-    showFaceGuide: true
+    showFaceGuide: true,
+    posterHandle: ''
   },
+  membership: normalizeMembershipState(null),
+  privacyAccepted: false,
+  selectedPlanId: 'quarterly',
   serverConfig: {
     vlm: { provider: 'none', configured: false, model: '' }
   },
@@ -150,8 +166,252 @@ function applyUserPrefsToUi() {
   if ($('prefAutoAi')) $('prefAutoAi').checked = Boolean(state.settings.autoAi);
   if ($('prefAutoSave')) $('prefAutoSave').checked = Boolean(state.settings.autoSaveHistory);
   if ($('prefFaceGuide')) $('prefFaceGuide').checked = Boolean(state.settings.showFaceGuide);
+  if ($('inputPosterHandle')) $('inputPosterHandle').value = state.settings.posterHandle || '';
   const oval = document.querySelector('#faceGuide .mirror-oval');
   if (oval) oval.hidden = !state.settings.showFaceGuide;
+}
+
+function loadMembership() {
+  try {
+    const raw = localStorage.getItem(MEMBERSHIP_KEY);
+    state.membership = normalizeMembershipState(raw ? JSON.parse(raw) : null);
+    localStorage.setItem(MEMBERSHIP_KEY, JSON.stringify(state.membership));
+  } catch {
+    state.membership = normalizeMembershipState(null);
+  }
+  try {
+    state.privacyAccepted = localStorage.getItem(PRIVACY_CONSENT_KEY) === '1';
+  } catch {
+    state.privacyAccepted = false;
+  }
+  renderMembershipUi();
+}
+
+function saveMembership() {
+  try {
+    localStorage.setItem(MEMBERSHIP_KEY, JSON.stringify(state.membership));
+  } catch {
+    // 忽略存储限制
+  }
+  renderMembershipUi();
+}
+
+function renderMembershipUi() {
+  const status = evaluateMembership(state.membership);
+  const ribbon = $('trialRibbonBtn');
+  const ribbonText = $('trialRibbonText');
+  if (ribbonText) ribbonText.textContent = status.bannerText;
+  if (ribbon) ribbon.classList.toggle('expired', status.trialExpired);
+
+  if ($('settingsTierBadge')) {
+    $('settingsTierBadge').textContent = status.isPro
+      ? `浅光 Pro · 剩 ${status.daysRemaining} 天`
+      : status.isTrialActive
+        ? `7天试用 · 剩 ${status.daysRemaining} 天`
+        : '免费版（试用已到期）';
+  }
+  if ($('settingsQuotaSummary')) {
+    $('settingsQuotaSummary').textContent = status.trialExpired
+      ? `今日剩余：本机测肤 ${status.remaining.scan}/${status.limits.scan} 次 · 测脸 ${status.remaining.face}/${status.limits.face} 次。开通 Pro 解锁每日 10 次 AI 试妆与全套权益。`
+      : `今日剩余额度：AI 试妆 ${status.remaining.tryon}/${status.limits.tryon} 次 · AI 深度精评 ${status.remaining.vlm}/${status.limits.vlm} 次 · 本机测肤/测脸不限次。`;
+  }
+  if ($('proStatusTitle')) {
+    $('proStatusTitle').textContent = status.isPro
+      ? `浅光 Pro 会员生效中（剩余 ${status.daysRemaining} 天）`
+      : status.isTrialActive
+        ? `7 天 Pro 免费试用中（剩余 ${status.daysRemaining} 天）`
+        : '7 天免费试用已结束';
+  }
+  if ($('proStatusSub')) {
+    $('proStatusSub').textContent = status.isPro
+      ? `今日剩余 AI 试妆 ${status.remaining.tryon}/${status.limits.tryon} 次 · AI 精评 ${status.remaining.vlm}/${status.limits.vlm} 次。`
+      : status.isTrialActive
+        ? `试用期内每日赠 3 次 AI 试妆 + 5 次 AI 精评（今日剩试妆 ${status.remaining.tryon} 次 · 精评 ${status.remaining.vlm} 次）。`
+        : '基础本机测肤与测脸仍可每日免费 1 次；微信扫码获取 12 位激活码即可立享全套 Pro 权益。';
+  }
+}
+
+function renderProPlansGrid() {
+  const grid = $('proPlansGrid');
+  if (!grid) return;
+  grid.innerHTML = PRICING_PLANS.map(
+    (p) => `
+      <button type="button" class="pro-plan-card ${p.highlight ? 'highlight' : ''} ${state.selectedPlanId === p.id ? 'selected' : ''}" data-plan-id="${p.id}">
+        ${p.badge ? `<span class="pro-plan-badge">${p.badge}</span>` : '<span class="pro-plan-badge">&nbsp;</span>'}
+        <div class="pro-plan-name">${p.name}</div>
+        <div class="pro-plan-price">¥${p.price}</div>
+        <div class="pro-plan-unit">${p.unit}</div>
+      </button>
+    `
+  ).join('');
+  grid.querySelectorAll('.pro-plan-card').forEach((card) => {
+    card.addEventListener('click', () => {
+      state.selectedPlanId = card.dataset.planId;
+      renderProPlansGrid();
+    });
+  });
+
+  const activePlan = PRICING_PLANS.find((p) => p.id === state.selectedPlanId) || PRICING_PLANS[1];
+  if (activePlan) {
+    if ($('proPayTitle')) $('proPayTitle').textContent = `微信扫码支付 · ${activePlan.name} ¥${activePlan.price}`;
+    if ($('proPayAmount')) $('proPayAmount').textContent = `¥${activePlan.price}`;
+    const memoName = activePlan.id === 'monthly' ? '浅光月卡' : activePlan.id === 'yearly' ? '浅光年卡' : '浅光季卡';
+    if ($('proPayMemo')) $('proPayMemo').textContent = memoName;
+  }
+}
+
+function openProModal(reasonText = '') {
+  renderMembershipUi();
+  renderProPlansGrid();
+  const notice = $('proGateNotice');
+  if (notice) {
+    notice.textContent = reasonText || '';
+    notice.hidden = !reasonText;
+  }
+  const fb = $('redeemFeedback');
+  if (fb) fb.hidden = true;
+  if ($('proModal')) $('proModal').hidden = false;
+}
+
+function closeProModal() {
+  if ($('proModal')) $('proModal').hidden = true;
+}
+
+async function sha256Hex(text) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+async function handleRedeemCode() {
+  const input = $('inputRedeemCode');
+  const fb = $('redeemFeedback');
+  const btn = $('btnRedeemCode');
+  const code = normalizeRedeemCode(input?.value || '');
+  if (!code) {
+    if (fb) {
+      fb.hidden = false;
+      fb.style.color = '#C13D4D';
+      fb.textContent = '请输入 6–24 位字母或数字激活码。';
+    }
+    return;
+  }
+  if (btn) btn.disabled = true;
+  if (fb) {
+    fb.hidden = false;
+    fb.style.color = 'var(--ink-muted)';
+    fb.textContent = '正在核验激活码...';
+  }
+  try {
+    const hash = await sha256Hex('qianguang-v4:' + code);
+    let usedList = [];
+    try {
+      usedList = JSON.parse(localStorage.getItem(USED_HASHES_KEY) || '[]');
+      if (!Array.isArray(usedList)) usedList = [];
+    } catch {
+      usedList = [];
+    }
+    if (usedList.includes(hash)) {
+      if (fb) {
+        fb.style.color = '#C13D4D';
+        fb.textContent = '该激活码已在当前设备兑换过，请换用新码。';
+      }
+      return;
+    }
+    const res = await fetch(`./redeem-hashes.json?t=${Date.now()}`, { cache: 'no-store' });
+    if (!res.ok) throw new Error('无法拉取激活码校验表');
+    const table = await res.json();
+    const matched = table[hash];
+    if (!matched) {
+      if (fb) {
+        fb.style.color = '#C13D4D';
+        fb.textContent = '未找到该激活码，请检查是否输入有误。';
+      }
+      return;
+    }
+    usedList.push(hash);
+    try {
+      localStorage.setItem(USED_HASHES_KEY, JSON.stringify(usedList));
+    } catch {
+      // 忽略
+    }
+    state.membership = applyProActivation(state.membership, {
+      days: matched.days || 30,
+      planId: matched.planId || 'monthly'
+    });
+    saveMembership();
+    if (input) input.value = '';
+    if (fb) {
+      fb.style.color = '#2D7A67';
+      fb.textContent = `已成功开通「${matched.planName || '浅光 Pro'}」（+${matched.days} 天），全部权益已解锁！`;
+    }
+    if ($('proGateNotice')) $('proGateNotice').hidden = true;
+    showToast(`已成功开通 ${matched.planName || '浅光 Pro'}！`);
+  } catch {
+    if (fb) {
+      fb.style.color = '#C13D4D';
+      fb.textContent = '核验失败，请检查网络连接后重试。';
+    }
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+let pendingConsentAction = null;
+function requirePrivacyConsent(action) {
+  if (state.privacyAccepted) {
+    action();
+    return;
+  }
+  const dlg = $('privacyDialog');
+  if (!dlg || typeof dlg.showModal !== 'function') {
+    state.privacyAccepted = true;
+    action();
+    return;
+  }
+  pendingConsentAction = action;
+  if ($('chkPrivacyAgree')) $('chkPrivacyAgree').checked = false;
+  if ($('btnPrivacyConfirm')) $('btnPrivacyConfirm').disabled = true;
+  if (!dlg.open) dlg.showModal();
+}
+
+function drawPosterFooter(ctx, W, H, p, theme, disclaimer) {
+  const handle = (state.settings.posterHandle || '').trim() || '小红书搜「浅光测肤」测同款';
+  const boxX = 76;
+  const boxY = H - 134;
+  const boxW = W - 152;
+  const boxH = 88;
+
+  ctx.save();
+  ctx.fillStyle = p.card;
+  ctx.strokeStyle = p.divider;
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.roundRect(boxX, boxY, boxW, boxH, 18);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.textAlign = 'left';
+  ctx.fillStyle = p.ink;
+  ctx.font = '600 24px -apple-system, "PingFang SC", sans-serif';
+  ctx.fillText(`${theme.wordmarkEn} · ${handle.slice(0, 26)}`, boxX + 26, boxY + 38);
+
+  ctx.fillStyle = p.muted;
+  ctx.font = '400 19px -apple-system, "PingFang SC", sans-serif';
+  ctx.fillText(disclaimer, boxX + 26, boxY + 68);
+
+  const pillW = 196;
+  const pillH = 44;
+  const pillX = boxX + boxW - pillW - 22;
+  const pillY = boxY + 22;
+  ctx.fillStyle = p.accent;
+  ctx.beginPath();
+  ctx.roundRect(pillX, pillY, pillW, pillH, 22);
+  ctx.fill();
+  ctx.fillStyle = '#FFFFFF';
+  ctx.textAlign = 'center';
+  ctx.font = '600 21px -apple-system, "PingFang SC", sans-serif';
+  ctx.fillText('新客免费试 7 天', pillX + pillW / 2, pillY + 29);
+  ctx.restore();
 }
 
 function loadSettings() {
@@ -161,6 +421,9 @@ function loadSettings() {
       const prefs = JSON.parse(raw);
       for (const key of ['autoSaveHistory', 'showFaceGuide']) {
         if (typeof prefs?.[key] === 'boolean') state.settings[key] = prefs[key];
+      }
+      if (typeof prefs?.posterHandle === 'string') {
+        state.settings.posterHandle = prefs.posterHandle.slice(0, 32);
       }
       // 旧版本默认为 true，无法区分首次默认值和用户主动选择。
       state.settings.autoAi = prefs?.cloudOptIn === true && prefs.autoAi === true;
@@ -196,8 +459,9 @@ function loadHistory() {
 let historyEpoch = 0;
 
 function saveHistory(list) {
+  const maxKeep = evaluateMembership(state.membership).maxHistory || 24;
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 24)));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, maxKeep)));
     return true;
   } catch {
     showToast('保存失败，请检查浏览器存储空间或隐私设置');
@@ -1216,10 +1480,8 @@ function openXiaohongshuPosterModal(report) {
       y += 84;
     }
 
-    // 6. 底部精致注脚
-    ctx.fillStyle = p.muted;
-    ctx.font = '400 22px -apple-system, "PingFang SC", sans-serif';
-    ctx.fillText(`${theme.wordmarkEn} ${theme.wordmarkCn} · 日常皮肤外观参考（非医疗诊断）`, 92, H - 74);
+    // 6. 底部精致注脚与引流入口卡片
+    drawPosterFooter(ctx, W, H, p, theme, '日常皮肤外观参考 · 非医疗诊断');
 
     latestPosterDataUrl = canvas.toDataURL('image/png');
     latestPosterFilename = `浅光-测肤报告-${report.plan.baumann.code}-${report.cv.overallScore}分.png`;
@@ -1375,6 +1637,11 @@ async function loadTryonFile(file, target) {
 
 async function runTryonMakeover() {
   if ($('btnRunTryon').disabled) return;
+  const gate = checkFeatureAccess(state.membership, 'tryon');
+  if (!gate.allowed) {
+    openProModal(gate.message);
+    return;
+  }
   let completed=false;
   const revision = ++tryonRevision;
   const msg = $('tryonStatusMsg');
@@ -1452,6 +1719,8 @@ async function runTryonMakeover() {
     }
 
     completed=true;
+    state.membership = consumeFeatureQuota(state.membership, 'tryon');
+    saveMembership();
     state.tryon.resultImageUrl = data.resultImageUrl;
     state.tryon.usedReference = Boolean(data.usedReference);
     state.tryon.sliderPct = 46;
@@ -1641,9 +1910,7 @@ function openTryonComparisonPosterModal() {
       ctx.fillText(`显白色号灵感：${state.tryon.guide.shadePicks.lip.slice(0, 32)}`, 92, 1226);
     }
 
-    ctx.fillStyle = p.muted;
-    ctx.font = '400 22px -apple-system, "PingFang SC", sans-serif';
-    ctx.fillText(`${theme.wordmarkEn} ${theme.wordmarkCn} · AI 虚拟试妆预览（非医疗建议）`, 92, H - 74);
+    drawPosterFooter(ctx, W, H, p, theme, 'AI 虚拟试妆预览 · 非医疗建议');
 
     latestPosterDataUrl = canvas.toDataURL('image/png');
     latestPosterFilename = `浅光-试妆对比-${makeupName}.png`;
@@ -2003,9 +2270,7 @@ function openFaceScorePosterModal() {
       y += 54;
     }
 
-    ctx.fillStyle = p.muted;
-    ctx.font = '400 22px -apple-system, "PingFang SC", sans-serif';
-    ctx.fillText(`${theme.wordmarkEn} ${theme.wordmarkCn} · 骨相美学趣味参考（非医疗标准）`, 92, H - 74);
+    drawPosterFooter(ctx, W, H, p, theme, '骨相美学趣味参考 · 非医疗标准');
 
     latestPosterDataUrl = canvas.toDataURL('image/png');
     latestPosterFilename = `浅光-骨相颜值-${Number(data.overallScore).toFixed(1)}分.png`;
@@ -2198,7 +2463,7 @@ function bindEvents() {
 
   $('btnPrimaryAction').addEventListener('click', () => {
     if (!state.currentImageData) {
-      openCamera();
+      requirePrivacyConsent(() => openCamera());
     } else {
       runAnalysis({ allowForceAnalyze: false });
     }
@@ -2206,12 +2471,12 @@ function bindEvents() {
 
   $('btnSampleReport').onclick = () => loadUploadedFile(galleries.scan.src, true, true);
   $('btnReportScan').onclick = startNewScan;
-  $('btnRestartCamera').onclick = () => openCamera();
-  $('btnReupload').addEventListener('click', () => $('fileInput').click());
+  $('btnRestartCamera').onclick = () => requirePrivacyConsent(() => openCamera());
+  $('btnReupload').addEventListener('click', () => requirePrivacyConsent(() => $('fileInput').click()));
   $('btnViewLastReport')?.addEventListener('click', () => {
     if (state.latestReport) switchTab('report');
   });
-  $('btnOpenCamera').addEventListener('click', () => $('fileInput').click());
+  $('btnOpenCamera').addEventListener('click', () => requirePrivacyConsent(() => $('fileInput').click()));
   $('btnCancelCamera').addEventListener('click', stopCamera);
   $('selfie').oncancel = stopCamera;
   $('flipLive').onclick = () => {
@@ -2256,6 +2521,11 @@ function bindEvents() {
     $(id).onchange = e => { readNativePhoto(e.target.files?.[0], target); e.target.value = ''; };
   }
   $('btnCompareRecent').onclick = () => {
+    const gate = checkFeatureAccess(state.membership, 'compare');
+    if (!gate.allowed) {
+      openProModal(gate.message);
+      return;
+    }
     state.compareSelection = loadHistory().slice(0, 2).map(item => item.id);
     renderHistoryPage();
     $('compareCard').scrollIntoView({ block: 'start' });
@@ -2305,7 +2575,7 @@ function bindEvents() {
   $('btnNewScan').addEventListener('click', startNewScan);
 
   // GlowUp 试妆间事件绑定
-  $('btnTryonCamera').onclick = () => openCamera('tryon');
+  $('btnTryonCamera').onclick = () => requirePrivacyConsent(() => openCamera('tryon'));
   $('resetLook').onclick = () => {
     Object.assign(state.tryon, {makeupId:'seoul_dew',hairId:'keep',colorId:'keep',referenceImageUrl:null});
     ++photoRequest.ref;
@@ -2319,7 +2589,7 @@ function bindEvents() {
     renderTryonPresetGrids();
     showToast('已恢复默认搭配');
   };
-  $('btnTryonUpload').addEventListener('click', () => $('tryonFileInput').click());
+  $('btnTryonUpload').addEventListener('click', () => requirePrivacyConsent(() => $('tryonFileInput').click()));
   $('tryonFileInput').addEventListener('change', (e) => { loadTryonFile(e.target.files?.[0], 'source'); e.target.value = ''; });
 
 
@@ -2352,8 +2622,8 @@ function bindEvents() {
   $('btnSaveTryonPoster').addEventListener('click', openTryonComparisonPosterModal);
   $('btnGenMakeoverGuide').addEventListener('click', runMakeoverGuide);
 
-  $('btnFaceCamera').onclick = () => openCamera('face');
-  $('btnFaceAlbum').onclick = () => $('faceFileInput').click();
+  $('btnFaceCamera').onclick = () => requirePrivacyConsent(() => openCamera('face'));
+  $('btnFaceAlbum').onclick = () => requirePrivacyConsent(() => $('faceFileInput').click());
   $('faceFileInput').onchange = e => { loadFacePhoto(e.target.files?.[0]); e.target.value = ''; };
   $('btnUseScan').onclick = () => {
     if (state.currentImageUrl && !state.isSample) loadFacePhoto(state.currentImageUrl);
@@ -2527,6 +2797,42 @@ function bindEvents() {
 
   $('brandHome').onclick = () => { closeCapsuleMenu(); stopCamera(); switchTab('scan'); };
   $('btnSettings').onclick = () => { closeCapsuleMenu(); switchTab('settings'); };
+  $('menuPro')?.addEventListener('click', () => { closeCapsuleMenu(); openProModal(); });
+  $('trialRibbonBtn')?.addEventListener('click', () => openProModal());
+  $('btnOpenProFromSettings')?.addEventListener('click', () => openProModal());
+  $('btnClosePro')?.addEventListener('click', closeProModal);
+  $('proBackdrop')?.addEventListener('click', closeProModal);
+  $('btnRedeemCode')?.addEventListener('click', handleRedeemCode);
+  $('inputRedeemCode')?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') handleRedeemCode();
+  });
+  $('btnSavePosterHandle')?.addEventListener('click', () => {
+    state.settings.posterHandle = ($('inputPosterHandle')?.value || '').trim().slice(0, 32);
+    saveSettings();
+    showToast(state.settings.posterHandle ? '海报底部引流名片已保存' : '已恢复默认海报引流文案');
+  });
+  $('chkPrivacyAgree')?.addEventListener('change', (e) => {
+    if ($('btnPrivacyConfirm')) $('btnPrivacyConfirm').disabled = !e.target.checked;
+  });
+  $('btnPrivacyConfirm')?.addEventListener('click', () => {
+    state.privacyAccepted = true;
+    try {
+      localStorage.setItem(PRIVACY_CONSENT_KEY, '1');
+    } catch {
+      // 忽略
+    }
+    const dlg = $('privacyDialog');
+    if (dlg?.open) dlg.close();
+    const next = pendingConsentAction;
+    pendingConsentAction = null;
+    if (next) next();
+  });
+  $('btnPrivacyDecline')?.addEventListener('click', () => {
+    pendingConsentAction = null;
+    const dlg = $('privacyDialog');
+    if (dlg?.open) dlg.close();
+    showToast('已取消授权，你也可以先体验内置样图');
+  });
   $('menuTips').onclick = () => {
     closeCapsuleMenu();
     $('shootHelp').showModal();
@@ -2671,8 +2977,8 @@ function bindEvents() {
     showToast('正在清理缓存并更新至最新版本…');
     try {
       if ('serviceWorker' in navigator) {
-        const reg = await navigator.serviceWorker.getRegistration('./');
-        if (reg?.active?.scriptURL === new URL('./sw.js', location.href).href) await reg.update();
+        const regs = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(regs.map((r) => r.unregister()));
       }
       if ('caches' in window) {
         const keys = await caches.keys();
@@ -2788,6 +3094,7 @@ function init() {
   initPortraits();
   initDesignTheme();
   loadSettings();
+  loadMembership();
   updateProfileSummaryLine();
   renderTryonPresetGrids();
   bindEvents();

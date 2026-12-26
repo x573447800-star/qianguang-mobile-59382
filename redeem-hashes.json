@@ -1,0 +1,152 @@
+{
+  "2ecca1cb2c7eb7db0a52fd87ce9c05e987bf06ce70cf6937c3d60b13dad80b0a": {
+    "planId": "monthly",
+    "planName": "月卡会员",
+    "days": 30
+  },
+  "870af90d8557cb38120ddad8841f36799d48d610c0778bf45ff2f1d162c5a48c": {
+    "planId": "monthly",
+    "planName": "月卡会员",
+    "days": 30
+  },
+  "00a641a69603d8554e56259988425dcc9dfd8fea5f2b51b9d3ebe368acd63f89": {
+    "planId": "monthly",
+    "planName": "月卡会员",
+    "days": 30
+  },
+  "53e8091d280d015c37ef678da5ba344c3946a2646e7392f9d88b1da28915553a": {
+    "planId": "monthly",
+    "planName": "月卡会员",
+    "days": 30
+  },
+  "bac1589d547dfbf7cbf14f7c5cd01355325a5d2552c38687dd3df612acfe745e": {
+    "planId": "monthly",
+    "planName": "月卡会员",
+    "days": 30
+  },
+  "3689d528dd9700d24508f0a9d574e757648af0368984497016e1709dea6387c0": {
+    "planId": "monthly",
+    "planName": "月卡会员",
+    "days": 30
+  },
+  "c350a03719ce271af380d14d6880053594e9427b2b7e515398cb83af04a0317f": {
+    "planId": "monthly",
+    "planName": "月卡会员",
+    "days": 30
+  },
+  "b35dba09bd9d3c9d7ff88729ed484302ccdacad0db12e1bd25c48da90ec7072b": {
+    "planId": "monthly",
+    "planName": "月卡会员",
+    "days": 30
+  },
+  "094cde78cb8946ebeb303564c92e637bb28a58b91dce8e42088f4e6990b9c705": {
+    "planId": "monthly",
+    "planName": "月卡会员",
+    "days": 30
+  },
+  "f9cbbe9fa8375232f0852d6af3cfccd46712de50256ab0e91fe0efbc55c150cd": {
+    "planId": "monthly",
+    "planName": "月卡会员",
+    "days": 30
+  },
+  "98c3007eb431ebe632dffac4f0834e4035b9804c874db24d4c083d7c7e1325f2": {
+    "planId": "quarterly",
+    "planName": "季卡会员",
+    "days": 90
+  },
+  "08e4ba748304a5eb49bcd8d330797324405d32c933f75a5e4c96bc988318f6b8": {
+    "planId": "quarterly",
+    "planName": "季卡会员",
+    "days": 90
+  },
+  "46f6e2a6f5ed53a53c849d93e9c55d209e81021d9dd1d44dc6a27fb39d102858": {
+    "planId": "quarterly",
+    "planName": "季卡会员",
+    "days": 90
+  },
+  "fe932888f5fb01eb6d287f1c1ed5369b16fd8443ed2a39a07c3828aaa4ded6ad": {
+    "planId": "quarterly",
+    "planName": "季卡会员",
+    "days": 90
+  },
+  "22f7565e226a15ff63a2b03f28293d0a2bb03adb35fdacce3b237c22b0b7950c": {
+    "planId": "quarterly",
+    "planName": "季卡会员",
+    "days": 90
+  },
+  "347ac4c42ced420ae7d89d2e55b08c9bb444b79c74fcc6e12b0cdc5d3764cf51": {
+    "planId": "quarterly",
+    "planName": "季卡会员",
+    "days": 90
+  },
+  "190fe79bcf99d1b39b970da06da12ea739f4ffc35f334b83306505e5d1d64d0c": {
+    "planId": "quarterly",
+    "planName": "季卡会员",
+    "days": 90
+  },
+  "4f063db78faf72890e72117161dbbfc49b4047682a9c8d8ad449342823d43dfe": {
+    "planId": "quarterly",
+    "planName": "季卡会员",
+    "days": 90
+  },
+  "a636a248293324387a764d888daef128e267b30466c5c9b170edcd3f0863dbf2": {
+    "planId": "quarterly",
+    "planName": "季卡会员",
+    "days": 90
+  },
+  "21dab7da45088604624e835ffd41c7d397272d9bca4231f88516eef88ddc94d3": {
+    "planId": "quarterly",
+    "planName": "季卡会员",
+    "days": 90
+  },
+  "eec43d0a5f8b96fb01fd0ab7456ef67f159cfaff392371f9e186d9a6b84e5ad3": {
+    "planId": "yearly",
+    "planName": "年度闺蜜卡",
+    "days": 365
+  },
+  "b8725ce2a2ddb49f03dec8f84dcbdd2744ca21d2fc5c6d63658aa73c2b5ee6cd": {
+    "planId": "yearly",
+    "planName": "年度闺蜜卡",
+    "days": 365
+  },
+  "9edb4903b8d11b36e50e23ce8baceabf82210b57bd5e7ea842c4798a1abb2c16": {
+    "planId": "yearly",
+    "planName": "年度闺蜜卡",
+    "days": 365
+  },
+  "523f800ff75a156fdca8a744f61bcd65166d0d52b4ff61eb3088e1f9d10b6c81": {
+    "planId": "yearly",
+    "planName": "年度闺蜜卡",
+    "days": 365
+  },
+  "97649d60f4f710cfcfe1bf48b95cbd6c92a459425a635819905e21d8153b35f6": {
+    "planId": "yearly",
+    "planName": "年度闺蜜卡",
+    "days": 365
+  },
+  "107a0f7b0155a440852885b45255bc40c429a022331378b53163fbca216ae59a": {
+    "planId": "yearly",
+    "planName": "年度闺蜜卡",
+    "days": 365
+  },
+  "fbd99028cb0c0a69db5658b9c43bf06389b632339353ef18bb00c4615acf1d80": {
+    "planId": "yearly",
+    "planName": "年度闺蜜卡",
+    "days": 365
+  },
+  "03e394a5a3f21ba5c41d828b0321e423604a896aff78681898bd34f302fb1f77": {
+    "planId": "yearly",
+    "planName": "年度闺蜜卡",
+    "days": 365
+  },
+  "7821cd8694a0e070b25c50e41bf9b882b9271bb26351eb87a023efcb7b38a5b5": {
+    "planId": "yearly",
+    "planName": "年度闺蜜卡",
+    "days": 365
+  },
+  "988cd9a2ed63d71981ea1854a594cb3453c993367ccea714340d5a659a08a181": {
+    "planId": "yearly",
+    "planName": "年度闺蜜卡",
+    "days": 365
+  }
+}

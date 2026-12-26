@@ -6,20 +6,21 @@
   <meta name="theme-color" content="#FAF8F5" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>浅光 · 测肤、骨相打分与 AI 试妆</title>
-  <link rel="manifest" href="./manifest.json?v=397" />
+  <link rel="manifest" href="./manifest.json?v=400" />
   <meta name="apple-mobile-web-app-title" content="浅光" />
   <link rel="icon" type="image/png" sizes="32x32" href="./qianguang-32.png" />
-  <link rel="icon" type="image/svg+xml" href="./icon.svg?v=397" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg?v=400" />
   <link rel="apple-touch-icon" sizes="180x180" href="./qianguang-180.png" />
-  <link rel="modulepreload" href="./app.js?v=397" />
+  <link rel="modulepreload" href="./app.js?v=400" />
   <link rel="modulepreload" href="./core/skin-cv-engine.js" />
   <link rel="modulepreload" href="./core/quality-gate.js" />
   <link rel="modulepreload" href="./core/face-score-engine.js" />
   <link rel="modulepreload" href="./core/baumann-routine-engine.js" />
   <link rel="modulepreload" href="./core/makeover-presets.js" />
+  <link rel="modulepreload" href="./core/membership-engine.js" />
   <link rel="modulepreload" href="./studio.js?v=397" />
   <link rel="modulepreload" href="./themes.js?v=397" />
-  <link rel="stylesheet" href="./styles.css?v=397" />
+  <link rel="stylesheet" href="./styles.css?v=400" />
 </head>
 <body>
   <div class="atelier-shell">
@@ -48,7 +49,7 @@
     <div class="capsule-menu" id="capsuleMenu" hidden>
       <section class="app-share" aria-labelledby="shareTitle">
         <h2 id="shareTitle">分享这个小程序</h2>
-        <a id="appLink" href="https://x573447800-star.github.io/qianguang-mobile-59382/?v=397" referrerpolicy="no-referrer"><span>https://x573447800-star.github.io/</span><span>qianguang-mobile-59382/?v=397</span></a>
+        <a id="appLink" href="https://x573447800-star.github.io/qianguang-mobile-59382/?v=400" referrerpolicy="no-referrer"><span>https://x573447800-star.github.io/</span><span>qianguang-mobile-59382/?v=400</span></a>
         <div class="share-actions">
           <button id="copyAppLink" type="button">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></svg>
@@ -61,6 +62,7 @@
         </div>
         <p id="shareFeedback" role="status" aria-live="polite"></p>
       </section>
+      <button type="button" class="capsule-menu-item" id="menuPro">浅光 Pro · 7天免费试用与兑换</button>
       <button type="button" class="capsule-menu-item" id="menuTips">拍摄指南</button>
       <button type="button" class="capsule-menu-item" id="menuProfile">填写肤质问卷</button>
       <button type="button" class="capsule-menu-item" id="menuLook">搭配妆容与发型</button>
@@ -105,6 +107,12 @@
             <button type="button" id="flipPhoto" hidden>左右翻转</button>
             <img id="previewImage" alt="素颜待测预览" hidden />
           </div>
+
+          <!-- 7 天免费试用与权益轻量提示条（首屏主按钮上方黄金视线区） -->
+          <button type="button" class="trial-ribbon" id="trialRibbonBtn">
+            <span class="trial-ribbon-text" id="trialRibbonText">新客 7 天免费试用 · 剩余 7 天</span>
+            <span class="trial-ribbon-cta">权益/兑换 ›</span>
+          </button>
 
           <!-- 单一高定主动作 + 轻盈辅助入口 -->
           <div class="primary-actions">
@@ -609,7 +617,25 @@
       <section id="tab-settings" class="tab-panel">
         <div class="page-head">
           <h1>设置</h1>
-          <p class="muted">管理你的拍摄习惯、本地隐私日记与服务状态。</p>
+          <p class="muted">管理你的会员权益、拍摄习惯、隐私日记与服务状态。</p>
+        </div>
+
+        <div class="editorial-section tinted">
+          <div class="section-inline-head">
+            <h2>会员权益与 7 天试用</h2>
+            <span class="vlm-state-text" id="settingsTierBadge">7天免费试用</span>
+          </div>
+          <p class="muted" id="settingsQuotaSummary" style="margin:6px 0 12px">首次进入自动享 7 天 Pro 全功能体验。</p>
+          <button type="button" class="cta-velvet" id="btnOpenProFromSettings">查看权益、扫码开通或输入兑换码</button>
+        </div>
+
+        <div class="editorial-section">
+          <h2>海报底部引流名片（小红书 / 微信）</h2>
+          <p class="muted" style="margin:4px 0 10px">填写后将自动印在 3:4 测肤、测脸与试妆对比海报底部，方便晒图引流。</p>
+          <div class="promo-handle-row">
+            <input type="text" id="inputPosterHandle" class="clean-input" maxlength="32" placeholder="例如：小红书搜 @你的账号 测同款" />
+            <button type="button" class="link-action" id="btnSavePosterHandle">保存</button>
+          </div>
         </div>
 
         <div class="editorial-section">
@@ -707,7 +733,7 @@
 
       <!-- 页面底部版本号与一键更新版本条 -->
       <footer class="atelier-footer">
-        <span class="footer-ver" id="appVersionText">浅光 · 当前版本 v3.9.7</span>
+        <span class="footer-ver" id="appVersionText">浅光 · 当前版本 v4.0.0</span>
         <button type="button" class="link-action footer-update-btn" id="btnForceUpdate">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M20 12a8 8 0 1 1-2.34-5.66L20 8.5"/>
@@ -783,10 +809,76 @@
     </div>
   </dialog>
 
+  <!-- 浅光 Pro 会员权益与 7 天试用 / 微信收款 / 兑换码弹窗 -->
+  <div class="poster-modal" id="proModal" hidden>
+    <div class="poster-backdrop" id="proBackdrop"></div>
+    <div class="poster-sheet pro-sheet" role="dialog" aria-modal="true" aria-labelledby="proModalTitle">
+      <div class="poster-sheet-head">
+        <h2 id="proModalTitle">浅光 Pro 会员权益</h2>
+        <button type="button" class="link-action" id="btnClosePro">关闭</button>
+      </div>
+      <div class="pro-status-card" id="proStatusCard">
+        <strong id="proStatusTitle">7 天 Pro 免费试用生效中</strong>
+        <p class="muted" id="proStatusSub">试用期内每日赠送 3 次 AI 上脸试妆 + 5 次 AI 深度精评。</p>
+      </div>
+      <p class="pro-gate-notice" id="proGateNotice" hidden></p>
+
+      <div class="pro-benefits-list">
+        <div><strong>免费版</strong>：每日 1 次本机测肤与正脸测脸 · 最近 3 条日记</div>
+        <div><strong>浅光 Pro</strong>：每日 10 次 AI 试妆/扒妆 + 20 次 AI 6 维精评 + 4 步教程 + 无限日记对比 + 无水印海报</div>
+      </div>
+
+      <div class="pro-plans-grid" id="proPlansGrid"></div>
+
+      <div class="pro-pay-card" id="proPayCard">
+        <div class="pro-pay-head">
+          <strong id="proPayTitle">微信扫码支付 · 季卡会员 ¥39.9</strong>
+          <a class="link-action" href="./pay-wechat-qr.jpg" download="浅光Pro-微信收款码.jpg">保存收款码</a>
+        </div>
+        <div class="pro-pay-body">
+          <img class="pro-pay-qr" src="./pay-wechat-qr.jpg" alt="浅光 Pro 微信收款码" />
+          <div class="pro-pay-steps">
+            <p><strong>1.</strong> 微信扫码或长按识别支付 <span id="proPayAmount">¥39.9</span></p>
+            <p><strong>2.</strong> 付款备注「<span id="proPayMemo">浅光季卡</span>」，截图发主理人领 12 位激活码</p>
+            <p><strong>3.</strong> 在下方输入激活码，秒速解锁全部 Pro 权益</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="redeem-box">
+        <label for="inputRedeemCode">已有激活码 / 兑换码？立即解锁 Pro</label>
+        <div class="redeem-row">
+          <input type="text" id="inputRedeemCode" class="clean-input" maxlength="24" placeholder="请输入会员激活码" autocomplete="off" spellcheck="false" />
+          <button type="button" class="cta-velvet redeem-btn" id="btnRedeemCode">兑换</button>
+        </div>
+        <p class="muted" id="redeemFeedback" role="status" hidden></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 首次拍照与相册选图前的隐私与人脸采集明示授权弹窗 -->
+  <dialog class="shoot-help privacy-dialog" id="privacyDialog" aria-labelledby="privacyTitle">
+    <h2 id="privacyTitle">隐私与人脸拍照授权</h2>
+    <p class="muted" style="margin-top:6px">在开始拍摄或选取素颜照前，请先了解我们如何保护你的面部照片：</p>
+    <ul class="privacy-points">
+      <li><strong>本机光学分析不离机</strong>：6 分区测肤、三庭五眼比例计算与日记缩略图默认仅保存在你的当前设备。</li>
+      <li><strong>AI 试妆按需授权传输</strong>：仅在你主动点击生成试妆并勾选确认时加密发送处理，不做展示留存。</li>
+      <li><strong>非医疗合规说明</strong>：所有肤质建议与颜值评分均属于日常护肤与美学参考，不构成医疗诊断。</li>
+    </ul>
+    <label class="privacy-check-row">
+      <input type="checkbox" id="chkPrivacyAgree" />
+      <span>我已阅读并同意上述《隐私与人脸图像使用说明》</span>
+    </label>
+    <div class="privacy-actions">
+      <button type="button" class="cta-velvet" id="btnPrivacyConfirm" disabled>同意并继续</button>
+      <button type="button" class="link-action subtle-center" id="btnPrivacyDecline" style="width:100%;justify-content:center;margin-top:8px">暂不授权</button>
+    </div>
+  </dialog>
+
   <!-- 隐藏画布：原始像素分析 + 小红书 3:4 晒图海报合成 -->
   <canvas id="workCanvas" hidden></canvas>
   <canvas id="posterCanvas" hidden></canvas>
 
-  <script type="module" src="./app.js?v=397"></script>
+  <script type="module" src="./app.js?v=400"></script>
 </body>
 </html>
