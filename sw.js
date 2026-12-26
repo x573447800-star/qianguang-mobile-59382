@@ -1,10 +1,10 @@
-const CACHE_NAME = 'qianguang-v4.0.1';
+const CACHE_NAME = 'qianguang-v4.0.2';
 const ASSETS = [
   './',
   './index.html',
   './studio.js?v=397',
-  './styles.css?v=401',
-  './app.js?v=401',
+  './styles.css?v=402',
+  './app.js?v=402',
   './themes.js?v=397',
   './portraits/02.webp',
   './portraits/strip.webp',
@@ -13,8 +13,8 @@ const ASSETS = [
   './themes/jewel/jewel-makeup.png',
   './themes/jewel/jewel-diary.png',
   './themes/jewel/jewel-settings.png',
-  './manifest.json?v=401',
-  './icon.svg?v=401',
+  './manifest.json?v=402',
+  './icon.svg?v=402',
   './qianguang-mark.svg',
   './qianguang-32.png',
   './qianguang-180.png',
@@ -25,7 +25,7 @@ const ASSETS = [
   './core/baumann-routine-engine.js',
   './core/makeover-presets.js',
   './core/face-score-engine.js',
-  './core/membership-engine.js'
+  './core/membership-engine.js?v=402'
 ];
 
 self.addEventListener('install', (event) => {

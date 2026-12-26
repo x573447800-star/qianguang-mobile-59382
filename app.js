@@ -21,7 +21,7 @@ import {
   normalizeMembershipState,
   normalizeRedeemCode,
   PRICING_PLANS
-} from './core/membership-engine.js';
+} from './core/membership-engine.js?v=402';
 import { DESIGN_THEMES, getThemeById } from './themes.js?v=397';
 
 const PRIVATE = document.documentElement.hasAttribute('data-private-camera');
@@ -31,7 +31,7 @@ const SETTINGS_KEY = 'skinlab_settings_v2';
 const MEMBERSHIP_KEY = 'qianguang_membership_v1';
 const PRIVACY_CONSENT_KEY = 'qianguang_privacy_consent_v1';
 const USED_HASHES_KEY = 'qianguang_used_hashes_v1';
-const CLIENT_APP_VERSION = 'v4.0.1';
+const CLIENT_APP_VERSION = 'v4.0.2';
 const LAN_CAMERA = !PRIVATE && !window.isSecureContext;
 const CAMERA_SITE = 'https://qianguang-mirror-3726.melodicswan2.chatgpt.site/';
 const DEFAULT_THEME_ID = 'ivory';

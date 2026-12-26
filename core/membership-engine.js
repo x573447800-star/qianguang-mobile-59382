@@ -49,30 +49,30 @@ export const PRICING_PLANS = [
   {
     id: 'monthly',
     name: '月卡会员',
-    price: '19.9',
+    price: '9.9',
     unit: '元 / 月',
     days: 30,
-    desc: '一杯奶茶钱，解锁 AI 试妆、参考图扒妆与 6 维精评',
+    desc: '一杯咖啡钱，解锁 AI 试妆、参考图扒妆与 6 维精评',
     highlight: false,
     badge: ''
   },
   {
     id: 'quarterly',
     name: '季卡会员',
-    price: '39.9',
+    price: '29.9',
     unit: '元 / 3个月',
     days: 90,
-    desc: '折合 ¥13.3/月 · 覆盖完整 28 天肌肤焕新周期',
+    desc: '覆盖完整 28 天肌肤焕新周期',
     highlight: true,
     badge: '小红书热选'
   },
   {
     id: 'yearly',
     name: '年度闺蜜卡',
-    price: '99',
+    price: '99.9',
     unit: '元 / 年',
     days: 365,
-    desc: '折合 ¥8.2/月 · 全年不限次肤质追踪与妆发焕新',
+    desc: '折合 ¥8.3/月 · 全年不限次肤质追踪与妆发焕新',
     highlight: false,
     badge: '最划算'
   }
