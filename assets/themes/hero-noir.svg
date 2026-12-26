@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#121013"/>
+      <stop offset="60%" stop-color="#19151B"/>
+      <stop offset="100%" stop-color="#251E22"/>
+    </linearGradient>
+    <radialGradient id="goldHalo" cx="78%" cy="76%" r="52%">
+      <stop offset="0%" stop-color="#D4AF7A" stop-opacity="0.34"/>
+      <stop offset="48%" stop-color="#9A7342" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#121013" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="silkGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F2D7AA" stop-opacity="0.72"/>
+      <stop offset="50%" stop-color="#C89B5B" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#6E4E28" stop-opacity="0.06"/>
+    </linearGradient>
+    <radialGradient id="amberDrop" cx="35%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#FFF0D4" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#D8AF72" stop-opacity="0.62"/>
+      <stop offset="100%" stop-color="#4A3217" stop-opacity="0.35"/>
+    </radialGradient>
+    <filter id="blur20"><feGaussianBlur stdDeviation="20"/></filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <ellipse cx="645" cy="465" rx="290" ry="220" fill="url(#goldHalo)" filter="url(#blur20)"/>
+  <!-- 黑曜石丝绒光波与香槟流金曲线 -->
+  <path d="M350,600 C470,450 610,470 800,300 L800,600 Z" fill="url(#silkGold)" fill-opacity="0.35"/>
+  <path d="M400,600 C520,470 640,480 800,340" fill="none" stroke="#E8C996" stroke-width="1.4" stroke-opacity="0.65"/>
+  <path d="M450,600 C560,495 675,505 800,395" fill="none" stroke="#D4AF7A" stroke-width="0.9" stroke-opacity="0.4"/>
+  <!-- 鎏金精华露珠 -->
+  <circle cx="658" cy="422" r="46" fill="url(#amberDrop)" stroke="#F4DFBA" stroke-opacity="0.65" stroke-width="1.2"/>
+  <ellipse cx="644" cy="404" rx="12" ry="6" transform="rotate(-24 644 404)" fill="#FFF7E8" fill-opacity="0.82"/>
+  <circle cx="578" cy="500" r="22" fill="url(#amberDrop)" stroke="#E8C996" stroke-opacity="0.5" stroke-width="1"/>
+  <circle cx="728" cy="342" r="14" fill="url(#amberDrop)" stroke="#E8C996" stroke-opacity="0.45" stroke-width="1"/>
+</svg>

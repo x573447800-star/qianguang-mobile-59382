@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF9F4"/>
+      <stop offset="55%" stop-color="#F1F4EE"/>
+      <stop offset="100%" stop-color="#DFE9E2"/>
+    </linearGradient>
+    <radialGradient id="jadeMist" cx="76%" cy="74%" r="54%">
+      <stop offset="0%" stop-color="#376657" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#8EB2A4" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#FAF9F4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="celadonArc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.86"/>
+      <stop offset="55%" stop-color="#D2E2DA" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#87AC9D" stop-opacity="0.34"/>
+    </linearGradient>
+    <filter id="softShadow"><feGaussianBlur stdDeviation="18"/></filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <circle cx="640" cy="460" r="280" fill="url(#jadeMist)" filter="url(#softShadow)"/>
+  <!-- 晨光窗棂斜影 -->
+  <polygon points="0,0 260,0 110,600 0,600" fill="#376657" fill-opacity="0.035"/>
+  <!-- 宋代天青瓷玉盘柔润弧影 -->
+  <circle cx="705" cy="495" r="215" fill="url(#celadonArc)" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.8"/>
+  <circle cx="705" cy="495" r="176" fill="none" stroke="#376657" stroke-opacity="0.15" stroke-width="1"/>
+  <circle cx="705" cy="495" r="128" fill="none" stroke="#376657" stroke-opacity="0.1" stroke-width="1"/>
+  <!-- 白玉兰花瓣剪影与水纹 -->
+  <path d="M565,455 C592,405 648,395 680,432 C645,468 594,474 565,455 Z" fill="#FFFFFF" fill-opacity="0.92" stroke="#C4D6CD" stroke-width="1"/>
+  <path d="M635,418 C672,374 728,376 742,418 C705,442 664,444 635,418 Z" fill="#FFFFFF" fill-opacity="0.78"/>
+  <!-- 极克制一枚宋韵朱砂印点睛 -->
+  <circle cx="536" cy="488" r="5" fill="#B5453C" fill-opacity="0.78"/>
+</svg>
