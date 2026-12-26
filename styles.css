@@ -274,7 +274,10 @@ html, body {
   top: 56px;
   right: max(16px, calc(50% - 204px));
   z-index: 70;
-  width: 196px;
+  width: min(326px, calc(100vw - 32px));
+  max-height: calc(100dvh - 82px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
   background: var(--bg);
   border: 1px solid var(--hairline);
   border-radius: 16px;
@@ -283,6 +286,31 @@ html, body {
   display: flex;
   flex-direction: column;
 }
+
+.app-share {
+  padding: 10px 8px 14px;
+  margin: 0 4px 4px;
+  border-bottom: 1px solid var(--hairline);
+}
+.app-share h2 {font:600 19px/1.4 var(--font-serif);margin:0 0 8px;color:var(--ink)}
+#appLink {
+  display:block; font:400 14px/1.5 var(--font-sans);color:var(--accent-deep);
+  overflow-wrap:anywhere;word-break:break-word;text-decoration:underline;
+  text-decoration-color:var(--mirror-border);text-underline-offset:3px;
+  -webkit-user-select:text; user-select:text; -webkit-touch-callout:default;
+}
+#appLink span {display:inline-block;max-width:100%}
+.share-actions {display:flex;gap:8px;margin-top:14px}
+.share-actions button {
+  display:flex;align-items:center;justify-content:center;gap:6px;flex:1;
+  min-height:44px;border:0;border-radius:24px;background:var(--accent-soft);
+  color:var(--accent-deep);font:550 14px var(--font-sans);padding:6px;cursor:pointer;
+}
+.share-actions button:active {opacity:.75}
+.share-actions svg {width:17px;height:17px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8}
+#shareAppLink, #copyAppLink:has(+ [hidden]) {background:var(--accent-deep);color:white}
+#shareFeedback {font-size:13px;color:var(--accent-deep);margin:10px 0 0}
+#shareFeedback:empty {display:none}
 
 .capsule-menu-item {
   border: none;

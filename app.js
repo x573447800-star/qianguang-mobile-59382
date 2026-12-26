@@ -11,15 +11,15 @@ import {
   HAIR_PRESETS,
   MAKEUP_PRESETS
 } from './core/makeover-presets.js';
-import { COLORS, hairLabel, renderStudio } from './studio.js?v=396';
+import { COLORS, hairLabel, renderStudio } from './studio.js?v=397';
 import { analyzeFaceGeometry, FACE_SUBSCORE_META } from './core/face-score-engine.js';
-import { DESIGN_THEMES, getThemeById } from './themes.js?v=396';
+import { DESIGN_THEMES, getThemeById } from './themes.js?v=397';
 
 const PRIVATE = document.documentElement.hasAttribute('data-private-camera');
 const TRYON_ENDPOINT = 'https://qianguang-pocket-59382.melodicswan2.chatgpt.site/api/tryon-makeover';
 const STORAGE_KEY = 'skinlab_history_v1';
 const SETTINGS_KEY = 'skinlab_settings_v2';
-const CLIENT_APP_VERSION = 'v3.9.6';
+const CLIENT_APP_VERSION = 'v3.9.7';
 const LAN_CAMERA = !PRIVATE && !window.isSecureContext;
 const CAMERA_SITE = 'https://qianguang-mirror-3726.melodicswan2.chatgpt.site/';
 const DEFAULT_THEME_ID = 'ivory';
@@ -2489,9 +2489,41 @@ function bindEvents() {
     const menu = $('capsuleMenu');
     if (!menu) return;
     const nextOpen = menu.hidden;
+    if (nextOpen) $('shareFeedback').textContent = '';
     menu.hidden = !nextOpen;
     $('btnCapsuleMore').setAttribute('aria-expanded', String(nextOpen));
   });
+
+  // Always share the public home page. Never forward a visitor's URL, hash or local state.
+  const appLink = $('appLink');
+  const shareInfo = { title: '浅光', url: appLink.href };
+  const feedback = $('shareFeedback');
+  const shareButton = $('shareAppLink');
+  shareButton.hidden = typeof navigator.share !== 'function';
+  shareButton.onclick = async () => {
+    feedback.textContent = '';
+    try {
+      await navigator.share(shareInfo);
+      closeCapsuleMenu();
+    } catch (error) {
+      if (error.name !== 'AbortError') feedback.textContent = '无法打开系统分享，请复制链接。';
+    }
+  };
+  $('copyAppLink').onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(shareInfo.url);
+      feedback.textContent = '链接已复制，可以粘贴给朋友了。';
+    } catch {
+      const selection = window.getSelection();
+      if (selection) {
+        const range = document.createRange();
+        range.selectNodeContents(appLink);
+        selection.removeAllRanges();
+        selection.addRange(range);
+      }
+      feedback.textContent = '请长按上方网址，选择「复制链接」。';
+    }
+  };
 
   $('brandHome').onclick = () => { closeCapsuleMenu(); stopCamera(); switchTab('scan'); };
   $('btnSettings').onclick = () => { closeCapsuleMenu(); switchTab('settings'); };

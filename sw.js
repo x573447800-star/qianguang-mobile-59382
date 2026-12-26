@@ -1,11 +1,11 @@
-const CACHE_NAME = 'qianguang-v3.9.6';
+const CACHE_NAME = 'qianguang-v3.9.7';
 const ASSETS = [
   './',
   './index.html',
-  './studio.js?v=396',
-  './styles.css?v=396',
-  './app.js?v=396',
-  './themes.js?v=396',
+  './studio.js?v=397',
+  './styles.css?v=397',
+  './app.js?v=397',
+  './themes.js?v=397',
   './portraits/02.webp',
   './portraits/strip.webp',
   './themes/jewel/jewel-skin.png',
@@ -13,8 +13,8 @@ const ASSETS = [
   './themes/jewel/jewel-makeup.png',
   './themes/jewel/jewel-diary.png',
   './themes/jewel/jewel-settings.png',
-  './manifest.json?v=396',
-  './icon.svg?v=396',
+  './manifest.json?v=397',
+  './icon.svg?v=397',
   './qianguang-mark.svg',
   './qianguang-32.png',
   './qianguang-180.png',
