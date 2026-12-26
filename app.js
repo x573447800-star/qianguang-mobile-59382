@@ -11,15 +11,15 @@ import {
   HAIR_PRESETS,
   MAKEUP_PRESETS
 } from './core/makeover-presets.js';
-import { COLORS, hairLabel, renderStudio } from './studio.js?v=395';
+import { COLORS, hairLabel, renderStudio } from './studio.js?v=396';
 import { analyzeFaceGeometry, FACE_SUBSCORE_META } from './core/face-score-engine.js';
-import { DESIGN_THEMES, getThemeById } from './themes.js?v=395';
+import { DESIGN_THEMES, getThemeById } from './themes.js?v=396';
 
 const PRIVATE = document.documentElement.hasAttribute('data-private-camera');
 const TRYON_ENDPOINT = 'https://qianguang-pocket-59382.melodicswan2.chatgpt.site/api/tryon-makeover';
 const STORAGE_KEY = 'skinlab_history_v1';
 const SETTINGS_KEY = 'skinlab_settings_v2';
-const CLIENT_APP_VERSION = 'v3.9.5';
+const CLIENT_APP_VERSION = 'v3.9.6';
 const LAN_CAMERA = !PRIVATE && !window.isSecureContext;
 const CAMERA_SITE = 'https://qianguang-mirror-3726.melodicswan2.chatgpt.site/';
 const DEFAULT_THEME_ID = 'ivory';
@@ -217,7 +217,7 @@ function switchTab(tabName) {
   if (tabName !== 'scan' || $('selfie').open) stopCamera();
   window.scrollTo({ top: 0, behavior: 'instant' });
   if (tabName === 'history') renderHistoryPage();
-  if (tabName === 'tryon') syncTryonSourceFromScan();
+  if (tabName === 'tryon') renderTryonMirror();
   if (tabName === 'scan' && state.isSample && $('tab-scan').classList.contains('capture-active') && state.latestReport?.imageUrl === state.currentImageUrl) startNewScan();
   if (tabName === 'face') $('btnUseScan').hidden = !state.currentImageUrl || state.isSample;
 }
@@ -354,7 +354,7 @@ function cameraFailure(request, error) {
     NotAllowedError:'请在浏览器的网站设置中允许浅光使用相机，再点重新连接。',
     NotReadableError:'相机可能正被其他应用使用。请关闭其他取景页面后重试。',
     NotFoundError:'没有检测到可用的摄像头，可从相册选择照片。',
-    unsupported:'这个浏览器无法直接取景。请用 Safari 或 Chrome 打开，或改用系统拍照。'
+    unsupported:cameraTarget === 'tryon' ? '请在 Safari 或 Chrome 中打开相机，或直接上传照片。' : '这个浏览器无法直接取景。请用 Safari 或 Chrome 打开，或改用系统拍照。'
   };
   $('cameraStatus').textContent = messages[error?.name] || '没有收到相机画面，请重新连接或选择照片。';
   $('selfie').showModal();
@@ -412,7 +412,7 @@ function drawCameraFrame() {
 }
 
 async function openCamera(target = 'scan') {
-  if (LAN_CAMERA) {
+  if (LAN_CAMERA && target !== 'tryon') {
     // Use the trusted top-level HTTPS page. Never forward the old URL or any user content.
     const next = new URL(CAMERA_SITE);
     next.searchParams.set('v', CLIENT_APP_VERSION.slice(1).replaceAll('.', ''));
@@ -427,10 +427,13 @@ async function openCamera(target = 'scan') {
   }
   stopCamera();
   cameraTarget = target;
+  // The try-on camera only offers the in-page shutter, which freezes the visible pixels.
+  $('nativeFallback').hidden = $('nativeHint').hidden = target === 'tryon';
+  $('albumFallback').textContent = target === 'tryon' ? '上传照片' : '从相册选择';
   $('cameraAlternatives').hidden = $('useSelfie').hidden = $('retakeSelfie').hidden = true;
   if (!cameraSupported()) return cameraFailure(cameraRequest, {name:'unsupported'});
   const request = cameraRequest;
-  $('selfieTitle').textContent = target === 'face' ? '浅光相机 · 测脸' : '浅光相机 · 测肤';
+  $('selfieTitle').textContent = target === 'tryon' ? '浅光相机 · 试妆' : target === 'face' ? '浅光相机 · 测脸' : '浅光相机 · 测肤';
   $('cameraStatus').textContent = '正在打开前置相机…';
   $('faceGuide').hidden = $('flipLive').hidden = $('btnSnapPhoto').disabled = true;
   $('liveViewport').hidden = $('btnSnapPhoto').hidden = false;
@@ -473,13 +476,16 @@ function snapFromCamera() {
 
 function useSelfie() {
   if (!frozen) return;
-  // Both consumers read the same displayed canvas synchronously before it is cleared.
+  // All consumers read the same displayed canvas synchronously before it is cleared.
   acceptPhoto(cameraTarget, $('cameraFrame'));
   stopCamera();
 }
 
 function acceptPhoto(target, canvas) {
-  if (target === 'face') {
+  if (target === 'tryon') {
+    // Encode the same frozen frame before stopCamera clears it. Do not flip or redraw.
+    setTryonSource(canvas.toDataURL('image/jpeg', 0.94));
+  } else if (target === 'face') {
     resetFacePhoto();
     setFaceCanvas(canvas);
   } else {
@@ -581,7 +587,6 @@ function ingestCanvasAsCurrentImage(canvas, sample = false) {
   const ctx = canvas.getContext('2d');
   const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
   const dataUrl = canvas.toDataURL('image/jpeg', 0.9);
-  if (state.tryon.sourceImageUrl && state.tryon.sourceImageUrl === state.currentImageUrl) setTryonSource(dataUrl);
   state.currentImageData = imageData;
   state.currentImageUrl = dataUrl;
   state.isSample = sample;
@@ -1270,15 +1275,19 @@ function renderTryonMirror() {
   const empty = $('tryonEmpty');
   const sliderUi = $('compareSliderUi');
 
-  const picker = state.tryon.sourceImageUrl === galleries.tryon.src && !state.tryon.resultImageUrl && $('tryonLoading').hidden;
-  $('tryonGallery').hidden = !picker;
-  $('tryonMirror').hidden = $('btnTryonSamples').hidden = picker;
-  $('btnTryonUpload').hidden = false;
-  $('btnTryonUpload').textContent = picker ? '使用自己的照片' : '更换照片';
+  const hasPhoto = Boolean(state.tryon.sourceImageUrl);
+  const canImport = !hasPhoto && state.currentImageUrl && !state.isSample;
+  $('clearPortrait').hidden = !hasPhoto || !$('tryonLoading').hidden;
+  $('btnTryonCamera').disabled = $('btnTryonUpload').disabled = !$('tryonLoading').hidden;
+  $('tryonFromScan').hidden = !canImport;
+  $('photoActions').hidden = !canImport;
   if (!state.tryon.sourceImageUrl) {
     beforeImg.hidden = true;
     afterImg.hidden = true;
     sliderUi.hidden = true;
+    beforeImg.removeAttribute('src');
+    afterImg.removeAttribute('src');
+    $('tryonResultActions').hidden = true;
     empty.hidden = false;
     return;
   }
@@ -1298,14 +1307,6 @@ function renderTryonMirror() {
     afterImg.hidden = true;
     sliderUi.hidden = true;
     $('tryonResultActions').hidden = true;
-  }
-}
-
-function syncTryonSourceFromScan() {
-  if (!state.tryon.sourceImageUrl && state.currentImageUrl && !state.isSample) {
-    setTryonSource(state.currentImageUrl);
-  } else if (!state.tryon.sourceImageUrl) {
-    setTryonSource(galleries.tryon.src);
   }
 }
 
@@ -1380,7 +1381,9 @@ async function runTryonMakeover() {
   if (!state.tryon.sourceImageUrl) {
     msg.hidden = false;
     msg.style.color = '#C13D4D';
-    msg.textContent = '请选择一张正脸照或体验样图。';
+    msg.textContent = '请先拍照或上传自己的正脸照。';
+    showToast(msg.textContent);
+    $('btnTryonCamera').scrollIntoView({block:'center'});
     return;
   }
   if (state.tryon.mode === 'reference' && !state.tryon.referenceImageUrl) {
@@ -1404,7 +1407,6 @@ async function runTryonMakeover() {
   btn.textContent = 'AI 正在为你精细上妆...';
   $('tryonLoading').hidden = false;
   renderTryonMirror();
-  $('btnTryonSamples').hidden = true;
   msg.hidden = true;
   $('makeoverGuideBox').hidden = true;
 
@@ -1658,20 +1660,17 @@ function openTryonComparisonPosterModal() {
 
 // 单张正脸照。换图时让上一张照片的解码和复核结果失效。
 let faceRevision = 0;
-let demoMode = false;
-function showFaceSamples(show) {
-  $('faceGallery').hidden = $('btnFaceSample').hidden = !show;
-  $('ownFace').hidden = $('btnFaceSamples').hidden = show;
+function showFacePreview(visible) {
+  $('faceEmpty').hidden = visible;
+  $('ownFace').hidden = $('clearFace').hidden = $('faceHint').hidden = !visible;
 }
 
 function resetFacePhoto() {
   ++faceRevision;
   Object.assign(state.faceScore, {sourceImageUrl:null, sourceImageData:null, geo:null, rating:null});
-  demoMode = false;
   $('flipFacePhoto').hidden = true;
   $('facePhoto').removeAttribute('src');
-  showFaceSamples(true);
-  $('facePhoto').alt = $('faceCaption').textContent = '正脸示例';
+  showFacePreview(false);
   $('facePicker').hidden = false;
   $('faceMeasureBlock').hidden = $('faceReportContent').hidden = true;
   $('btnFaceAnalyze').hidden = $('faceScoreStatus').hidden = true;
@@ -1683,18 +1682,16 @@ function faceMessage(message) {
   $('faceScoreStatus').hidden = !message;
 }
 
-function setFaceCanvas(canvas, sample = false) {
+function setFaceCanvas(canvas) {
   state.faceScore.sourceImageData = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height);
   state.faceScore.sourceImageUrl = canvas.toDataURL('image/jpeg', 0.92);
-  demoMode = sample;
-  showFaceSamples(false);
+  showFacePreview(true);
   $('facePhoto').src = state.faceScore.sourceImageUrl;
-  $('facePhoto').alt = $('faceCaption').textContent = sample ? '正脸示例' : '照片预览';
   $('btnFaceAnalyze').hidden = false;
-  $('flipFacePhoto').hidden = sample;
+  $('flipFacePhoto').hidden = false;
 }
 
-async function loadFacePhoto(source, sample = false) {
+async function loadFacePhoto(source) {
   if (!source) return;
   resetFacePhoto();
   const revision = faceRevision;
@@ -1707,8 +1704,7 @@ async function loadFacePhoto(source, sample = false) {
     canvas.height = Math.max(1, Math.round(img.height * scale));
     const ctx = canvas.getContext('2d');
     ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-    setFaceCanvas(canvas, sample);
-    if (sample) await runFaceScoreAnalysis();
+    setFaceCanvas(canvas);
   } catch (error) {
     if (revision === faceRevision) faceMessage(error.message);
   }
@@ -1863,11 +1859,11 @@ async function runFaceScoreAnalysis() {
   }
   face.geo = geo;
   $('facePicker').hidden = true;
-  faceMessage(demoMode ? '样图演示 · 换一张照片即可测自己的脸型' : '');
+  faceMessage('');
   drawFaceMeasureCanvas();
-  renderFaceScoreReport(geo, null, demoMode ? '样图演示' : '本机估算');
+  renderFaceScoreReport(geo, null, '本机估算');
   if ($('tab-face').classList.contains('active')) window.scrollTo(0, 0);
-  if (PRIVATE || demoMode || !state.settings.autoAi) return;
+  if (PRIVATE || !state.settings.autoAi) return;
   await fetchServerConfig();
   if (revision !== faceRevision || !state.settings.autoAi || !state.serverConfig.vlm?.configured) return;
   faceMessage('正在复核这张正脸照…');
@@ -1922,7 +1918,7 @@ function openFaceScorePosterModal() {
     ctx.fillStyle = p.muted;
     ctx.font = '400 24px -apple-system, "PingFang SC", sans-serif';
     ctx.textAlign = 'right';
-    ctx.fillText(demoMode ? '样图演示 · 非实测' : '骨相与颜值报告', W - 92, 118);
+    ctx.fillText('骨相与颜值报告', W - 92, 118);
     ctx.textAlign = 'left';
 
     ctx.strokeStyle = p.divider;
@@ -2015,7 +2011,7 @@ function openFaceScorePosterModal() {
     latestPosterFilename = `浅光-骨相颜值-${Number(data.overallScore).toFixed(1)}分.png`;
     $('posterModalTitle').textContent = '小红书 3:4 骨相颜值成绩单海报';
     $('posterPreviewImg').src = latestPosterDataUrl;
-    $('xhsCopyText').textContent = demoMode ? '浅光 · 测脸流程演示，使用内置样图，非本人实测。' : `家人们快看我的三庭五眼骨相报告！测出来颜值 ${Number(data.overallScore).toFixed(1)} 分（妆造潜力居然能冲到 ${Number(data.potentialScore).toFixed(1)} ✨）
+    $('xhsCopyText').textContent = `家人们快看我的三庭五眼骨相报告！测出来颜值 ${Number(data.overallScore).toFixed(1)} 分（妆造潜力居然能冲到 ${Number(data.potentialScore).toFixed(1)} ✨）
 风格基因是「${data.styleArchetype}」· ${data.faceShape}，三庭比例 ${geo.threeCourtRatio.upper}% : ${geo.threeCourtRatio.middle}% : ${geo.threeCourtRatio.lower}%！
 终于知道为什么以前照搬别人的妆总怪怪的，换上推荐的「${getMakeupPreset(rec.makeupId).name} + ${getHairPreset(rec.hairId).name}」真的瞬间对味～
 
@@ -2224,10 +2220,10 @@ function bindEvents() {
   };
   $('useSelfie').onclick = useSelfie;
   $('retakeSelfie').onclick = $('retrySelfie').onclick = () => openCamera(cameraTarget);
-  $('nativeFallback').onclick = () => { stopCamera(); nativePicker(cameraTarget); };
+  $('nativeFallback').onclick = () => { if (cameraTarget === 'tryon') return; stopCamera(); nativePicker(cameraTarget); };
   $('albumFallback').onclick = () => {
     stopCamera();
-    $(cameraTarget === 'face' ? 'faceFileInput' : 'fileInput').click();
+    $(cameraTarget === 'tryon' ? 'tryonFileInput' : cameraTarget === 'face' ? 'faceFileInput' : 'fileInput').click();
   };
   $('nativeChoice').oncancel = $('discardPhoto').onclick = discardNative;
   $('useOriginal').onclick = () => acceptNative('original');
@@ -2303,13 +2299,13 @@ function bindEvents() {
 
   $('btnGoScanFromReport').addEventListener('click', () => switchTab('scan'));
   $('btnGoTryonFromReport').addEventListener('click', () => {
-    if (state.latestReport) setTryonSource(state.latestReport.imageUrl);
+    if (state.latestReport && !state.latestReport.isSample) setTryonSource(state.latestReport.imageUrl);
     switchTab('tryon');
   });
   $('btnNewScan').addEventListener('click', startNewScan);
 
   // GlowUp 试妆间事件绑定
-  $('choosePortrait').onclick = () => $('tryonFileInput').click();
+  $('btnTryonCamera').onclick = () => openCamera('tryon');
   $('resetLook').onclick = () => {
     Object.assign(state.tryon, {makeupId:'seoul_dew',hairId:'keep',colorId:'keep',referenceImageUrl:null});
     ++photoRequest.ref;
@@ -2338,6 +2334,7 @@ function bindEvents() {
       btn.classList.add('active');
       if (state.tryon.mode !== btn.dataset.tryonMode) resetMakeover();
       state.tryon.mode = btn.dataset.tryonMode;
+      $('selectedMakeupText').hidden = state.tryon.mode !== 'preset';
       $('tryonPresetPane').hidden = state.tryon.mode !== 'preset';
       $('tryonRefPane').hidden = state.tryon.mode !== 'reference';
     });
@@ -2358,8 +2355,18 @@ function bindEvents() {
   $('btnFaceCamera').onclick = () => openCamera('face');
   $('btnFaceAlbum').onclick = () => $('faceFileInput').click();
   $('faceFileInput').onchange = e => { loadFacePhoto(e.target.files?.[0]); e.target.value = ''; };
-  $('btnUseScan').onclick = () => loadFacePhoto(state.currentImageUrl, state.isSample);
-  $('btnFaceSample').onclick = () => loadFacePhoto(galleries.face.src, true);
+  $('btnUseScan').onclick = () => {
+    if (state.currentImageUrl && !state.isSample) loadFacePhoto(state.currentImageUrl);
+  };
+  $('faceEmpty').onclick = () => openCamera('face');
+  $('clearFace').onclick = resetFacePhoto;
+  $('tryonFromScan').onclick = () => {
+    if (state.currentImageUrl && !state.isSample) setTryonSource(state.currentImageUrl);
+  };
+  $('clearPortrait').onclick = () => {
+    setTryonSource(null);
+    $('tryonFileInput').value = '';
+  };
   $('btnFaceAnalyze').onclick = runFaceScoreAnalysis;
   $('btnNewFace').onclick = resetFacePhoto;
 
@@ -2650,12 +2657,12 @@ function bindEvents() {
   $('btnForceUpdate')?.addEventListener('click', triggerForceUpdate);
 }
 
-// Each page retains its own selection. Personal photos never become gallery entries.
+// Only the skin page uses AI sample portraits.
 const portraitNames = ['清透裸妆','杏桃日光','冷调短发','蜜棕微光','柔雾蔷薇','复古红茶'];
 const galleries = {};
 const portraitPath = i => './portraits/0' + (i + 1) + '.webp';
 
-function portraitGallery(page, initialIndex, onSelect) {
+function portraitGallery(page, initialIndex) {
   const host = $(page + 'Gallery');
   const frame = host.querySelector('.portrait-frame');
   const track = host.querySelector('.portrait-track');
@@ -2694,7 +2701,6 @@ function portraitGallery(page, initialIndex, onSelect) {
     host.dataset.person = index + 1;
   }
   function select(next, direction = 0) {
-    const changed = next !== index;
     index = next;
     update();
     if (direction && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -2703,7 +2709,6 @@ function portraitGallery(page, initialIndex, onSelect) {
       track.style.transform = 'translateX(' + (-100 - direction * 100) + '%)';
       timer = setTimeout(settle, 225);
     } else settle();
-    if (changed) onSelect?.(portraitPath(index));
   }
   function step(direction) {
     if (timer) settle();
@@ -2743,10 +2748,6 @@ function portraitGallery(page, initialIndex, onSelect) {
 
 function initPortraits() {
   galleries.scan = portraitGallery('scan', 1);
-  galleries.face = portraitGallery('face', 0, () => { ++faceRevision; });
-  galleries.tryon = portraitGallery('tryon', 5, setTryonSource);
-  $('btnTryonSamples').onclick = () => setTryonSource(galleries.tryon.src);
-  $('btnFaceSamples').onclick = resetFacePhoto;
   $('btnScanSamples').onclick = startNewScan;
 }
 

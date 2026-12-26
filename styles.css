@@ -1589,8 +1589,6 @@ code {
   border-radius:var(--mirror-radius);
 }
 .single-face-frame img {display:block;width:100%;height:100%;object-fit:contain}
-#facePicker:has(#btnFaceAnalyze[hidden]) .single-face-frame {border-radius:150px 150px 9px 9px}
-#facePicker:has(#btnFaceAnalyze[hidden]) img {object-fit:cover;object-position:center 33%}
 #faceCaption {position:absolute;bottom:12px;left:12px;padding:5px 12px;border-radius:24px;background:#fffdf2e6;color:#363b31;font-size:12px}
 .face-hint,#faceScoreStatus {text-align:center;margin:15px 0;font-size:14px;color:var(--ink-muted)}
 .face-actions {display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -2224,7 +2222,7 @@ code {
 #tab-scan .primary-actions {display:flex;gap:10px}
 #tab-scan .primary-actions button {flex:1}
 #tab-scan #btnOpenCamera {flex:.68;color:var(--accent-deep);background:var(--accent-soft);box-shadow:none}
-#tab-scan #btnPrimaryAction::before {
+#tab-scan #btnPrimaryAction::before, #btnTryonCamera::before {
   content:"";display:inline-block;width:19px;height:19px;margin-right:8px;vertical-align:-4px;
   background:currentColor;
   mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M3 6.5h4L9 4h6l2 2.5h4a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7.5a1 1 0 0 1 1-1Z'/%3E%3Ccircle cx='12' cy='13' r='4'/%3E%3C/svg%3E") center/contain no-repeat
@@ -2286,18 +2284,28 @@ button.wordmark {font:inherit;background:none;border:0;padding:0;min-height:44px
 #resetLook {font-size:14px;min-height:40px}
 #tab-tryon .tryon-wrap {padding-top:2px}
 #tryonMirror {height:clamp(225px,37dvh,370px);border-radius:16px;scroll-margin-top:80px}
-#tryonMirror:has(#tryonEmpty:not([hidden])) {height:clamp(146px,21dvh,195px);border:0}
+#tryonMirror:has(#tryonEmpty:not([hidden])) {height:clamp(86px,13svh,126px);border:0}
 #tryonEmpty {
   pointer-events:auto;align-items:flex-start;padding:0 5%;gap:5px;color:#343a2e;
-  background:linear-gradient(90deg,#eee9df 0%,#eee9df 34%,#eee9df00 74%),url('./portraits/06.webp') right 33% / 66% auto no-repeat,#eee9df
+  background:linear-gradient(120deg,#f2efe6,#ede3d3);
 }
+#tryonEmpty .compact-art {position:absolute;right:4%;height:95%;max-width:35%;pointer-events:none}
+#tryonEmpty > :not(svg) {position:relative;z-index:1}
+#faceEmpty {
+  display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;
+  gap:6px;min-height:clamp(245px,41svh,390px);border:1px solid #e6dfd1;
+  background:radial-gradient(ellipse at 54% 36%,#fffdf7,#efeade);
+  border-radius:46% 46% 14px 14px / 42% 42% 14px 14px;
+  color:#4c5643;cursor:pointer;padding:28px 10px 32px;margin:0 auto 20px;
+}
+#faceEmpty svg {max-height:18svh;margin-bottom:9px}
+#faceEmpty strong {font:600 21px/1.5 var(--font-serif);letter-spacing:1px;color:#343a2e}
+#faceEmpty span {font:400 14px/1.65 var(--font-sans);color:#706958}
+#faceEmpty:active {background:#ebe5d6}
 #tryonEmpty strong {font:600 clamp(16px,4.55vw,19px)/1.5 var(--font-serif)}
 #tryonEmpty span {font-size:12px;color:#565346}
-#tryonEmpty button {min-height:38px;width:auto;margin-top:10px;padding:8px 21px;background:#384132;color:white;border-radius:24px;font-size:14px}
 #tab-tryon .portrait-row {display:flex;align-items:center;gap:10px;padding:6px 0 10px}
 .portrait-row button {font:500 14px var(--font-sans);color:var(--accent-deep);display:flex;align-items:center;gap:5px;min-height:42px;border:0;background:none;padding:0 3px;cursor:pointer}
-.portrait-row img {width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:center 34%;border:1px solid var(--hairline)}
-.portrait-row #sampleLead,.portrait-row #btnTryonUpload {margin-right:auto;font-size:14px}
 #tryonModeSeg .seg-opt {font-size:14px;min-height:35px}
 #tab-tryon .tryon-label {font-size:16px;font-weight:600}
 #tab-tryon .tryon-label-row {margin-bottom:8px;align-items:center}
@@ -2324,7 +2332,7 @@ button.wordmark {font:inherit;background:none;border:0;padding:0;min-height:44px
   #tab-tryon .look-grid .preset-title,#tab-tryon #makeupPresetGrid .preset-title {letter-spacing:-.5px}
   #tab-tryon .portrait-row {gap:5px}
   #tryonEmpty {padding-left:12px}
-  #tryonEmpty span {max-width:126px}
+  #tryonEmpty span {max-width:165px}
 }
 
 .selfie-sheet {width:min(94vw,430px);max-height:95dvh;padding:14px 18px 18px;border:0;border-radius:22px;color:var(--ink);background:var(--bg);text-align:center;overscroll-behavior:contain}
@@ -2378,8 +2386,6 @@ button.wordmark {font:inherit;background:none;border:0;padding:0;min-height:44px
   background:var(--accent-soft);touch-action:pan-y pinch-zoom;
   -webkit-user-select:none;user-select:none;cursor:grab
 }
-#faceGallery .portrait-frame {max-width:clamp(204px,calc((100svh - 453px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * .8),390px);border-radius:36% 36% 8px 8px / 29% 29% 8px 8px}
-#tryonGallery .portrait-frame {border-radius:15px;max-width:clamp(212px,43svh,360px)}
 .portrait-track {display:flex;width:100%;height:100%;transform:translateX(-100%)}
 .portrait-track img {width:100%;height:100%;flex:none;display:block;object-fit:cover;pointer-events:none;-webkit-user-drag:none;background:url('./portraits/strip.webp') var(--pos) center / 600% 100% no-repeat}
 .portrait-number {position:absolute;right:12px;bottom:12px;pointer-events:none;font:14px Georgia,serif;letter-spacing:1px;color:white;background:#31281fa1;border-radius:24px;padding:5px 11px}
@@ -2395,15 +2401,47 @@ button.wordmark {font:inherit;background:none;border:0;padding:0;min-height:44px
 .portrait-choices [aria-pressed=true] {border-color:var(--accent-deep)}
 .portrait-choices [aria-pressed=false] {opacity:.8}
 #tab-tryon .portrait-row {justify-content:space-between;padding:0 0 9px}
-#tab-tryon #btnTryonUpload {margin:0 auto 0 0}
-#tryonGallery:not([hidden]) ~ .portrait-row #btnTryonUpload {margin:auto}
-#tryonGallery:has(+ #tryonMirror #tryonLoading:not([hidden])) {pointer-events:none}
+#tryonFromScan {margin:auto}
 #tryonMirror:has(#compareSliderUi:not([hidden])) {height:auto;aspect-ratio:4/5;max-width:400px;margin:auto}
 #facePicker .face-hint {margin:7px auto 12px}
-#faceGallery:not([hidden]) ~ .face-hint {display:none}
 @media(max-height:740px){
   .portrait-frame {max-width:clamp(204px,calc((100svh - 375px)*.8),300px)}
   .portrait-choices {max-width:302px}
   .portrait-caption {margin:0}
   #tab-scan .hero-copy {padding:3px 0 7px}
+}
+
+/* Keep the three styling choices together above the notes and invitation. */
+#tab-tryon .tryon-actions {display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 15px}
+#tab-tryon .tryon-actions button {display:flex;align-items:center;justify-content:center;min-height:46px;padding:10px;font:600 16px var(--font-sans)}
+#tab-tryon #btnTryonUpload {border:1px solid var(--mirror-border);box-shadow:none;background:transparent;color:var(--ink);gap:7px}
+#tryonMirror {height:clamp(155px,25svh,265px)}
+#tryonMirror #clearPortrait {position:absolute;right:9px;top:9px;z-index:6;font-size:13px;min-height:36px;border-radius:30px;background:#24251fbb;color:#fff;padding:6px 12px}
+#tab-tryon #photoActions {margin-top:-14px;padding:0 0 4px}
+#tab-tryon .tryon-label {font:600 19px/1.4 var(--font-serif);letter-spacing:.05em}
+#tab-tryon .tryon-label-row .muted {font-size:13px;color:var(--accent-deep)}
+#tab-tryon #makeupHeading {justify-content:flex-start;gap:10px}
+#tryonModeSeg {margin-left:auto;padding:3px;border-radius:20px}
+#tryonModeSeg .seg-opt {min-height:32px;min-width:58px;font-size:13px;padding:5px 9px;border-radius:20px}
+#tryonModeSeg .seg-opt.active {background:var(--accent-deep);color:#fff}
+#tab-tryon #makeupPresetGrid .preset-swatch,#tab-tryon #colorPresetGrid .preset-swatch {width:clamp(29px,9vw,37px);height:clamp(29px,9vw,37px)}
+#tab-tryon .look-grid .preset-title,#tab-tryon #makeupPresetGrid .preset-title {font-size:clamp(12px,3.38vw,14px)}
+#tab-tryon .look-grid button,#tab-tryon #makeupPresetGrid .preset-tile {gap:6px}
+#tab-tryon .look-section {padding-top:10px;margin-top:10px}
+#tab-tryon .tryon-label-row {margin-bottom:6px}
+#tab-tryon #tryonBeforeImg,#tab-tryon #tryonAfterImg {transform:none}
+@media(max-height:760px){
+  #tab-tryon .page-head {padding-block:3px}
+  #tab-tryon .tryon-actions {margin:9px 0 10px}
+  #tab-tryon .tryon-actions button {min-height:44px}
+  #tab-tryon .look-section {padding-top:6px;margin-top:6px}
+  #tab-tryon .tryon-label-row {margin-bottom:4px}
+  #tab-tryon .look-grid button,#tab-tryon #makeupPresetGrid .preset-tile {gap:4px}
+  #tab-tryon .tryon-label {font-size:17px}
+  #tab-tryon #hairPresetGrid svg {width:34px}
+  #tryonMirror {height:clamp(120px,21svh,160px)}
+}
+@media(max-width:350px){
+  #tab-tryon #makeupHeading {gap:6px}
+  #tryonModeSeg .seg-opt {min-width:46px;padding-inline:5px}
 }

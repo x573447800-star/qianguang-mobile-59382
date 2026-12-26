@@ -21,7 +21,7 @@ export function hairLabel(look) {
 function hairIcon(id) {
   const path = CUTS[id][1];
   return '<svg viewBox="0 0 44 44" aria-hidden="true">' + (path
-    ? '<path fill="#f4d7bf" d="M18 25h8v7l6 4q-10 5-20 0l6-4Z"/><ellipse cx="22" cy="19" rx="10" ry="11.5" fill="#f8dfcb"/><path fill="var(--hair-ink)" d="'+path+'"/><path d="M17 21q1 1 3 0m4 0q2 1 3 0m-7 5q2 1 4 0" fill="none" stroke="#935f4a" stroke-width=".9"/>'
+    ? '<path fill="var(--hair-ink)" d="'+path+'"/>'
     : '<g stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round"><circle cx="22" cy="22" r="13"/><path d="M13 31 31 13"/></g>') + '</svg>';
 }
 const shortMakeup = ['清透','水光','蜜桃','暖棕','冷粉','红唇'];
