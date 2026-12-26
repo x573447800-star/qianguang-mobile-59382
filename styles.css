@@ -2289,7 +2289,7 @@ button.wordmark {font:inherit;background:none;border:0;padding:0;min-height:44px
 #tryonMirror:has(#tryonEmpty:not([hidden])) {height:clamp(146px,21dvh,195px);border:0}
 #tryonEmpty {
   pointer-events:auto;align-items:flex-start;padding:0 5%;gap:5px;color:#343a2e;
-  background:linear-gradient(90deg,#eee9df 0%,#eee9df 34%,#eee9df00 74%),url('./themes/sage.jpg') right 33% / 66% auto no-repeat,#eee9df
+  background:linear-gradient(90deg,#eee9df 0%,#eee9df 34%,#eee9df00 74%),url('./portraits/06.webp') right 33% / 66% auto no-repeat,#eee9df
 }
 #tryonEmpty strong {font:600 clamp(16px,4.55vw,19px)/1.5 var(--font-serif)}
 #tryonEmpty span {font-size:12px;color:#565346}
@@ -2363,3 +2363,47 @@ button.wordmark {font:inherit;background:none;border:0;padding:0;min-height:44px
 .cloud-consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.65;color:var(--ink-muted);cursor:pointer}
 .cloud-consent input{flex:0 0 20px;width:20px;height:20px;accent-color:var(--ink);margin:2px 0}
 #btnGenMakeoverGuide[hidden]{display:none!important}
+
+/* AI sample picker */
+#tab-scan .hero-editorial {display:block;padding:4px 0 0;min-height:0;overflow:visible}
+#tab-scan .hero-editorial::after {display:none}
+#tab-scan .hero-copy {max-width:none;text-align:center;padding:7px 0 12px}
+#tab-scan .hero-copy p {margin:auto}
+#tab-scan.capture-active #scanGallery {display:none}
+.portrait-gallery {width:100%;margin:0 auto;max-width:416px}
+.portrait-frame {
+  position:relative;isolation:isolate;overflow:hidden;margin:auto;
+  width:100%;max-width:clamp(208px,calc((100svh - 426px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * .82),410px);
+  aspect-ratio:4/5;border-radius:45% 45% 8px 8px / 36% 36% 8px 8px;
+  background:var(--accent-soft);touch-action:pan-y pinch-zoom;
+  -webkit-user-select:none;user-select:none;cursor:grab
+}
+#faceGallery .portrait-frame {max-width:clamp(204px,calc((100svh - 453px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * .8),390px);border-radius:36% 36% 8px 8px / 29% 29% 8px 8px}
+#tryonGallery .portrait-frame {border-radius:15px;max-width:clamp(212px,43svh,360px)}
+.portrait-track {display:flex;width:100%;height:100%;transform:translateX(-100%)}
+.portrait-track img {width:100%;height:100%;flex:none;display:block;object-fit:cover;pointer-events:none;-webkit-user-drag:none;background:url('./portraits/strip.webp') var(--pos) center / 600% 100% no-repeat}
+.portrait-number {position:absolute;right:12px;bottom:12px;pointer-events:none;font:14px Georgia,serif;letter-spacing:1px;color:white;background:#31281fa1;border-radius:24px;padding:5px 11px}
+.portrait-caption {display:flex;align-items:center;justify-content:space-between;text-align:center;font-size:13px;line-height:1.5;color:var(--ink-muted);gap:4px;margin:4px 0}
+.portrait-title {font:500 16px var(--font-serif);color:var(--ink);margin-right:10px;letter-spacing:1px}
+.portrait-caption button,.portrait-choices button {appearance:none;background:none;border:0;display:grid;place-items:center;cursor:pointer;padding:0;color:var(--ink)}
+.portrait-caption button {width:44px;height:42px}
+.portrait-caption button::before {content:'';width:10px;height:10px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(-45deg)}
+.portrait-caption .portrait-prev::before {transform:rotate(135deg)}
+.portrait-choices {display:flex;align-items:center;justify-content:space-between;gap:4px;margin:0 auto 9px;max-width:370px}
+.portrait-choices button {width:16%;max-width:56px;aspect-ratio:1;border-radius:50%;padding:3px;border:1.5px solid transparent}
+.portrait-choices button::before {content:'';display:block;width:100%;aspect-ratio:1;border-radius:50%;background:url('./portraits/strip.webp') var(--pos) 35% / 600% auto no-repeat}
+.portrait-choices [aria-pressed=true] {border-color:var(--accent-deep)}
+.portrait-choices [aria-pressed=false] {opacity:.8}
+#tab-tryon .portrait-row {justify-content:space-between;padding:0 0 9px}
+#tab-tryon #btnTryonUpload {margin:0 auto 0 0}
+#tryonGallery:not([hidden]) ~ .portrait-row #btnTryonUpload {margin:auto}
+#tryonGallery:has(+ #tryonMirror #tryonLoading:not([hidden])) {pointer-events:none}
+#tryonMirror:has(#compareSliderUi:not([hidden])) {height:auto;aspect-ratio:4/5;max-width:400px;margin:auto}
+#facePicker .face-hint {margin:7px auto 12px}
+#faceGallery:not([hidden]) ~ .face-hint {display:none}
+@media(max-height:740px){
+  .portrait-frame {max-width:clamp(204px,calc((100svh - 375px)*.8),300px)}
+  .portrait-choices {max-width:302px}
+  .portrait-caption {margin:0}
+  #tab-scan .hero-copy {padding:3px 0 7px}
+}

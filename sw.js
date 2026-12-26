@@ -1,19 +1,20 @@
-const CACHE_NAME = 'qianguang-v3.9.4';
+const CACHE_NAME = 'qianguang-v3.9.5';
 const ASSETS = [
   './',
   './index.html',
-  './studio.js?v=394',
-  './styles.css?v=394',
-  './app.js?v=394',
-  './themes.js?v=394',
-  './themes/ivory.jpg',
+  './studio.js?v=395',
+  './styles.css?v=395',
+  './app.js?v=395',
+  './themes.js?v=395',
+  './portraits/02.webp',
+  './portraits/strip.webp',
   './themes/jewel/jewel-skin.png',
   './themes/jewel/jewel-face.png',
   './themes/jewel/jewel-makeup.png',
   './themes/jewel/jewel-diary.png',
   './themes/jewel/jewel-settings.png',
-  './manifest.json?v=394',
-  './icon.svg?v=394',
+  './manifest.json?v=395',
+  './icon.svg?v=395',
   './qianguang-mark.svg',
   './qianguang-32.png',
   './qianguang-180.png',
@@ -50,7 +51,11 @@ self.addEventListener('fetch', (event) => {
       if (hit) return hit;
     }
     try {
-      return await fetch(event.request);
+      const response = await fetch(event.request);
+      if (response.ok && url.pathname.startsWith(new URL('./portraits/', self.registration.scope).pathname) && !url.search) {
+        await cache.put(event.request, response.clone()).catch(() => {});
+      }
+      return response;
     } catch {
       const cache = await caches.open(CACHE_NAME);
       const cached = await cache.match(event.request, { ignoreSearch: true });

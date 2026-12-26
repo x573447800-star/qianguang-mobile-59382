@@ -6,20 +6,20 @@
   <meta name="theme-color" content="#FAF8F5" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>浅光 · 测肤、骨相打分与 AI 试妆</title>
-  <link rel="manifest" href="./manifest.json?v=394" />
+  <link rel="manifest" href="./manifest.json?v=395" />
   <meta name="apple-mobile-web-app-title" content="浅光" />
   <link rel="icon" type="image/png" sizes="32x32" href="./qianguang-32.png" />
-  <link rel="icon" type="image/svg+xml" href="./icon.svg?v=394" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg?v=395" />
   <link rel="apple-touch-icon" sizes="180x180" href="./qianguang-180.png" />
-  <link rel="modulepreload" href="./app.js?v=394" />
+  <link rel="modulepreload" href="./app.js?v=395" />
   <link rel="modulepreload" href="./core/skin-cv-engine.js" />
   <link rel="modulepreload" href="./core/quality-gate.js" />
   <link rel="modulepreload" href="./core/face-score-engine.js" />
   <link rel="modulepreload" href="./core/baumann-routine-engine.js" />
   <link rel="modulepreload" href="./core/makeover-presets.js" />
-  <link rel="modulepreload" href="./studio.js?v=394" />
-  <link rel="modulepreload" href="./themes.js?v=394" />
-  <link rel="stylesheet" href="./styles.css?v=394" />
+  <link rel="modulepreload" href="./studio.js?v=395" />
+  <link rel="modulepreload" href="./themes.js?v=395" />
+  <link rel="stylesheet" href="./styles.css?v=395" />
 </head>
 <body>
   <div class="atelier-shell">
@@ -66,7 +66,18 @@
       <section id="tab-scan" class="tab-panel active">
         <!-- 全宽流血至 y=0 的韩系清透水光主视觉 -->
         <div class="hero-editorial">
-          <img class="hero-art" id="heroArtImg" fetchpriority="high" src="./themes/ivory.jpg" alt="素白画报示意人像" />
+          <div class="portrait-gallery" id="scanGallery" role="group" aria-label="测肤人像样图">
+            <div class="portrait-frame" tabindex="0" aria-label="左右滑动切换人物" role="group" aria-roledescription="轮播图">
+              <div class="portrait-track"><img draggable="false" alt="" loading="lazy" /><img draggable="false" alt="AI 人像样图" fetchpriority="high" src="./portraits/02.webp" /><img draggable="false" alt="" loading="lazy" /></div>
+              <span class="portrait-number">02 / 06</span>
+            </div>
+            <div class="portrait-caption">
+              <button type="button" class="portrait-prev" aria-label="上一位"></button>
+              <span><span class="portrait-title" aria-live="polite"></span>左右滑动切换</span>
+              <button type="button" class="portrait-next" aria-label="下一位"></button>
+            </div>
+            <div class="portrait-choices"></div>
+          </div>
           <div class="hero-copy">
             <h1 id="heroTitle">素颜，自有光</h1>
             <p id="heroSub">一张照片，读懂你的肌肤。</p>
@@ -89,6 +100,7 @@
 
           <div class="secondary-links">
             <button type="button" class="link-action" id="localScanShot" hidden>系统拍照</button>
+            <button type="button" class="link-action" id="btnScanSamples" hidden>返回样图</button>
             <button type="button" class="link-action" id="btnSampleReport">看样图报告 <span aria-hidden="true">›</span></button>
             <button type="button" class="link-action" id="btnViewLastReport" hidden>
               <span>上次报告</span>
@@ -104,8 +116,8 @@
           <details class="scan-extras clean-details"><summary>更多样图与拍摄提示</summary><div class="sample-strip">
             <span class="sample-title">正脸朝向自然光，关闭美颜和滤镜。</span>
             <div class="sample-links">
-              <button type="button" class="sample-link" data-sample="oilyRed">油敏泛红肌</button>
-              <button type="button" class="sample-link" data-sample="balanced">清透中性肌</button>
+              <button type="button" class="sample-link" data-sample="oilyRed">蜜棕微光</button>
+              <button type="button" class="sample-link" data-sample="balanced">清透裸妆</button>
               <button type="button" class="sample-link" data-sample="darkBlur">暗光示例</button>
             </div>
           </div>
@@ -311,8 +323,20 @@
 
         <div class="tryon-wrap">
           <div id="facePicker">
-            <div class="single-face-frame">
-              <img id="facePhoto" src="./samples/sample-balanced.jpg" loading="lazy" alt="正脸示例" />
+            <div class="portrait-gallery" id="faceGallery" role="group" aria-label="测脸人像样图">
+            <div class="portrait-frame" tabindex="0" aria-label="左右滑动切换人物" role="group" aria-roledescription="轮播图">
+              <div class="portrait-track"><img draggable="false" alt="" loading="lazy" /><img draggable="false" alt="AI 人像样图" loading="lazy" src="./portraits/01.webp" /><img draggable="false" alt="" loading="lazy" /></div>
+              <span class="portrait-number">01 / 06</span>
+            </div>
+            <div class="portrait-caption">
+              <button type="button" class="portrait-prev" aria-label="上一位"></button>
+              <span><span class="portrait-title" aria-live="polite"></span>左右滑动切换</span>
+              <button type="button" class="portrait-next" aria-label="下一位"></button>
+            </div>
+            <div class="portrait-choices"></div>
+          </div>
+            <div class="single-face-frame" id="ownFace" hidden>
+              <img id="facePhoto" alt="照片预览" />
               <span id="faceCaption">正脸示例</span>
               <button type="button" id="flipFacePhoto" hidden>左右翻转</button>
             </div>
@@ -325,6 +349,7 @@
             <div class="face-links">
               <button type="button" class="link-action" id="localFaceShot" hidden>系统拍照</button>
               <button type="button" class="link-action" id="btnUseScan" hidden>用测肤照片</button>
+              <button type="button" class="link-action" id="btnFaceSamples" hidden>返回样图</button>
               <button type="button" class="link-action" id="btnFaceSample">看样图报告</button>
             </div>
             <input id="faceCameraInput" type="file" accept="image/*" capture="user" hidden />
@@ -414,7 +439,19 @@
 
         <div class="tryon-wrap">
           <!-- Before / After 交互式对比梳妆镜 -->
-          <div class="compare-mirror" id="tryonMirror">
+          <div class="portrait-gallery" id="tryonGallery" role="group" aria-label="试妆人像样图">
+            <div class="portrait-frame" tabindex="0" aria-label="左右滑动切换人物" role="group" aria-roledescription="轮播图">
+              <div class="portrait-track"><img draggable="false" alt="" loading="lazy" /><img draggable="false" alt="AI 人像样图" loading="lazy" src="./portraits/06.webp" /><img draggable="false" alt="" loading="lazy" /></div>
+              <span class="portrait-number">06 / 06</span>
+            </div>
+            <div class="portrait-caption">
+              <button type="button" class="portrait-prev" aria-label="上一位"></button>
+              <span><span class="portrait-title" aria-live="polite"></span>左右滑动切换</span>
+              <button type="button" class="portrait-next" aria-label="下一位"></button>
+            </div>
+            <div class="portrait-choices"></div>
+          </div>
+          <div class="compare-mirror" id="tryonMirror" hidden>
             <img id="tryonAfterImg" class="compare-img after-img" alt="AI 试妆后效果" hidden />
             <img id="tryonBeforeImg" class="compare-img before-img" alt="原相机素颜照" hidden />
             <div class="compare-empty" id="tryonEmpty">
@@ -451,9 +488,7 @@
           <div class="portrait-row">
             <button type="button" class="link-action" id="btnTryonUpload" hidden>更换照片</button>
             <input type="file" id="tryonFileInput" accept="image/*" hidden />
-            <span class="muted" id="sampleLead">体验样图</span>
-            <button type="button" data-tryon-sample="balanced"><img src="./samples/sample-balanced.jpg" alt="" loading="lazy" />清透</button>
-            <button type="button" data-tryon-sample="oilyRed"><img src="./samples/sample-oily-red.jpg" alt="" loading="lazy" />自然</button>
+            <button type="button" class="link-action" id="btnTryonSamples" hidden>返回人像样图</button>
           </div>
           <!-- 模式切换：爆款预设 vs 上传参考图扒妆 -->
           <div class="seg-track" id="tryonModeSeg" style="margin-bottom:16px">
@@ -648,7 +683,7 @@
 
       <!-- 页面底部版本号与一键更新版本条 -->
       <footer class="atelier-footer">
-        <span class="footer-ver" id="appVersionText">浅光 · 当前版本 v3.9.4</span>
+        <span class="footer-ver" id="appVersionText">浅光 · 当前版本 v3.9.5</span>
         <button type="button" class="link-action footer-update-btn" id="btnForceUpdate">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M20 12a8 8 0 1 1-2.34-5.66L20 8.5"/>
@@ -728,6 +763,6 @@
   <canvas id="workCanvas" hidden></canvas>
   <canvas id="posterCanvas" hidden></canvas>
 
-  <script type="module" src="./app.js?v=394"></script>
+  <script type="module" src="./app.js?v=395"></script>
 </body>
 </html>

@@ -11,15 +11,15 @@ import {
   HAIR_PRESETS,
   MAKEUP_PRESETS
 } from './core/makeover-presets.js';
-import { COLORS, hairLabel, renderStudio } from './studio.js?v=394';
+import { COLORS, hairLabel, renderStudio } from './studio.js?v=395';
 import { analyzeFaceGeometry, FACE_SUBSCORE_META } from './core/face-score-engine.js';
-import { DESIGN_THEMES, getThemeById } from './themes.js?v=394';
+import { DESIGN_THEMES, getThemeById } from './themes.js?v=395';
 
 const PRIVATE = document.documentElement.hasAttribute('data-private-camera');
 const TRYON_ENDPOINT = 'https://qianguang-pocket-59382.melodicswan2.chatgpt.site/api/tryon-makeover';
 const STORAGE_KEY = 'skinlab_history_v1';
 const SETTINGS_KEY = 'skinlab_settings_v2';
-const CLIENT_APP_VERSION = 'v3.9.4';
+const CLIENT_APP_VERSION = 'v3.9.5';
 const LAN_CAMERA = !PRIVATE && !window.isSecureContext;
 const CAMERA_SITE = 'https://qianguang-mirror-3726.melodicswan2.chatgpt.site/';
 const DEFAULT_THEME_ID = 'ivory';
@@ -113,7 +113,7 @@ function applyDesignTheme(themeId) {
   if ($('wordmarkCn')) $('wordmarkCn').textContent = theme.wordmarkCn;
   if ($('heroTitle')) $('heroTitle').textContent = theme.heroTitle;
   if ($('heroSub')) $('heroSub').textContent = theme.heroSub;
-  if ($('heroArtImg')) $('heroArtImg').src = theme.heroImage;
+
 
   if (state.latestReport) {
     renderRadarSvg(state.latestReport.cv.dimensions);
@@ -218,6 +218,7 @@ function switchTab(tabName) {
   window.scrollTo({ top: 0, behavior: 'instant' });
   if (tabName === 'history') renderHistoryPage();
   if (tabName === 'tryon') syncTryonSourceFromScan();
+  if (tabName === 'scan' && state.isSample && $('tab-scan').classList.contains('capture-active') && state.latestReport?.imageUrl === state.currentImageUrl) startNewScan();
   if (tabName === 'face') $('btnUseScan').hidden = !state.currentImageUrl || state.isSample;
 }
 
@@ -292,7 +293,8 @@ function updateCapturePresentation() {
   $('btnOpenCamera').hidden = Boolean(state.currentImageData || state.cameraStream);
   $('flipPhoto').hidden = !state.currentImageData || Boolean(state.cameraStream);
   $('btnRestartCamera').hidden = !state.currentImageData || !!state.cameraStream;
-  $('btnSampleReport').hidden = Boolean(state.currentImageData || state.cameraStream || state.latestReport);
+  $('btnSampleReport').hidden = Boolean(state.currentImageData || state.cameraStream);
+  $('btnScanSamples').hidden = !state.currentImageData || Boolean(state.cameraStream);
   $('btnViewLastReport').hidden = !state.latestReport || Boolean(state.cameraStream);
   const theme = getCurrentTheme();
   $('heroTitle').textContent = state.cameraStream ? '正脸对准镜头' : state.currentImageData ? (state.isSample ? '样图体验' : '确认测肤照片') : theme.heroTitle;
@@ -615,7 +617,7 @@ function generateSyntheticSample(kind) {
     return;
   }
 
-  const sampleUrl = kind === 'oilyRed' ? './samples/sample-oily-red.jpg' : './samples/sample-balanced.jpg';
+  const sampleUrl = portraitPath(kind === 'oilyRed' ? 3 : 0);
   loadUploadedFile(sampleUrl, true);
 }
 
@@ -1268,8 +1270,11 @@ function renderTryonMirror() {
   const empty = $('tryonEmpty');
   const sliderUi = $('compareSliderUi');
 
-  $('btnTryonUpload').hidden = !state.tryon.sourceImageUrl;
-  $('sampleLead').hidden = !!state.tryon.sourceImageUrl;
+  const picker = state.tryon.sourceImageUrl === galleries.tryon.src && !state.tryon.resultImageUrl && $('tryonLoading').hidden;
+  $('tryonGallery').hidden = !picker;
+  $('tryonMirror').hidden = $('btnTryonSamples').hidden = picker;
+  $('btnTryonUpload').hidden = false;
+  $('btnTryonUpload').textContent = picker ? '使用自己的照片' : '更换照片';
   if (!state.tryon.sourceImageUrl) {
     beforeImg.hidden = true;
     afterImg.hidden = true;
@@ -1297,8 +1302,10 @@ function renderTryonMirror() {
 }
 
 function syncTryonSourceFromScan() {
-  if (!state.tryon.sourceImageUrl && state.currentImageUrl) {
+  if (!state.tryon.sourceImageUrl && state.currentImageUrl && !state.isSample) {
     setTryonSource(state.currentImageUrl);
+  } else if (!state.tryon.sourceImageUrl) {
+    setTryonSource(galleries.tryon.src);
   }
 }
 
@@ -1338,9 +1345,6 @@ function setTryonSource(url) {
   resetMakeover();
 }
 
-function loadTryonSample(kind) {
-  loadTryonFile(kind === 'oilyRed' ? './samples/sample-oily-red.jpg' : './samples/sample-balanced.jpg', 'source');
-}
 
 async function loadTryonFile(file, target) {
   if (!file) return;
@@ -1399,6 +1403,8 @@ async function runTryonMakeover() {
   btn.disabled = true;
   btn.textContent = 'AI 正在为你精细上妆...';
   $('tryonLoading').hidden = false;
+  renderTryonMirror();
+  $('btnTryonSamples').hidden = true;
   msg.hidden = true;
   $('makeoverGuideBox').hidden = true;
 
@@ -1458,6 +1464,7 @@ async function runTryonMakeover() {
     msg.textContent = '云端连接中断或超时，请检查网络。为避免重复消耗额度，未自动重试。';
   } finally {
     $('tryonLoading').hidden = true;
+    renderTryonMirror();
     btn.disabled = false;
     btn.textContent = state.tryon.resultImageUrl ? '再换一套风格试妆' : '生成试妆效果';
     if (revision === tryonRevision && !msg.hidden) {
@@ -1652,14 +1659,18 @@ function openTryonComparisonPosterModal() {
 // 单张正脸照。换图时让上一张照片的解码和复核结果失效。
 let faceRevision = 0;
 let demoMode = false;
-const faceSample = './samples/sample-balanced.jpg';
+function showFaceSamples(show) {
+  $('faceGallery').hidden = $('btnFaceSample').hidden = !show;
+  $('ownFace').hidden = $('btnFaceSamples').hidden = show;
+}
 
 function resetFacePhoto() {
   ++faceRevision;
   Object.assign(state.faceScore, {sourceImageUrl:null, sourceImageData:null, geo:null, rating:null});
   demoMode = false;
   $('flipFacePhoto').hidden = true;
-  $('facePhoto').src = faceSample;
+  $('facePhoto').removeAttribute('src');
+  showFaceSamples(true);
   $('facePhoto').alt = $('faceCaption').textContent = '正脸示例';
   $('facePicker').hidden = false;
   $('faceMeasureBlock').hidden = $('faceReportContent').hidden = true;
@@ -1676,6 +1687,7 @@ function setFaceCanvas(canvas, sample = false) {
   state.faceScore.sourceImageData = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height);
   state.faceScore.sourceImageUrl = canvas.toDataURL('image/jpeg', 0.92);
   demoMode = sample;
+  showFaceSamples(false);
   $('facePhoto').src = state.faceScore.sourceImageUrl;
   $('facePhoto').alt = $('faceCaption').textContent = sample ? '正脸示例' : '照片预览';
   $('btnFaceAnalyze').hidden = false;
@@ -2196,7 +2208,7 @@ function bindEvents() {
     }
   });
 
-  $('btnSampleReport').onclick = () => loadUploadedFile('./samples/sample-balanced.jpg', true, true);
+  $('btnSampleReport').onclick = () => loadUploadedFile(galleries.scan.src, true, true);
   $('btnReportScan').onclick = startNewScan;
   $('btnRestartCamera').onclick = () => openCamera();
   $('btnReupload').addEventListener('click', () => $('fileInput').click());
@@ -2313,9 +2325,7 @@ function bindEvents() {
   };
   $('btnTryonUpload').addEventListener('click', () => $('tryonFileInput').click());
   $('tryonFileInput').addEventListener('change', (e) => { loadTryonFile(e.target.files?.[0], 'source'); e.target.value = ''; });
-  document.querySelectorAll('[data-tryon-sample]').forEach((btn) => {
-    btn.addEventListener('click', () => loadTryonSample(btn.dataset.tryonSample));
-  });
+
 
   $('refUploadBox').onkeydown = e => {
     if (e.key==='Enter' || e.key===' ') { e.preventDefault(); $('refFileInput').click(); }
@@ -2349,7 +2359,7 @@ function bindEvents() {
   $('btnFaceAlbum').onclick = () => $('faceFileInput').click();
   $('faceFileInput').onchange = e => { loadFacePhoto(e.target.files?.[0]); e.target.value = ''; };
   $('btnUseScan').onclick = () => loadFacePhoto(state.currentImageUrl, state.isSample);
-  $('btnFaceSample').onclick = () => loadFacePhoto(faceSample, true);
+  $('btnFaceSample').onclick = () => loadFacePhoto(galleries.face.src, true);
   $('btnFaceAnalyze').onclick = runFaceScoreAnalysis;
   $('btnNewFace').onclick = resetFacePhoto;
 
@@ -2640,7 +2650,109 @@ function bindEvents() {
   $('btnForceUpdate')?.addEventListener('click', triggerForceUpdate);
 }
 
+// Each page retains its own selection. Personal photos never become gallery entries.
+const portraitNames = ['清透裸妆','杏桃日光','冷调短发','蜜棕微光','柔雾蔷薇','复古红茶'];
+const galleries = {};
+const portraitPath = i => './portraits/0' + (i + 1) + '.webp';
+
+function portraitGallery(page, initialIndex, onSelect) {
+  const host = $(page + 'Gallery');
+  const frame = host.querySelector('.portrait-frame');
+  const track = host.querySelector('.portrait-track');
+  const count = portraitNames.length;
+  const wrap = i => (i + count) % count;
+  let index = initialIndex;
+  let drag, timer;
+  const thumbs = host.querySelector('.portrait-choices');
+  const choices = portraitNames.map((name, i) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('aria-label', '0' + (i + 1) + ' ' + name);
+    button.style.setProperty('--pos', (i * 100 / (count - 1)) + '%');
+    button.onclick = () => select(i);
+    thumbs.append(button);
+    return button;
+  });
+  const cards = [...track.children];
+  function settle() {
+    clearTimeout(timer);
+    timer = drag = null;
+    track.style.transition = 'none';
+    track.style.transform = 'translateX(-100%)';
+    cards.forEach((img, slot) => {
+      const i = wrap(index + slot - 1);
+      const src = portraitPath(i);
+      img.alt = slot === 1 ? 'AI 样图 · ' + portraitNames[i] : '';
+      img.style.setProperty('--pos', (i * 100 / (count - 1)) + '%');
+      if (img.getAttribute('src') !== src) img.src = src;
+    });
+  }
+  function update() {
+    choices.forEach((b,i) => b.setAttribute('aria-pressed', String(index === i)));
+    host.querySelector('.portrait-number').textContent = '0' + (index + 1) + ' / 06';
+    host.querySelector('.portrait-title').textContent = portraitNames[index];
+    host.dataset.person = index + 1;
+  }
+  function select(next, direction = 0) {
+    const changed = next !== index;
+    index = next;
+    update();
+    if (direction && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      track.getBoundingClientRect();
+      track.style.transition = 'transform 210ms ease-out';
+      track.style.transform = 'translateX(' + (-100 - direction * 100) + '%)';
+      timer = setTimeout(settle, 225);
+    } else settle();
+    if (changed) onSelect?.(portraitPath(index));
+  }
+  function step(direction) {
+    if (timer) settle();
+    select(wrap(index + direction), direction);
+  }
+  host.querySelector('.portrait-prev').onclick = () => step(-1);
+  host.querySelector('.portrait-next').onclick = () => step(1);
+  frame.onkeydown = e => {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      step(e.key === 'ArrowLeft' ? -1 : 1);
+    }
+  };
+  frame.onpointerdown = e => {
+    if (!e.isPrimary || e.button !== 0) return;
+    if (timer) settle();
+    frame.setPointerCapture(e.pointerId);
+    drag = { x:e.clientX, y:e.clientY, id:e.pointerId, width:frame.clientWidth };
+  };
+  frame.onpointermove = e => {
+    if (drag?.id !== e.pointerId) return;
+    const percent = Math.max(-100,Math.min(100,(e.clientX - drag.x) * 100 / drag.width));
+    track.style.transform = 'translateX(' + (-100 + percent) + '%)';
+  };
+  frame.onpointerup = e => {
+    if (drag?.id !== e.pointerId) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    drag = null;
+    step(Math.abs(dx) > Math.max(30, Math.abs(dy)) ? -Math.sign(dx) : 0);
+  };
+  frame.onpointercancel = settle;
+  frame.onlostpointercapture = () => { if (drag) settle(); };
+  update();
+  settle();
+  return { get src() { return portraitPath(index); } };
+}
+
+function initPortraits() {
+  galleries.scan = portraitGallery('scan', 1);
+  galleries.face = portraitGallery('face', 0, () => { ++faceRevision; });
+  galleries.tryon = portraitGallery('tryon', 5, setTryonSource);
+  $('btnTryonSamples').onclick = () => setTryonSource(galleries.tryon.src);
+  $('btnFaceSamples').onclick = resetFacePhoto;
+  $('btnScanSamples').onclick = startNewScan;
+}
+
+
 function init() {
+  initPortraits();
   initDesignTheme();
   loadSettings();
   updateProfileSummaryLine();
