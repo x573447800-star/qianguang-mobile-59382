@@ -31,7 +31,7 @@ const SETTINGS_KEY = 'skinlab_settings_v2';
 const MEMBERSHIP_KEY = 'qianguang_membership_v1';
 const PRIVACY_CONSENT_KEY = 'qianguang_privacy_consent_v1';
 const USED_HASHES_KEY = 'qianguang_used_hashes_v1';
-const CLIENT_APP_VERSION = 'v4.0.0';
+const CLIENT_APP_VERSION = 'v4.0.1';
 const LAN_CAMERA = !PRIVATE && !window.isSecureContext;
 const CAMERA_SITE = 'https://qianguang-mirror-3726.melodicswan2.chatgpt.site/';
 const DEFAULT_THEME_ID = 'ivory';
@@ -229,6 +229,16 @@ function renderMembershipUi() {
         ? `试用期内每日赠 3 次 AI 试妆 + 5 次 AI 精评（今日剩试妆 ${status.remaining.tryon} 次 · 精评 ${status.remaining.vlm} 次）。`
         : '基础本机测肤与测脸仍可每日免费 1 次；微信扫码获取 12 位激活码即可立享全套 Pro 权益。';
   }
+  if ($('tryonQuotaText')) {
+    $('tryonQuotaText').textContent = status.isPro
+      ? `浅光 Pro · 今日剩余 AI 试妆 ${status.remaining.tryon}/${status.limits.tryon} 次`
+      : status.isTrialActive
+        ? `7 天免费试用 · 今日剩余 AI 试妆 ${status.remaining.tryon}/${status.limits.tryon} 次`
+        : '7 天试用已结束 · 开通浅光 Pro 解锁 AI 试妆';
+  }
+  if ($('tryonQuotaBtn')) {
+    $('tryonQuotaBtn').classList.toggle('expired', status.trialExpired);
+  }
 }
 
 function renderProPlansGrid() {
@@ -252,11 +262,8 @@ function renderProPlansGrid() {
   });
 
   const activePlan = PRICING_PLANS.find((p) => p.id === state.selectedPlanId) || PRICING_PLANS[1];
-  if (activePlan) {
-    if ($('proPayTitle')) $('proPayTitle').textContent = `微信扫码支付 · ${activePlan.name} ¥${activePlan.price}`;
-    if ($('proPayAmount')) $('proPayAmount').textContent = `¥${activePlan.price}`;
-    const memoName = activePlan.id === 'monthly' ? '浅光月卡' : activePlan.id === 'yearly' ? '浅光年卡' : '浅光季卡';
-    if ($('proPayMemo')) $('proPayMemo').textContent = memoName;
+  if (activePlan && $('proPurchaseHint')) {
+    $('proPurchaseHint').textContent = `已选「${activePlan.name} ¥${activePlan.price}」· 联系主理人获取 12 位激活码，输入即刻生效。`;
   }
 }
 
@@ -1660,15 +1667,13 @@ async function runTryonMakeover() {
     return;
   }
 
-  const code=$('tryonCode').value.trim().toUpperCase().replace(/[ -]/g,'');
-  if (!/^[A-Z0-9]{12}$/.test(code) || !$('allowTryon').checked) {
-    const missing = !/^[A-Z0-9]{12}$/.test(code);
-    msg.textContent = missing ? '请输入分享者提供的 12 位邀请码。' : '请先确认照片授权，再生成试妆。';
-    msg.hidden=false; msg.style.color='#A23438';
-    $(missing?'tryonCode':'allowTryon').focus();
+  if (!$('allowTryon')?.checked) {
+    msg.textContent = '请先勾选上方照片授权确认框，再生成试妆效果。';
+    msg.hidden = false;
+    msg.style.color = '#A23438';
+    $('allowTryon')?.focus();
     return;
   }
-  $('allowTryon').checked=false;
   const btn = $('btnRunTryon');
   btn.disabled = true;
   btn.textContent = 'AI 正在为你精细上妆...';
@@ -1685,20 +1690,37 @@ async function runTryonMakeover() {
         : null;
 
     if (revision !== tryonRevision) return;
-    const controller=new AbortController();
-    const timeout=setTimeout(()=>controller.abort(),125000);
-    const started=performance.now();
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 125000);
+    const started = performance.now();
     let data;
     try {
-      const res=await fetch(TRYON_ENDPOINT, {
-        method:'POST',signal:controller.signal,credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',
-        headers:{'Content-Type':'application/json','X-Invite':code},
-        body:JSON.stringify({consent:true,imageBase64:srcSmall,referenceImageBase64:refSmall,
-          makeupId:state.tryon.makeupId,hairId:state.tryon.hairId,colorId:state.tryon.colorId,
-          customNote:$('tryonCustomNote').value.slice(0,60)})
+      const res = await fetch(TRYON_ENDPOINT, {
+        method: 'POST',
+        signal: controller.signal,
+        credentials: 'omit',
+        redirect: 'error',
+        referrerPolicy: 'no-referrer',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          consent: true,
+          imageBase64: srcSmall,
+          referenceImageBase64: refSmall,
+          makeupId: state.tryon.makeupId,
+          hairId: state.tryon.hairId,
+          colorId: state.tryon.colorId,
+          customNote: $('tryonCustomNote').value.slice(0, 60)
+        })
       });
       if (!res.ok) {
-        data = await res.json().catch(()=>({ok:false,message:'试妆服务暂时无法访问，请稍后再试。'}));
+        if (res.status === 401 || res.status === 403) {
+          data = {
+            ok: false,
+            message: '当前公网纯静态版暂未绑定独立云端出图代理（同 Wi-Fi 电脑完整版可直接实时 AI 出图）。你可先自由搭配妆容、发型与发色。'
+          };
+        } else {
+          data = await res.json().catch(() => ({ ok: false, message: '试妆服务暂时无法访问，请稍后再试。' }));
+        }
       } else {
         if(!/^image\/(jpeg|png|webp)/.test(res.headers.get('content-type')||'')) throw Error();
         const blob=await res.blob();
@@ -2615,9 +2637,8 @@ function bindEvents() {
     resetMakeover();
   });
   $('compareRange').addEventListener('input', (e) => setCompareSliderPosition(e.target.value));
-  for(const id of ['allowTryon','tryonCode']) {
-    $(id).addEventListener('input',()=>{ $('tryonStatusMsg').hidden=true; });
-  }
+  $('allowTryon')?.addEventListener('input', () => { $('tryonStatusMsg').hidden = true; });
+  $('tryonQuotaBtn')?.addEventListener('click', () => openProModal());
   $('btnRunTryon').addEventListener('click', runTryonMakeover);
   $('btnSaveTryonPoster').addEventListener('click', openTryonComparisonPosterModal);
   $('btnGenMakeoverGuide').addEventListener('click', runMakeoverGuide);

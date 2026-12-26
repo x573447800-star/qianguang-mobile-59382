@@ -6,12 +6,12 @@
   <meta name="theme-color" content="#FAF8F5" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>浅光 · 测肤、骨相打分与 AI 试妆</title>
-  <link rel="manifest" href="./manifest.json?v=400" />
+  <link rel="manifest" href="./manifest.json?v=401" />
   <meta name="apple-mobile-web-app-title" content="浅光" />
   <link rel="icon" type="image/png" sizes="32x32" href="./qianguang-32.png" />
-  <link rel="icon" type="image/svg+xml" href="./icon.svg?v=400" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg?v=401" />
   <link rel="apple-touch-icon" sizes="180x180" href="./qianguang-180.png" />
-  <link rel="modulepreload" href="./app.js?v=400" />
+  <link rel="modulepreload" href="./app.js?v=401" />
   <link rel="modulepreload" href="./core/skin-cv-engine.js" />
   <link rel="modulepreload" href="./core/quality-gate.js" />
   <link rel="modulepreload" href="./core/face-score-engine.js" />
@@ -20,7 +20,7 @@
   <link rel="modulepreload" href="./core/membership-engine.js" />
   <link rel="modulepreload" href="./studio.js?v=397" />
   <link rel="modulepreload" href="./themes.js?v=397" />
-  <link rel="stylesheet" href="./styles.css?v=400" />
+  <link rel="stylesheet" href="./styles.css?v=401" />
 </head>
 <body>
   <div class="atelier-shell">
@@ -49,7 +49,7 @@
     <div class="capsule-menu" id="capsuleMenu" hidden>
       <section class="app-share" aria-labelledby="shareTitle">
         <h2 id="shareTitle">分享这个小程序</h2>
-        <a id="appLink" href="https://x573447800-star.github.io/qianguang-mobile-59382/?v=400" referrerpolicy="no-referrer"><span>https://x573447800-star.github.io/</span><span>qianguang-mobile-59382/?v=400</span></a>
+        <a id="appLink" href="https://x573447800-star.github.io/qianguang-mobile-59382/?v=401" referrerpolicy="no-referrer"><span>https://x573447800-star.github.io/</span><span>qianguang-mobile-59382/?v=401</span></a>
         <div class="share-actions">
           <button id="copyAppLink" type="button">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></svg>
@@ -565,10 +565,12 @@
             <textarea id="tryonCustomNote" class="clean-input" rows="2" maxlength="60" placeholder="例如，唇色淡一点，刘海轻薄一些"></textarea>
           </div>
           <div class="look-section invite-block">
-            <label class="tryon-label" for="tryonCode">试妆邀请码</label>
-            <input class="clean-input" id="tryonCode" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="输入分享者提供的邀请码" maxlength="32">
+            <button type="button" class="trial-ribbon" id="tryonQuotaBtn" style="margin-bottom:12px">
+              <span class="trial-ribbon-text" id="tryonQuotaText">7 天免费试用 · 今日剩余 AI 试妆 3 次</span>
+              <span class="trial-ribbon-cta">升级 Pro ›</span>
+            </button>
             <label class="cloud-consent"><input type="checkbox" id="allowTryon">
-              <span id="tryonPrivacy">我有权使用所选照片，同意将人像、参考图和搭配要求通过浅光发送给硅基流动生成试妆图。每次生成使用 1 次共享额度。</span>
+              <span id="tryonPrivacy">我已确认使用本人或获授权照片，同意将所选人像与妆发搭配发送至云端视觉模型生成试妆效果图。</span>
             </label>
           </div>
           <!-- 单一主生成按钮 -->
@@ -733,7 +735,7 @@
 
       <!-- 页面底部版本号与一键更新版本条 -->
       <footer class="atelier-footer">
-        <span class="footer-ver" id="appVersionText">浅光 · 当前版本 v4.0.0</span>
+        <span class="footer-ver" id="appVersionText">浅光 · 当前版本 v4.0.1</span>
         <button type="button" class="link-action footer-update-btn" id="btnForceUpdate">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M20 12a8 8 0 1 1-2.34-5.66L20 8.5"/>
@@ -830,21 +832,6 @@
 
       <div class="pro-plans-grid" id="proPlansGrid"></div>
 
-      <div class="pro-pay-card" id="proPayCard">
-        <div class="pro-pay-head">
-          <strong id="proPayTitle">微信扫码支付 · 季卡会员 ¥39.9</strong>
-          <a class="link-action" href="./pay-wechat-qr.jpg" download="浅光Pro-微信收款码.jpg">保存收款码</a>
-        </div>
-        <div class="pro-pay-body">
-          <img class="pro-pay-qr" src="./pay-wechat-qr.jpg" alt="浅光 Pro 微信收款码" />
-          <div class="pro-pay-steps">
-            <p><strong>1.</strong> 微信扫码或长按识别支付 <span id="proPayAmount">¥39.9</span></p>
-            <p><strong>2.</strong> 付款备注「<span id="proPayMemo">浅光季卡</span>」，截图发主理人领 12 位激活码</p>
-            <p><strong>3.</strong> 在下方输入激活码，秒速解锁全部 Pro 权益</p>
-          </div>
-        </div>
-      </div>
-
       <div class="redeem-box">
         <label for="inputRedeemCode">已有激活码 / 兑换码？立即解锁 Pro</label>
         <div class="redeem-row">
@@ -852,6 +839,7 @@
           <button type="button" class="cta-velvet redeem-btn" id="btnRedeemCode">兑换</button>
         </div>
         <p class="muted" id="redeemFeedback" role="status" hidden></p>
+        <p class="muted redeem-tip" id="proPurchaseHint">已选「季卡会员 ¥39.9」· 联系主理人获取 12 位激活码，输入即刻生效。</p>
       </div>
     </div>
   </div>
@@ -879,6 +867,6 @@
   <canvas id="workCanvas" hidden></canvas>
   <canvas id="posterCanvas" hidden></canvas>
 
-  <script type="module" src="./app.js?v=400"></script>
+  <script type="module" src="./app.js?v=401"></script>
 </body>
 </html>
