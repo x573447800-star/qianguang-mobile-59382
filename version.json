@@ -1,10 +1,4 @@
 {
-  "ok": true,
-  "appVersion": "v4.0.2",
-  "trialDays": 7,
-  "vlm": {
-    "provider": "none",
-    "configured": false,
-    "model": ""
-  }
+  "appVersion": "v4.0.3",
+  "updatedAt": "2026-12-27"
 }

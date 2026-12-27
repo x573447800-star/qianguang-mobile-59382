@@ -2,18 +2,36 @@
  * 浅光商业化权益与 7 天免费试用引擎（纯 JS，零 DOM / 零 Node 依赖，微信小程序直接复用）
  * 负责：
  * 1. 首次进入自动激活 7 天 Pro 免费试用与到期自动回落免费版
- * 2. 免费版 / 7 天试用 / Pro 会员 3 档权益边界与单日配额守卫
- * 3. 会员兑换码格式归一化与时长叠加激活
+ * 2. 免费版 / 7 天试用 / Pro 会员 3 档权益边界、AI 精评每日限额与 AI 试妆「周期总次数封顶」
+ * 3. 会员兑换码格式归一化、Pro 时长与试妆总次数叠加激活
  */
 
 export const TRIAL_DAYS = 7;
+export const TRIAL_TRYON_CREDITS = 2;
 export const MS_PER_DAY = 24 * 60 * 60 * 1000;
+
+export const PLAN_TRYON_CREDITS = {
+  monthly: 15,
+  quarterly: 45,
+  yearly: 120
+};
+
+export function getTryonCreditsForPlan(planId, days = 30) {
+  if (planId && Object.prototype.hasOwnProperty.call(PLAN_TRYON_CREDITS, planId)) {
+    return PLAN_TRYON_CREDITS[planId];
+  }
+  const d = Number(days) || 30;
+  if (d >= 300) return PLAN_TRYON_CREDITS.yearly;
+  if (d >= 80) return PLAN_TRYON_CREDITS.quarterly;
+  return PLAN_TRYON_CREDITS.monthly;
+}
 
 export const PLAN_TIERS = {
   free: {
     id: 'free',
     label: '免费版',
     dailyLimits: { scan: 1, face: 1, vlm: 0, tryon: 0 },
+    tryonCycleLimit: 0,
     maxHistory: 3,
     allowVlm: false,
     allowTryon: false,
@@ -24,7 +42,8 @@ export const PLAN_TIERS = {
   trial: {
     id: 'trial',
     label: '7天免费试用',
-    dailyLimits: { scan: 99, face: 99, vlm: 5, tryon: 3 },
+    dailyLimits: { scan: 99, face: 99, vlm: 5, tryon: TRIAL_TRYON_CREDITS },
+    tryonCycleLimit: TRIAL_TRYON_CREDITS,
     maxHistory: 24,
     allowVlm: true,
     allowTryon: true,
@@ -35,7 +54,8 @@ export const PLAN_TIERS = {
   pro: {
     id: 'pro',
     label: '浅光 Pro',
-    dailyLimits: { scan: 99, face: 99, vlm: 20, tryon: 10 },
+    dailyLimits: { scan: 99, face: 99, vlm: 20, tryon: PLAN_TRYON_CREDITS.monthly },
+    tryonCycleLimit: PLAN_TRYON_CREDITS.monthly,
     maxHistory: 99,
     allowVlm: true,
     allowTryon: true,
@@ -49,10 +69,11 @@ export const PRICING_PLANS = [
   {
     id: 'monthly',
     name: '月卡会员',
-    price: '9.9',
-    unit: '元 / 月',
+    price: '12.9',
+    unit: '元/月 · 15次试妆',
     days: 30,
-    desc: '一杯咖啡钱，解锁 AI 试妆、参考图扒妆与 6 维精评',
+    tryonCredits: PLAN_TRYON_CREDITS.monthly,
+    desc: '一杯奶茶钱 · 含 15 次 AI 上脸试妆 + 无限测肤/精评',
     highlight: false,
     badge: ''
   },
@@ -60,21 +81,23 @@ export const PRICING_PLANS = [
     id: 'quarterly',
     name: '季卡会员',
     price: '29.9',
-    unit: '元 / 3个月',
+    unit: '元/季 · 45次试妆',
     days: 90,
-    desc: '覆盖完整 28 天肌肤焕新周期',
+    tryonCredits: PLAN_TRYON_CREDITS.quarterly,
+    desc: '折合 ¥9.97/月 · 立省 ¥8.8，含 45 次 AI 试妆',
     highlight: true,
-    badge: '小红书热选'
+    badge: '热选立省¥8.8'
   },
   {
     id: 'yearly',
     name: '年度闺蜜卡',
-    price: '99.9',
-    unit: '元 / 年',
+    price: '79.9',
+    unit: '元/年 · 120次试妆',
     days: 365,
-    desc: '折合 ¥8.3/月 · 全年不限次肤质追踪与妆发焕新',
+    tryonCredits: PLAN_TRYON_CREDITS.yearly,
+    desc: '折合 ¥6.66/月 · 约 5.2 折，全年 120 次 AI 试妆',
     highlight: false,
-    badge: '最划算'
+    badge: '5.2折最值'
   }
 ];
 
@@ -94,18 +117,21 @@ export function getLocalDateKey(nowMs = Date.now()) {
  */
 export function createInitialMembershipState(nowMs = Date.now()) {
   return {
-    version: 1,
+    version: 2,
     trialStartedAt: nowMs,
     trialEndsAt: nowMs + TRIAL_DAYS * MS_PER_DAY,
     proExpiresAt: null,
     activatedPlan: null,
+    trialTryonUsed: 0,
+    proTryonTotal: 0,
+    proTryonUsed: 0,
     usageDate: getLocalDateKey(nowMs),
     dailyUsage: { scan: 0, face: 0, vlm: 0, tryon: 0 }
   };
 }
 
 /**
- * 归一化并自动跨日清零每日使用次数
+ * 归一化并自动跨日清零每日使用次数（AI 试妆为周期总次数，跨日不归零）
  */
 export function normalizeMembershipState(raw, nowMs = Date.now()) {
   const base = createInitialMembershipState(nowMs);
@@ -118,17 +144,36 @@ export function normalizeMembershipState(raw, nowMs = Date.now()) {
   const proExpiresAt = Number.isFinite(Number(raw.proExpiresAt)) && Number(raw.proExpiresAt) > 0
     ? Number(raw.proExpiresAt)
     : null;
+  const activatedPlan = typeof raw.activatedPlan === 'string' ? raw.activatedPlan : null;
 
   const today = getLocalDateKey(nowMs);
   const isSameDay = raw.usageDate === today;
   const srcUsage = isSameDay && raw.dailyUsage && typeof raw.dailyUsage === 'object' ? raw.dailyUsage : {};
 
+  // 兼容旧版 v1 数据：若旧版用户在有效 Pro 期内但缺少 proTryonTotal，按对应套餐补齐
+  const hasProPool = Number.isFinite(Number(raw.proTryonTotal)) && Number(raw.proTryonTotal) > 0;
+  const isProActive = Boolean(proExpiresAt && proExpiresAt > nowMs);
+  const proTryonTotal = hasProPool
+    ? Math.max(0, Math.round(Number(raw.proTryonTotal)))
+    : isProActive
+      ? getTryonCreditsForPlan(activatedPlan)
+      : 0;
+  const proTryonUsed = Number.isFinite(Number(raw.proTryonUsed))
+    ? Math.max(0, Math.round(Number(raw.proTryonUsed)))
+    : 0;
+  const trialTryonUsed = Number.isFinite(Number(raw.trialTryonUsed))
+    ? Math.max(0, Math.round(Number(raw.trialTryonUsed)))
+    : Math.min(TRIAL_TRYON_CREDITS, Math.max(0, Number(srcUsage.tryon) || 0));
+
   return {
-    version: 1,
+    version: 2,
     trialStartedAt,
     trialEndsAt,
     proExpiresAt,
-    activatedPlan: typeof raw.activatedPlan === 'string' ? raw.activatedPlan : null,
+    activatedPlan,
+    trialTryonUsed,
+    proTryonTotal,
+    proTryonUsed,
     usageDate: today,
     dailyUsage: {
       scan: Math.max(0, Number(srcUsage.scan) || 0),
@@ -140,7 +185,7 @@ export function normalizeMembershipState(raw, nowMs = Date.now()) {
 }
 
 /**
- * 评估当前用户的会员等级、剩余试用/Pro 天数与今日各维度剩余次数
+ * 评估当前用户的会员等级、剩余试用/Pro 天数、每日精评余量与周期总试妆余量
  */
 export function evaluateMembership(rawState, nowMs = Date.now()) {
   const state = normalizeMembershipState(rawState, nowMs);
@@ -156,11 +201,22 @@ export function evaluateMembership(rawState, nowMs = Date.now()) {
       : 0;
   const daysRemaining = remainingMs > 0 ? Math.max(1, Math.ceil(remainingMs / MS_PER_DAY)) : 0;
 
+  const tryonTotal = isPro ? state.proTryonTotal : isTrialActive ? TRIAL_TRYON_CREDITS : 0;
+  const tryonUsed = isPro ? state.proTryonUsed : isTrialActive ? state.trialTryonUsed : 0;
+  const tryonRemaining = Math.max(0, tryonTotal - tryonUsed);
+
+  const limits = {
+    scan: tier.dailyLimits.scan,
+    face: tier.dailyLimits.face,
+    vlm: tier.dailyLimits.vlm,
+    tryon: tryonTotal
+  };
+
   const remaining = {
-    scan: Math.max(0, tier.dailyLimits.scan - state.dailyUsage.scan),
-    face: Math.max(0, tier.dailyLimits.face - state.dailyUsage.face),
-    vlm: Math.max(0, tier.dailyLimits.vlm - state.dailyUsage.vlm),
-    tryon: Math.max(0, tier.dailyLimits.tryon - state.dailyUsage.tryon)
+    scan: Math.max(0, limits.scan - state.dailyUsage.scan),
+    face: Math.max(0, limits.face - state.dailyUsage.face),
+    vlm: Math.max(0, limits.vlm - state.dailyUsage.vlm),
+    tryon: tryonRemaining
   };
 
   let bannerText = '7 天免费试用已结束 · 升级浅光 Pro';
@@ -178,9 +234,15 @@ export function evaluateMembership(rawState, nowMs = Date.now()) {
     trialExpired: !isPro && !isTrialActive,
     daysRemaining,
     maxHistory: tier.maxHistory,
-    limits: tier.dailyLimits,
+    limits,
     usage: state.dailyUsage,
     remaining,
+    tryonPool: {
+      mode: 'cycle',
+      total: tryonTotal,
+      used: tryonUsed,
+      remaining: tryonRemaining
+    },
     allowVlm: tier.allowVlm,
     allowTryon: tier.allowTryon,
     allowGuide: tier.allowGuide,
@@ -191,7 +253,7 @@ export function evaluateMembership(rawState, nowMs = Date.now()) {
 }
 
 /**
- * 校验某项功能是否放行（支持免费/试用/Pro 软拦截与每日防刷配额熔断）
+ * 校验某项功能是否放行（AI 试妆采用周期总次数封顶，精评/测肤采用每日配额）
  * @param {object} rawState
  * @param {'scan'|'face'|'vlm'|'tryon'|'guide'|'compare'} feature
  */
@@ -227,23 +289,32 @@ export function checkFeatureAccess(rawState, feature, nowMs = Date.now()) {
       return {
         allowed: false,
         reasonCode: 'pro_required',
-        message: '7 天免费试用已结束，开通浅光 Pro 即可继续使用 AI 上脸试妆与参考图扒妆。',
+        message: '7 天免费试用已结束，开通浅光 Pro（月卡 15 次 / 季卡 45 次 / 年卡 120 次）即可继续使用 AI 试妆。',
         remaining: 0,
         limit: 0,
         status
       };
     }
-    if (status.remaining.tryon <= 0) {
+    if (status.tryonPool.remaining <= 0) {
       return {
         allowed: false,
-        reasonCode: 'daily_limit_reached',
-        message: `今日 AI 试妆次数（${status.limits.tryon} 次）已用完，明天 0 点自动恢复${status.isPro ? '。' : '，升级 Pro 可享每日 10 次。'}`,
+        reasonCode: 'tryon_credits_exhausted',
+        message: status.isPro
+          ? `当前周期的 ${status.tryonPool.total} 次 AI 试妆额度已用完，续费或兑换新激活码即可叠加试妆次数。`
+          : `7 天免费试用赠送的 ${TRIAL_TRYON_CREDITS} 次 AI 试妆已用完，开通浅光 Pro（月卡 15 次 / 季卡 45 次 / 年卡 120 次）即可继续试妆。`,
         remaining: 0,
-        limit: status.limits.tryon,
+        limit: status.tryonPool.total,
         status
       };
     }
-    return { allowed: true, reasonCode: 'ok', message: '', remaining: status.remaining.tryon, limit: status.limits.tryon, status };
+    return {
+      allowed: true,
+      reasonCode: 'ok',
+      message: '',
+      remaining: status.tryonPool.remaining,
+      limit: status.tryonPool.total,
+      status
+    };
   }
 
   if (feature === 'vlm') {
@@ -290,24 +361,48 @@ export function checkFeatureAccess(rawState, feature, nowMs = Date.now()) {
 }
 
 /**
- * 扣减 1 次当日配额并返回新状态
+ * 扣减 1 次配额并返回新状态（tryon 同步计入周期总消耗，跨日不归零）
  */
 export function consumeFeatureQuota(rawState, feature, nowMs = Date.now()) {
   const state = normalizeMembershipState(rawState, nowMs);
   if (feature in state.dailyUsage) {
     state.dailyUsage[feature] += 1;
   }
+  if (feature === 'tryon') {
+    const isPro = Boolean(state.proExpiresAt && state.proExpiresAt > nowMs);
+    if (isPro) {
+      state.proTryonUsed += 1;
+    } else if (state.trialEndsAt > nowMs) {
+      state.trialTryonUsed += 1;
+    }
+  }
   return state;
 }
 
 /**
- * 激活或续期 Pro 会员（已在有效期内则顺延叠加天数）
+ * 激活或续期 Pro 会员（已在有效期内则顺延天数并叠加周期 AI 试妆次数）
  */
-export function applyProActivation(rawState, { days = 30, planId = 'monthly' } = {}, nowMs = Date.now()) {
+export function applyProActivation(
+  rawState,
+  { days = 30, planId = 'monthly', tryonCredits = null } = {},
+  nowMs = Date.now()
+) {
   const state = normalizeMembershipState(rawState, nowMs);
   const validDays = Math.max(1, Math.round(Number(days) || 30));
-  const baseTime = state.proExpiresAt && state.proExpiresAt > nowMs ? state.proExpiresAt : nowMs;
-  state.proExpiresAt = baseTime + validDays * MS_PER_DAY;
+  const grantedCredits =
+    Number.isFinite(Number(tryonCredits)) && Number(tryonCredits) > 0
+      ? Math.round(Number(tryonCredits))
+      : getTryonCreditsForPlan(planId, validDays);
+
+  const isCurrentlyPro = Boolean(state.proExpiresAt && state.proExpiresAt > nowMs);
+  if (isCurrentlyPro) {
+    state.proExpiresAt += validDays * MS_PER_DAY;
+    state.proTryonTotal += grantedCredits;
+  } else {
+    state.proExpiresAt = nowMs + validDays * MS_PER_DAY;
+    state.proTryonTotal = grantedCredits;
+    state.proTryonUsed = 0;
+  }
   state.activatedPlan = planId;
   return state;
 }

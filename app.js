@@ -21,7 +21,7 @@ import {
   normalizeMembershipState,
   normalizeRedeemCode,
   PRICING_PLANS
-} from './core/membership-engine.js?v=402';
+} from './core/membership-engine.js?v=403';
 import { DESIGN_THEMES, getThemeById } from './themes.js?v=397';
 
 const PRIVATE = document.documentElement.hasAttribute('data-private-camera');
@@ -31,7 +31,7 @@ const SETTINGS_KEY = 'skinlab_settings_v2';
 const MEMBERSHIP_KEY = 'qianguang_membership_v1';
 const PRIVACY_CONSENT_KEY = 'qianguang_privacy_consent_v1';
 const USED_HASHES_KEY = 'qianguang_used_hashes_v1';
-const CLIENT_APP_VERSION = 'v4.0.2';
+const CLIENT_APP_VERSION = 'v4.0.3';
 const LAN_CAMERA = !PRIVATE && !window.isSecureContext;
 const CAMERA_SITE = 'https://qianguang-mirror-3726.melodicswan2.chatgpt.site/';
 const DEFAULT_THEME_ID = 'ivory';
@@ -212,8 +212,8 @@ function renderMembershipUi() {
   }
   if ($('settingsQuotaSummary')) {
     $('settingsQuotaSummary').textContent = status.trialExpired
-      ? `今日剩余：本机测肤 ${status.remaining.scan}/${status.limits.scan} 次 · 测脸 ${status.remaining.face}/${status.limits.face} 次。开通 Pro 解锁每日 10 次 AI 试妆与全套权益。`
-      : `今日剩余额度：AI 试妆 ${status.remaining.tryon}/${status.limits.tryon} 次 · AI 深度精评 ${status.remaining.vlm}/${status.limits.vlm} 次 · 本机测肤/测脸不限次。`;
+      ? `今日剩余：本机测肤 ${status.remaining.scan}/${status.limits.scan} 次 · 测脸 ${status.remaining.face}/${status.limits.face} 次。开通 Pro 解锁 15–120 次 AI 试妆与全套权益。`
+      : `剩余 AI 试妆 ${status.tryonPool.remaining}/${status.tryonPool.total} 次 · 今日 AI 精评 ${status.remaining.vlm}/${status.limits.vlm} 次 · 本机测肤/测脸不限次。`;
   }
   if ($('proStatusTitle')) {
     $('proStatusTitle').textContent = status.isPro
@@ -224,16 +224,16 @@ function renderMembershipUi() {
   }
   if ($('proStatusSub')) {
     $('proStatusSub').textContent = status.isPro
-      ? `今日剩余 AI 试妆 ${status.remaining.tryon}/${status.limits.tryon} 次 · AI 精评 ${status.remaining.vlm}/${status.limits.vlm} 次。`
+      ? `本周期剩余 AI 试妆 ${status.tryonPool.remaining}/${status.tryonPool.total} 次 · 今日 AI 精评 ${status.remaining.vlm}/${status.limits.vlm} 次。`
       : status.isTrialActive
-        ? `试用期内每日赠 3 次 AI 试妆 + 5 次 AI 精评（今日剩试妆 ${status.remaining.tryon} 次 · 精评 ${status.remaining.vlm} 次）。`
-        : '基础本机测肤与测脸仍可每日免费 1 次；微信扫码获取 12 位激活码即可立享全套 Pro 权益。';
+        ? `试用期内共赠 ${status.tryonPool.total} 次 AI 试妆 + 每日 5 次精评（剩余试妆 ${status.tryonPool.remaining} 次 · 今日精评 ${status.remaining.vlm} 次）。`
+        : '基础本机测肤与测脸仍可每日免费 1 次；输入 12 位激活码即可立享全套 Pro 权益。';
   }
   if ($('tryonQuotaText')) {
     $('tryonQuotaText').textContent = status.isPro
-      ? `浅光 Pro · 今日剩余 AI 试妆 ${status.remaining.tryon}/${status.limits.tryon} 次`
+      ? `浅光 Pro · 剩余 AI 试妆 ${status.tryonPool.remaining}/${status.tryonPool.total} 次`
       : status.isTrialActive
-        ? `7 天免费试用 · 今日剩余 AI 试妆 ${status.remaining.tryon}/${status.limits.tryon} 次`
+        ? `7 天免费试用 · 剩余 AI 试妆 ${status.tryonPool.remaining}/${status.tryonPool.total} 次`
         : '7 天试用已结束 · 开通浅光 Pro 解锁 AI 试妆';
   }
   if ($('tryonQuotaBtn')) {
@@ -263,7 +263,7 @@ function renderProPlansGrid() {
 
   const activePlan = PRICING_PLANS.find((p) => p.id === state.selectedPlanId) || PRICING_PLANS[1];
   if (activePlan && $('proPurchaseHint')) {
-    $('proPurchaseHint').textContent = `已选「${activePlan.name} ¥${activePlan.price}」· 联系主理人获取 12 位激活码，输入即刻生效。`;
+    $('proPurchaseHint').textContent = `已选「${activePlan.name} ¥${activePlan.price}」（${activePlan.desc}）· 获取 12 位激活码输入即刻生效。`;
   }
 }
 
@@ -343,13 +343,15 @@ async function handleRedeemCode() {
     }
     state.membership = applyProActivation(state.membership, {
       days: matched.days || 30,
-      planId: matched.planId || 'monthly'
+      planId: matched.planId || 'monthly',
+      tryonCredits: matched.tryonCredits || null
     });
+    const afterStatus = evaluateMembership(state.membership);
     saveMembership();
     if (input) input.value = '';
     if (fb) {
       fb.style.color = '#2D7A67';
-      fb.textContent = `已成功开通「${matched.planName || '浅光 Pro'}」（+${matched.days} 天），全部权益已解锁！`;
+      fb.textContent = `已成功开通「${matched.planName || '浅光 Pro'}」（+${matched.days} 天 · 当前剩余 ${afterStatus.tryonPool.remaining} 次试妆），全部权益已解锁！`;
     }
     if ($('proGateNotice')) $('proGateNotice').hidden = true;
     showToast(`已成功开通 ${matched.planName || '浅光 Pro'}！`);

@@ -6,21 +6,21 @@
   <meta name="theme-color" content="#FAF8F5" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>浅光 · 测肤、骨相打分与 AI 试妆</title>
-  <link rel="manifest" href="./manifest.json?v=402" />
+  <link rel="manifest" href="./manifest.json?v=403" />
   <meta name="apple-mobile-web-app-title" content="浅光" />
   <link rel="icon" type="image/png" sizes="32x32" href="./qianguang-32.png" />
-  <link rel="icon" type="image/svg+xml" href="./icon.svg?v=402" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg?v=403" />
   <link rel="apple-touch-icon" sizes="180x180" href="./qianguang-180.png" />
-  <link rel="modulepreload" href="./app.js?v=402" />
+  <link rel="modulepreload" href="./app.js?v=403" />
   <link rel="modulepreload" href="./core/skin-cv-engine.js" />
   <link rel="modulepreload" href="./core/quality-gate.js" />
   <link rel="modulepreload" href="./core/face-score-engine.js" />
   <link rel="modulepreload" href="./core/baumann-routine-engine.js" />
   <link rel="modulepreload" href="./core/makeover-presets.js" />
-  <link rel="modulepreload" href="./core/membership-engine.js?v=402" />
+  <link rel="modulepreload" href="./core/membership-engine.js?v=403" />
   <link rel="modulepreload" href="./studio.js?v=397" />
   <link rel="modulepreload" href="./themes.js?v=397" />
-  <link rel="stylesheet" href="./styles.css?v=402" />
+  <link rel="stylesheet" href="./styles.css?v=403" />
 </head>
 <body>
   <div class="atelier-shell">
@@ -566,7 +566,7 @@
           </div>
           <div class="look-section invite-block">
             <button type="button" class="trial-ribbon" id="tryonQuotaBtn" style="margin-bottom:12px">
-              <span class="trial-ribbon-text" id="tryonQuotaText">7 天免费试用 · 今日剩余 AI 试妆 3 次</span>
+              <span class="trial-ribbon-text" id="tryonQuotaText">7 天免费试用 · 剩余 AI 试妆 2/2 次</span>
               <span class="trial-ribbon-cta">升级 Pro ›</span>
             </button>
             <label class="cloud-consent"><input type="checkbox" id="allowTryon">
@@ -628,7 +628,7 @@
             <span class="vlm-state-text" id="settingsTierBadge">7天免费试用</span>
           </div>
           <p class="muted" id="settingsQuotaSummary" style="margin:6px 0 12px">首次进入自动享 7 天 Pro 全功能体验。</p>
-          <button type="button" class="cta-velvet" id="btnOpenProFromSettings">查看权益、扫码开通或输入兑换码</button>
+          <button type="button" class="cta-velvet" id="btnOpenProFromSettings">查看权益或输入兑换码</button>
         </div>
 
         <div class="editorial-section">
@@ -735,7 +735,7 @@
 
       <!-- 页面底部版本号与一键更新版本条 -->
       <footer class="atelier-footer">
-        <span class="footer-ver" id="appVersionText">浅光 · 当前版本 v4.0.2</span>
+        <span class="footer-ver" id="appVersionText">浅光 · 当前版本 v4.0.3</span>
         <button type="button" class="link-action footer-update-btn" id="btnForceUpdate">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M20 12a8 8 0 1 1-2.34-5.66L20 8.5"/>
@@ -811,7 +811,7 @@
     </div>
   </dialog>
 
-  <!-- 浅光 Pro 会员权益与 7 天试用 / 微信收款 / 兑换码弹窗 -->
+  <!-- 浅光 Pro 会员权益与 7 天试用 / 兑换码弹窗 -->
   <div class="poster-modal" id="proModal" hidden>
     <div class="poster-backdrop" id="proBackdrop"></div>
     <div class="poster-sheet pro-sheet" role="dialog" aria-modal="true" aria-labelledby="proModalTitle">
@@ -821,13 +821,13 @@
       </div>
       <div class="pro-status-card" id="proStatusCard">
         <strong id="proStatusTitle">7 天 Pro 免费试用生效中</strong>
-        <p class="muted" id="proStatusSub">试用期内每日赠送 3 次 AI 上脸试妆 + 5 次 AI 深度精评。</p>
+        <p class="muted" id="proStatusSub">试用期内共赠 2 次 AI 上脸试妆 + 每日 5 次 AI 深度精评。</p>
       </div>
       <p class="pro-gate-notice" id="proGateNotice" hidden></p>
 
       <div class="pro-benefits-list">
         <div><strong>免费版</strong>：每日 1 次本机测肤与正脸测脸 · 最近 3 条日记</div>
-        <div><strong>浅光 Pro</strong>：每日 10 次 AI 试妆/扒妆 + 20 次 AI 6 维精评 + 4 步教程 + 无限日记对比 + 无水印海报</div>
+        <div><strong>浅光 Pro</strong>：周期含 15/45/120 次 AI 试妆与扒妆 + 每日 20 次 AI 6 维精评 + 4 步教程 + 无限日记对比 + 无水印海报</div>
       </div>
 
       <div class="pro-plans-grid" id="proPlansGrid"></div>
@@ -867,6 +867,6 @@
   <canvas id="workCanvas" hidden></canvas>
   <canvas id="posterCanvas" hidden></canvas>
 
-  <script type="module" src="./app.js?v=402"></script>
+  <script type="module" src="./app.js?v=403"></script>
 </body>
 </html>
